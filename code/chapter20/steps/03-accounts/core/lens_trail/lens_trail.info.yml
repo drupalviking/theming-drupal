@@ -37,6 +37,8 @@ libraries-extend:
     - lens_trail/styleguide-pattern
   editor/drupal.editor:
     - lens_trail/editor
+  user/drupal.user:
+    - lens_trail/password
 description: 'The theme of Lens & Trail, a photography and hiking club in Edinburgh.'
 core_version_requirement: ^12
 regions:

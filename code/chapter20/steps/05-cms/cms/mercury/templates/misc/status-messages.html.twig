@@ -46,7 +46,9 @@
       type_class
       }}"
       data-message-item
-      role="contentinfo"
+      {# The club: contentinfo is the page's footer landmark, so screen readers
+         listed every message as a footer. Starterkit's roles instead. #}
+      role="{{ type in ['error', 'warning'] ? 'alert' : 'status' }}"
       aria-label="{{ status_headings[type] }}"
     >
       <div class="message-header flex shrink-0">

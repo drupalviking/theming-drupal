@@ -274,6 +274,12 @@ editor:
     component:
       css/components/editor.css: {}
 
+password:
+  version: VERSION
+  css:
+    component:
+      css/components/password.css: {}
+
 tabs:
   version: VERSION
   css:

@@ -487,3 +487,71 @@ $view->save();
 Then the block, in **Block layout**: **Place block** in the Content region, **More news**, visible for the content type **News** only (the **Content type** condition), so it isn't on hikes or albums. No template: the cards are `node--news--card.html.twig` already, with their h3 under the block's h2, and the "more" link and the spacing come from `views.css`.
 
 We tested it on the core site: on Membership fees for 2027, More news lists the photo competition, the walk for new members and the winter hike, without the fees; on the Spanish page it says Más noticias and Todas las noticias (a translation of the display's title and link text, in **Translate view**); and hike pages don't have it.
+
+## Chapter 20, exercise 6: when a member joined
+
+Most of it is site building again. Every user has a **Created** field, the time the account was made, and since Drupal 11.5 it can be shown on the user's page, which is what the deprecation notice for Member for points to. In **Configuration** › **People** › **Account settings** › **Manage display**:
+
+1. Drag **Created** out of **Disabled**, under **Camera**. Label: **Above**.
+2. Its format, **Default**, shows a date. In its settings, choose **Custom** with the PHP date format `F Y` ("November 2026"): a day and a time would be more than anyone needs to know. The other format, **Time ago**, would give "3 weeks 2 days", as Member for did.
+
+The label is the field's, "Created", and Drupal has no form to change it: Created is a *base field*, defined in the user entity's code, not in the Field UI. A base field's label can still be changed for one bundle with a *base field override*, a small piece of configuration (`core.base_field_override.user.user.created`). Without a form, a few lines of PHP make one, here in the test site's script:
+
+`code/chapter20/snippets/member-since.php` ([source](../code/chapter20/snippets/member-since.php))
+
+```php
+$display = \Drupal::entityTypeManager()->getStorage('entity_view_display')->load('user.user.default');
+$display->setComponent('created', [
+  'type' => 'timestamp',
+  'label' => 'above',
+  'weight' => 3,
+  'settings' => ['date_format' => 'custom', 'custom_date_format' => 'F Y', 'timezone' => '', 'tooltip' => ['date_format' => '', 'custom_date_format' => ''], 'time_diff' => ['enabled' => FALSE, 'future_format' => '@interval hence', 'past_format' => '@interval ago', 'granularity' => 2, 'refresh' => 60]],
+]);
+$display->save();
+
+$definition = \Drupal::service('entity_field.manager')->getBaseFieldDefinitions('user')['created'];
+$definition->getConfig('user')->setLabel('Member since')->save();
+```
+
+Then the theme: Created should be a fact beside Camera, in the same description list. Two small changes. The field suggestion hook adds it to the user's facts, so it gets `field--fact.html.twig`:
+
+```diff
+--- src/Hook/LensTrailHooks.php (before)
++++ src/Hook/LensTrailHooks.php (after)
+@@ -169,7 +169,7 @@
+         'gallery' => ['field_hike', 'field_area'],
+       ],
+       'user' => [
+-        'user' => ['field_camera'],
++        'user' => ['field_camera', 'created'],
+       ],
+     ];
+     $fields = $facts[$element['#entity_type']][$element['#bundle']] ?? [];
+```
+
+And `user--full.html.twig` prints it inside the `<dl>`, and leaves it out of the rest of `content`:
+
+```diff
+--- templates/user/user--full.html.twig (before)
++++ templates/user/user--full.html.twig (after)
+@@ -29,9 +29,9 @@
+     {% endif %}
+   </div>
+   <div class="profile__details">
+-    {% if content.field_camera|render %}
+-      <dl class="profile__facts">{{ content.field_camera }}</dl>
++    {% if content.field_camera|render or content.created|render %}
++      <dl class="profile__facts">{{ content.field_camera }}{{ content.created }}</dl>
+     {% endif %}
+-    {{ content|without('user_picture', 'field_camera') }}
++    {{ content|without('user_picture', 'field_camera', 'created') }}
+   </div>
+ </article>
+```
+
+The `<time>` element comes from the formatter, with the full date in its `datetime` attribute for machines. "Member since" is translatable like any other configuration (**Configuration** › **Regional and language** › **Configuration translation**: "Miembro desde").
+
+![Jordi's page with two facts beside the J: Camera, then Member since, November 2026](images/appendix-b-20-member-since.png)
+*Figure B.1: When Jordi joined.*
+
+We tested it on the core site: Jordi's page shows "Member since: November 2026" under Camera, in the description list, and the date doesn't move when the page is cached, because it's a date, not a time ago.

@@ -13,7 +13,13 @@ tools/use-step.sh, then run the tag).
 Shots tagged "print" are taken as the page prints (print media, 794 pixels
 wide: an A4 page at 96 dpi).
 
-Logged-in shots log in as admin with a one-time link (drush user:login).
+Logged-in shots log in as admin with a one-time link (drush user:login), or
+as the member named instead of True (such as "ailsa").
+
+The clicks can also fill in a form: "#edit-name=Lucía" fills the field,
+"type:#edit-keys=hil" types into it slowly (for autocomplete), and a click on
+a submit button waits for the next page. Forms are sent without the
+browser's own checks (novalidate), so the page shows Drupal's errors.
 
 Needs Python Playwright: python3 -m pip install playwright && python3 -m playwright install chromium
 (the author uses Book 1's .venv: ../developing-open-sourced-web-software-with-drupal/.venv/bin/python).
@@ -235,12 +241,42 @@ SHOTS = {
         ("cms", "19-cms-albums", "cms", "/galleries", 1280, 800, False),
         ("cms", "19-cms-archive", "cms", "/hikes/archive/202612", 1280, 800, False),
     ],
+    # Before: Chapter 19's theme on the site (tools/use-step.sh 19 05), the
+    # rest with Chapter 20's last step. Run 05-cms.php first on the CMS site.
+    "20": [
+        ("before", "20-register-before", "core", "/user/register", 1280, 1000, False),
+        ("before", "20-contact-before", "core", "/contact", 1280, 1000, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("elements", "20-register", "core", "/user/register", 1280, 1100, False),
+        ("dark", "20-register-dark", "core", "/user/register", 1280, 1000, False, ".form-item-field-camera-0-value"),
+        ("errors", "20-contact-errors", "core", "/contact", 1280, 1000, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("errors", "20-contact-errors-phone", "core", "/contact", 360, 800, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("messages", "20-message-status", "core", "/user/10/edit", 1280, 600, "ailsa", None, ["#edit-submit"]),
+        ("club", "20-contact", "core", "/contact", 1280, 1000, False),
+        ("club", "20-search", "core", "/search?keys=hill", 1280, 1000, False),
+        ("club", "20-autocomplete", "core", "/search", 1280, 600, False, None, ["type:#edit-keys=pent"]),
+        ("club", "20-hikes-filter", "core", "/hikes", 1280, 500, False, ".view--hikes form"),
+        ("club", "20-comment-form", "core", "/galleries/pentlands-21-november", 1280, 900, "ailsa", "h2:has-text(\"Add new comment\")"),
+        ("dark", "20-comment-form-dark", "core", "/galleries/pentlands-21-november", 1280, 900, "ailsa", "h2:has-text(\"Add new comment\")"),
+        ("accounts", "20-login", "core", "/user/login", 1280, 800, False),
+        ("accounts", "20-login-error", "core", "/user/login", 1280, 800, False, None, ["#edit-name=jordi", "#edit-pass=wrong", "#edit-submit"]),
+        ("accounts", "20-password", "core", "/user/10/edit", 1280, 700, "ailsa", ".form-type-password-confirm", ["type:#edit-pass-pass1=hike12", "type:#edit-pass-pass2=hike12"]),
+        ("dark", "20-captcha-dark", "core", "/user/register", 1280, 500, False, ".captcha"),
+        ("profile", "20-profile", "core", "/user/9", 1280, 700, "ailsa"),
+        ("profile", "20-profile-phone", "core", "/user/9", 360, 800, "ailsa"),
+        ("cms-before", "20-cms-contact-before", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("cms", "20-cms-contact-errors", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("dark", "20-cms-contact-dark", "cms", "/contact", 1280, 900, False, ".captcha", ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("cms", "20-cms-search", "cms", "/search?keywords=hill", 1280, 1000, False),
+        ("cms", "20-cms-login", "cms", "/user/login", 1280, 800, False),
+        ("cms", "20-cms-comment-form", "cms", "/galleries/pentlands-21-november", 1280, 900, "ailsa", ".comment-form"),
+    ],
 }
 
 
-def login_url(site):
+def login_url(site, name=None):
     _, folder = SITES[site]
-    out = subprocess.run(["ddev", "drush", "user:login"], cwd=folder,
+    command = ["ddev", "drush", "user:login"] + ([f"--name={name}"] if name else [])
+    out = subprocess.run(command, cwd=folder,
                          capture_output=True, text=True, check=True).stdout.strip()
     return out.splitlines()[-1]
 
@@ -262,7 +298,7 @@ def main(chapter, tag=None):
             if t == "print" or name.endswith("-print"):
                 page.emulate_media(media="print")
             if logged_in:
-                page.goto(login_url(site))
+                page.goto(login_url(site, logged_in if isinstance(logged_in, str) else None))
             page.goto(SITES[site][0] + path)
             page.wait_for_load_state("networkidle")
             page.evaluate("document.fonts.ready")
@@ -270,8 +306,20 @@ def main(chapter, tag=None):
                 page.locator(scroll).first.evaluate("el => el.scrollIntoView()")
                 # Lazy images below the first screen load once they're in view.
                 page.wait_for_timeout(1000)
+            if clicks:
+                page.evaluate("document.querySelectorAll('form').forEach(f => f.noValidate = true)")
             for selector in clicks:
+                if selector.startswith("type:"):
+                    field, value = selector[5:].split("=", 1)
+                    page.locator(field).first.press_sequentially(value, delay=150)
+                    page.wait_for_timeout(1500)
+                    continue
+                if "=" in selector and not selector.startswith("["):
+                    field, value = selector.split("=", 1)
+                    page.locator(field).first.fill(value)
+                    continue
                 page.locator(selector).first.click()
+                page.wait_for_load_state("networkidle")
                 # Transitions and lazy images in what the click opened.
                 page.wait_for_timeout(600)
             page.screenshot(path=str(out / f"{name}.png"))

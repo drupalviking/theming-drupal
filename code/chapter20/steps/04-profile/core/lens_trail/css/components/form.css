@@ -43,10 +43,11 @@
   }
 
   /* Text fields, selects and text areas, by the classes Drupal gives each
-     type. A border of 3:1 or more against the page (WCAG 2.2 1.4.11): the
-     club's border color is for lines that only decorate, so fields take the
-     muted text color. */
-  :is(.form-text, .form-email, .form-search, .form-tel, .form-url, .form-number, .form-date, .form-time, .form-select, .form-textarea) {
+     type. (The two fields of a new password have no class: their type
+     finds them.) A border of 3:1 or more against the page (WCAG 2.2
+     1.4.11): the club's border color is for lines that only decorate, so
+     fields take the muted text color. */
+  :is(.form-text, .form-email, .form-search, .form-tel, .form-url, .form-number, .form-date, .form-time, .form-select, .form-textarea, input[type="password"]) {
     max-inline-size: 100%;
     min-block-size: var(--size-target);
     padding: var(--space-3xs) var(--space-xs);
@@ -72,7 +73,7 @@
   }
 
   /* Text fields fill the form item; a select is as wide as its longest choice. */
-  :is(.form-text, .form-email, .form-search, .form-tel, .form-url) {
+  :is(.form-text, .form-email, .form-search, .form-tel, .form-url, input[type="password"]) {
     inline-size: 100%;
   }
 

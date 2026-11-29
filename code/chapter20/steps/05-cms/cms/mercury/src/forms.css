@@ -54,7 +54,7 @@
     @apply mt-2 text-sm text-muted-foreground;
   }
 
-  /* Mercury's red-500 is 3.4:1 on the page; destructive is the club's error
+  /* Mercury's red-500 is 3.5:1 on the page; destructive is the club's error
      color (theme.css). The star is only for the eye: screen readers hear
      "required" from the field itself. */
   .form-required::after {
