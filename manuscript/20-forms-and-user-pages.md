@@ -11,9 +11,10 @@ Forms are where a theme can do the most harm with the least CSS. A field without
 5. **The club's forms**: Write to the club (a contact form, from a contributed module now), search with its suggestions, the Difficulty filter, and the comment form's editor.
 6. **The account pages**: login, registration, the password reset, their tabs, and the CAPTCHA from Book 1.
 7. **A member's page**: Jordi's profile, with his first letter where his photo would be.
-8. **The same on the Drupal CMS site**, where Mercury has its own form styles, and the login pages belong to another theme.
 
-The core site starts where the previous chapter left it: the lists are done, and every form wears what the browser gives it. The Drupal CMS site starts the same way, with Mercury's form styles.
+This chapter is about the core site only. The Drupal CMS site's forms have a chapter of their own, the next one: Mercury has form styles already, and fixing them is a different job from writing them. Readers of the Drupal CMS site should read this chapter first, for the Drupal part, which is the same on both sites.
+
+The core site starts where the previous chapter left it: the lists are done, and every form wears what the browser gives it.
 
 ## How Drupal draws a form
 
@@ -142,6 +143,8 @@ Then turn it on (**Extend**, Contact), and in **Structure** › **Contact forms*
 
 %% Author: code/chapter20/site/02-contact.php does all of this, on both sites, including the Spanish form name (Escribe al club) and message. %%
 
+> **Webform:** For one contact form, the Contact module is enough. Many Drupal sites use [Webform](https://www.drupal.org/project/webform) instead, one of the most used contributed modules: forms of any length, with conditions, pages, file uploads and the answers kept on the site, built in the browser. Drupal CMS uses it for its own contact form, and Book 1's last chapter suggests it for signing up for a hike. Its forms are made with the Form API too, so `form.css` styles them as it styles this one; Webform adds a few classes of its own (`webform-submission-form`, `webform-element-description`) for the parts core's forms don't have.
+
 The form needs no CSS of its own: it's made of the fields and buttons the previous sections styled. That's the payoff of styling elements rather than forms.
 
 ![The Write to the club form: Your name, Your email address, Subject and Message, the CAPTCHA in its frame, and a filled Send message button beside an outlined Preview button](images/20-contact.png)
@@ -269,7 +272,7 @@ What a member's page shows is the user's display, as for content, in **Configura
 
 - **Picture** first, label hidden, in the **Album square** image style (the square crop the albums use), not linked.
 - **Camera** with its label above, and **About me** with no label: it's the member's own words.
-- **Member for** disabled. Core's "Member for 3 weeks 2 days" is printed with an `<h4>` as a label, which skips heading levels, and it's deprecated in Drupal 11.5 and goes in Drupal 13 ([the change record](https://www.drupal.org/node/3611943) says to use the Created field instead; exercise 6 does).
+- **Member for** disabled. Core's "Member for 3 weeks 2 days" is printed with an `<h4>` as a label, which skips heading levels, and it's deprecated in Drupal 11.5 and goes in Drupal 13 ([the change record](https://www.drupal.org/node/3611943) says to use the Created field instead; exercise 5 does).
 
 %% Author: code/chapter20/site/04-profile.php does this on both sites. %%
 
@@ -299,72 +302,6 @@ Now the template is used:
 
 The **Hikes** tab is Book 1's: the hikes a member leads, a view with a tab of its own. And **Contact** is the personal contact form from the Contact module, which members allowed in their account settings: Write to Jordi, without his address.
 
-## On Drupal CMS
-
-The Drupal CMS site needs the same modules first: Contact from Composer (Drupal CMS is on Drupal 11, where core's Contact is deprecated; the contributed one replaces it), Inline Form Errors on, and the Write to the club form. The same site scripts as on the core site do it.
-
-### What Mercury has
-
-Mercury has form styles, in `src/main.css`, in Tailwind's `components` layer: fields with only a line under them, labels that turn the accent color when their field has focus, buttons filled with the primary color, errors in Tailwind's `red-500`. Send the contact form with mistakes, and you see their problems on the club's site.
-
-![The contact form on the Drupal CMS site after a bad send, before this chapter: the email field's label and background in pale peach, almost invisible, a browser bubble asking to fill out the field, and both buttons filled green](images/20-cms-contact-before.png)
-*Figure 20.20: The contact form on Mercury's styles. The focused field's label is the club's tint, which is a background color.*
-
-- **The focused label** is in `accent`, which Chapter 6 mapped to the club's tint, a background color: about 1.2:1 on the page.
-- **The line under a field** is in the border color, about 1.3:1: below the 3:1 a field's edge needs.
-- **The errors** are `red-500`, about 3.5:1: too light for small text.
-- **Every button is filled**, so Preview looks as important as Send message.
-- **Help text and check boxes** are styled for Webform's forms only; on core's forms, a checkbox's label is a bold block under its box.
-
-### The form styles in a file of their own
-
-Mercury is our copy, so we can change these rules where they are. We moved them into a file of their own first, `src/forms.css`, imported by `main.css` and still in the `components` layer, so the chapter's changes are in one place, and each says why:
-
-<!-- include: code/chapter20/steps/05-cms/cms/mercury/src/forms.css as=mercury/src/forms.css -->
-
-<!-- diff: code/chapter19/steps/05-cms/cms/mercury/src/main.css code/chapter20/steps/05-cms/cms/mercury/src/main.css as=mercury/src/main.css -->
-
-The error color is Mercury's `destructive`, which `theme.css` now sets to the club's new `error` role; `tokens.py --tailwind` wrote the red scale into `src/tokens.css`, as `tokens.py` did for the core theme. Two classes in `forms.css` need a word: `input.button` (Mercury's) weighs a class and an element, more than `.button--primary` alone, so the filled button's selector has two classes. That's the cascade inside one layer, as before layers existed.
-
-<!-- diff: code/chapter19/steps/05-cms/cms/mercury/src/theme.css code/chapter20/steps/05-cms/cms/mercury/src/theme.css as=mercury/src/theme.css -->
-
-Then build, as in Chapter 6: `ddev npm run build` in the theme's folder.
-
-### The messages
-
-Mercury shows status messages as small windows floating at the bottom right of the screen, in Tailwind's fixed greens and reds. That suits a message that confirms something, less an error summary: on the contact form it covered the form it was about, it was far from the fields a screen magnifier user was looking at, and in dark mode it stayed a bright pink box. Our copy of Mercury's `status-messages.html.twig` keeps its markup, its icons and its close button, and changes the classes: the messages stay at the top of the content, in a box like the core site's, with the roles' colors. And one attribute: Mercury gave each message `role="contentinfo"`, the role of a page's footer, so a screen reader listed every message as a footer. Starterkit's `alert` and `status` replace it.
-
-<!-- diff: code/chapter19/steps/05-cms/cms/mercury/templates/misc/status-messages.html.twig code/chapter20/steps/05-cms/cms/mercury/templates/misc/status-messages.html.twig as=mercury/templates/misc/status-messages.html.twig -->
-
-Without the fixed position, the messages went to the very top of the page, above the header. On the Drupal CMS site, the page's layout is Canvas's (Chapter 17), and when it has no Messages block, Canvas prints the messages before everything else. The fix is site building: in Canvas's page layout, open the **Library**, find **Messages** under **Blocks**, and drag it above the page's content.
-
-%% Author: code/chapter20/site/05-cms.php places the block (and turns its component on: Canvas makes a component for every block, but leaves most of them disabled) and sets Hide if empty on the Search view's two title fields (next section). The Canvas steps by hand are untested; screenshots to take. %%
-
-![The contact form on the Drupal CMS site after a bad send: under the title, a white box with a red stripe listing the four errors as links, then the fields with a red line under each wrong one and a red message, and a filled Send message button beside an outlined Preview button](images/20-cms-contact-errors.png)
-*Figure 20.21: The same errors on the Drupal CMS site.*
-
-![The bottom of the same form in dark mode: the errors in a lighter red, the CAPTCHA picture on white with a green reload arrow](images/20-cms-contact-dark.png)
-*Figure 20.22: In dark mode, with the CAPTCHA's reload arrow.*
-
-The CAPTCHA's reload arrow is replaced the same way as on the core site: `css/captcha.css` is the core site's file with the club's color names from Tailwind, outside Tailwind's layers, through `libraries-override` in `mercury.info.yml`.
-
-### The search page
-
-Drupal CMS's Search view gives its two title fields (one for content, one for Canvas pages) the class `text-2xl` in the view's settings. Tailwind builds only the classes it finds in the theme's files, and a view's settings are in the database, so `text-2xl` was never built, and the titles were full-size `<h2>`s. `@source inline()` names a class for Tailwind to build anyway, and the `main.css` diff above has it, with a comment. Each result also had an empty `<h2>` for whichever title field didn't apply; **Hide if empty** on both fields, in the view, removes it. The filters wrap, line up at the bottom, and the keywords take a row of their own.
-
-![The search page on the Drupal CMS site: the keywords on a line, the Area, Content type and Difficulty checkboxes beside each other under it with the Search button, then the results with medium-size titles and the matching words in green](images/20-cms-search.png)
-*Figure 20.23: The search page in Mercury.*
-
-### The login pages aren't Mercury's
-
-Open `/user/login` on the Drupal CMS site, and you're in another theme: Drupal CMS turns on **Gin Login**, which shows the login, registration and password pages in the admin theme, Gin, with a picture beside the form. Those pages are Gin's, not Mercury's, and this chapter leaves them alone. If you'd rather have them in the club's theme, uninstall Gin Login (**Extend** › **Uninstall**), and they're Mercury pages, styled by `forms.css`.
-
-![The Drupal CMS login page: the Drupal drop logo, Log in, the two fields and a blue Log in button on white, beside a patterned picture](images/20-cms-login.png)
-*Figure 20.24: The login page on the Drupal CMS site, from Gin Login.*
-
-![The comment form on an album on the Drupal CMS site: Subject and Comment with a line under each, the Text format select and its tips, a filled Save button and an outlined Preview button](images/20-cms-comment-form.png)
-*Figure 20.25: The comment form on the Drupal CMS site, where comments use plain text.*
-
 ## Summary
 
 You can now:
@@ -378,19 +315,17 @@ You can now:
 - alter a form from a theme for how it looks and reads, and know what to leave to a module;
 - replace a module's stylesheet with `libraries-override`, and say when the replacement has to be outside the layers;
 - give CKEditor 5 the club's colors through its custom properties;
-- move and style Drupal's tabs, and give users a template per view mode;
-- do the same in Mercury: fix its form rules in a file of their own, put its messages in the page, and get Tailwind to build a class that only a view knows.
+- move and style Drupal's tabs, and give users a template per view mode.
 
-The forms are done, and so is every kind of page the club's sites have. The next chapter goes back to the components, and puts them in the editors' hands: in Canvas on the Drupal CMS site, and in Layout Builder on the core site.
+The core site's forms are done. The next chapter does the same on the Drupal CMS site, where Mercury's own form styles need fixing. If you follow the book on the core site only, skip it: the chapter after it goes back to the components, and puts them in the editors' hands, in Layout Builder on the core site and in Canvas on the Drupal CMS site.
 
 ## Exercises
 
 1. Send the contact form with mistakes on `/es/contact`. Are the summary, the messages and the button in Spanish? If one isn't, find the string in **Configuration** › **Regional and language** › **User interface translation**, and translate it.
 2. The password meter's Fair is the accent color. Check it with a contrast checker against the bar's empty part and against the page, in light and dark mode. Does a bar like this need 3:1 (WCAG 1.4.11), when the strength is written under it too? If you think it does and it doesn't pass, which of the club's colors would?
-3. The Hikes page on the Drupal CMS site has the Difficulty filter too. Which rules in `forms.css` style it? Make the select as wide as its longest choice instead of 40rem, for exposed filters only.
-4. The search form's **Type** filter is a select list. Make it a set of radio buttons in **Format** › **Exposed form** › **Settings** of the view (Better Exposed Filters, if Book 1 turned it on, or the filter's own settings). Does `form.css` need anything for them? *(challenge)*
-5. Inline Form Errors' summary is a sentence with links. Turn it into an error summary as GOV.UK's design system has one: a box at the top of the form, with a heading, "There is a problem", a list of the errors as links, and the focus on the box when the page loads, so a screen reader reads it first. You need the template, a little CSS and a behavior. *(challenge)*
-6. Show when a member joined, as a fact under Camera: "Member since: November 2026", from the user's Created field, which the deprecation notice for Member for recommends. *(advanced)* (The answer is in Appendix B.)
+3. The search form's **Type** filter is a select list. Make it a set of radio buttons in **Format** › **Exposed form** › **Settings** of the view (Better Exposed Filters, if Book 1 turned it on, or the filter's own settings). Does `form.css` need anything for them? *(challenge)*
+4. Inline Form Errors' summary is a sentence with links. Turn it into an error summary as GOV.UK's design system has one: a box at the top of the form, with a heading, "There is a problem", a list of the errors as links, and the focus on the box when the page loads, so a screen reader reads it first. You need the template, a little CSS and a behavior. *(challenge)*
+5. Show when a member joined, as a fact under Camera: "Member since: November 2026", from the user's Created field, which the deprecation notice for Member for recommends. *(advanced)* (The answer is in Appendix B.)
 
 ## Want to know more?
 

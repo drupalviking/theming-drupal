@@ -2,7 +2,7 @@
 
 /**
  * @file
- * Chapter 20, exercise 6 (Appendix B): "Member since", from the user's
+ * Chapter 20, exercise 5 (Appendix B): "Member since", from the user's
  * Created field, on a member's page. By hand: Manage display, Created
  * enabled under Camera, label Above, Default format with a custom date
  * format, F Y (November 2026). Its label has no form in Drupal: it's a base

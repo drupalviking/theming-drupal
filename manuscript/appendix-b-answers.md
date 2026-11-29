@@ -179,7 +179,7 @@ Then the block, in **Block layout**: **Place block** in the Content region, **Mo
 
 We tested it on the core site: on Membership fees for 2027, More news lists the photo competition, the walk for new members and the winter hike, without the fees; on the Spanish page it says Más noticias and Todas las noticias (a translation of the display's title and link text, in **Translate view**); and hike pages don't have it.
 
-## Chapter 20, exercise 6: when a member joined
+## Chapter 20, exercise 5: when a member joined
 
 Most of it is site building again. Every user has a **Created** field, the time the account was made, and since Drupal 11.5 it can be shown on the user's page, which is what the deprecation notice for Member for points to. In **Configuration** › **People** › **Account settings** › **Manage display**:
 
@@ -192,11 +192,11 @@ The label is the field's, "Created", and Drupal has no form to change it: Create
 
 Then the theme: Created should be a fact beside Camera, in the same description list. Two small changes. The field suggestion hook adds it to the user's facts, so it gets `field--fact.html.twig`:
 
-<!-- diff: code/chapter20/steps/05-cms/core/lens_trail/src/Hook/LensTrailHooks.php code/chapter20/snippets/member-since/LensTrailHooks.php as=src/Hook/LensTrailHooks.php -->
+<!-- diff: code/chapter20/steps/04-profile/core/lens_trail/src/Hook/LensTrailHooks.php code/chapter20/snippets/member-since/LensTrailHooks.php as=src/Hook/LensTrailHooks.php -->
 
 And `user--full.html.twig` prints it inside the `<dl>`, and leaves it out of the rest of `content`:
 
-<!-- diff: code/chapter20/steps/05-cms/core/lens_trail/templates/user/user--full.html.twig code/chapter20/snippets/member-since/user--full.html.twig as=templates/user/user--full.html.twig -->
+<!-- diff: code/chapter20/steps/04-profile/core/lens_trail/templates/user/user--full.html.twig code/chapter20/snippets/member-since/user--full.html.twig as=templates/user/user--full.html.twig -->
 
 The `<time>` element comes from the formatter, with the full date in its `datetime` attribute for machines. "Member since" is translatable like any other configuration (**Configuration** › **Regional and language** › **Configuration translation**: "Miembro desde").
 

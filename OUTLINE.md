@@ -7,7 +7,7 @@ The chapter-by-chapter plan for *Theming Drupal*, for the author to grill. Propo
 **In every chapter**: the opening says what state the two sites start in; every step is done on the core site (`lens_trail`, plain CSS) and on the Drupal CMS site (`mercury`, Tailwind), in the format the pilot chapter decides; accessibility is checked as we go (keyboard, focus, contrast, reduced motion); a summary, exercises, and "Want to know more?".
 
 **Running threads**:
-- **Override as little as possible** (the author, 2026-11-07). Every template, theme hook or preprocess function a theme overrides is a copy the theme now owns: core and contrib fix bugs and accessibility problems in their version, and the theme's copy doesn't get the fixes. A theme with a hundred overrides is a fork of half of Drupal. The order to try things in: site building first (view modes, display settings, formatters, block settings: Book 1), then CSS on the markup Drupal already gives, then `attributes` and classes, then *one* template for a specific suggestion (`node--hike--card`, not `node`), then a component called from that template, and only then preprocess. Every chapter that adds an override says why the cheaper options weren't enough; Chapter 10 makes the case in full; Chapter 25 shows the cost at upgrade time.
+- **Override as little as possible** (the author, 2026-11-07). Every template, theme hook or preprocess function a theme overrides is a copy the theme now owns: core and contrib fix bugs and accessibility problems in their version, and the theme's copy doesn't get the fixes. A theme with a hundred overrides is a fork of half of Drupal. The order to try things in: site building first (view modes, display settings, formatters, block settings: Book 1), then CSS on the markup Drupal already gives, then `attributes` and classes, then *one* template for a specific suggestion (`node--hike--card`, not `node`), then a component called from that template, and only then preprocess. Every chapter that adds an override says why the cheaper options weren't enough; Chapter 10 makes the case in full; Chapter 26 shows the cost at upgrade time.
 - **Design tokens.** One token file from Penpot (`design/tokens.json`, W3C DTCG format) is the source of every color, size and font. `tokens.py` (Python, no npm; in the project's `scripts/`) turns it into CSS custom properties for `lens_trail` and Tailwind's `@theme` for `mercury`.
 - **The design is the readers' too** (the author, 2026-11-07). Everything from Chapter 3 is in the repository, under the book's CC BY-SA license: the Penpot file itself (`design/lens-and-trail.penpot`, Penpot's export format, to import into the reader's own free account), the tokens (`design/tokens.json`), and the wireframes as SVG and PNG, for readers who don't use Penpot at all. Every later change to the design ("Revisiting the design") updates all three.
 - **"Revisiting the design" boxes.** When a later chapter finds that a design decision from Chapter 3 doesn't work (a color that fails contrast in dark mode, a font size too small in Spanish), it changes the design in the open: Penpot, then tokens, then rebuild. That's how a real project changes course.
@@ -91,7 +91,7 @@ Split from "Generating the Themes" (the author, 2026-11-08): this chapter is the
 - The tokens in use: custom properties, `color-mix()`, `light-dark()` and **dark mode** (system preference, and a toggle with theme settings later in Chapter 10).
 - Self-hosted **variable fonts** with `@font-face` and `font-display`.
 - **Reduced motion** and **forced colors** in the base layer.
-- CSS nesting, container queries, `:has()`, logical properties (ready for right-to-left in Chapter 24). Baseline dates in `data/numbers.yml`.
+- CSS nesting, container queries, `:has()`, logical properties (ready for right-to-left in Chapter 25). Baseline dates in `data/numbers.yml`.
 - Aggregation: what Drupal does with your files in production (Performance settings).
 - CMS site: Tailwind's layers and `@theme`, `npm run build`, what the built file contains.
 
@@ -117,7 +117,7 @@ Split from "Generating the Themes" (the author, 2026-11-08): this chapter is the
 
 - Render arrays as seen from Twig: what's in `content`, `#cache`, why printing a field's value directly loses cache tags.
 - `{% extends %}`, `{% embed %}`, `{% include %}`, macros.
-- Translation in templates (`{% trans %}`, `|t`, placeholders) — foundation for Chapter 24.
+- Translation in templates (`{% trans %}`, `|t`, placeholders) — foundation for Chapter 25.
 - Twig's sandbox and what Drupal doesn't allow, and why (security).
 - Debugging: `dump()`, Devel's `dpm`/`devel_dump` (and its state on Drupal 12), the Twig debug comments.
 
@@ -134,7 +134,7 @@ Split from "Generating the Themes" (the author, 2026-11-08): this chapter is the
 - The **Hike card**: built as a component, used from a node template (the Card view mode from Book 1).
 - Props vs slots; variants; `include` vs `embed`.
 - Component CSS in layers; container queries for a card that fits any column.
-- CMS site: the same card with Tailwind; how it shows up in Canvas (detailed in Chapter 21).
+- CMS site: the same card with Tailwind; how it shows up in Canvas (detailed in Chapter 22).
 - SDC Styleguide on this card: demos, hiding other modules' and themes' components (the author, 2026-11-12: it stays; the rest in Appendix D).
 
 ### 14. Images
@@ -198,14 +198,23 @@ The author's deep dive; every variant built for a real reason on the club's site
 - The user page (Jordi's profile from Book 1's Chapter 15) and the login page.
 - Status messages (`status-messages.html.twig`).
 
-### 21. Components in Canvas and Layout Builder
+### 21. Forms on the Drupal CMS Site
+
+Split from Chapter 20 (the author, 2026-11-29), so readers of the core site alone can skip it.
+
+- Mercury's form rules: what they get wrong on the club's site, moved into `src/forms.css` and fixed.
+- Status messages: Mercury's floating toast put in the page; the Messages block in Canvas's page layout.
+- The search page: classes typed into a view (`@source inline`), empty headings, the filters.
+- The CAPTCHA, the comment form; the login pages and Gin Login.
+
+### 22. Components in Canvas and Layout Builder
 
 - CMS site: our SDC components as Canvas building blocks; props that make sense to editors; schema requirements; the Hike card and the hero in Canvas.
 - Core site: the same components in Layout Builder (block plugins, or the hero through a content block).
 - Book 1's backlog item: "Build your own Canvas component".
 - What editors can break, and how the schema stops them.
 
-### 22. Error and Maintenance Pages
+### 23. Error and Maintenance Pages
 
 From `research/choosing-an-approach.md`, section 9; to try on the sites.
 
@@ -218,7 +227,7 @@ From `research/choosing-an-approach.md`, section 9; to try on the sites.
 
 ## Part 3: Finishing
 
-### 23. Accessibility and Performance
+### 24. Accessibility and Performance
 
 The final pass over both finished themes (accessibility has been checked in every chapter).
 
@@ -226,13 +235,13 @@ The final pass over both finished themes (accessibility has been checked in ever
 - Performance: Core Web Vitals, fonts, images, CSS and JS size, aggregation, the render cache and cache metadata in templates (from Chapter 11), BigPipe.
 - Fixing what we find, with "Revisiting the design" where needed.
 
-### 24. Multilingual Theming
+### 25. Multilingual Theming
 
 - English and Spanish (Book 1's Chapter 18): longer strings, the language switcher (Chapter 15), `lang` and `dir` attributes, translated strings in Twig and JS (`Drupal.t()`).
 - Right-to-left readiness with logical properties (Chapter 8), tested with a right-to-left language turned on for a moment.
 - Fonts that cover the languages.
 
-### 25. Keeping a Theme Up to Date
+### 26. Keeping a Theme Up to Date
 
 - Core changes that reach themes (template changes, deprecations, Twig versions); reading change records.
 - What our overrides cost at upgrade time: going through every template and hook the theme overrides, and why the club's theme has few (Chapter 10).

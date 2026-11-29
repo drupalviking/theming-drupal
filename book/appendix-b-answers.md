@@ -488,7 +488,7 @@ Then the block, in **Block layout**: **Place block** in the Content region, **Mo
 
 We tested it on the core site: on Membership fees for 2027, More news lists the photo competition, the walk for new members and the winter hike, without the fees; on the Spanish page it says Más noticias and Todas las noticias (a translation of the display's title and link text, in **Translate view**); and hike pages don't have it.
 
-## Chapter 20, exercise 6: when a member joined
+## Chapter 20, exercise 5: when a member joined
 
 Most of it is site building again. Every user has a **Created** field, the time the account was made, and since Drupal 11.5 it can be shown on the user's page, which is what the deprecation notice for Member for points to. In **Configuration** › **People** › **Account settings** › **Manage display**:
 

@@ -242,7 +242,7 @@ SHOTS = {
         ("cms", "19-cms-archive", "cms", "/hikes/archive/202612", 1280, 800, False),
     ],
     # Before: Chapter 19's theme on the site (tools/use-step.sh 19 05), the
-    # rest with Chapter 20's last step. Run 05-cms.php first on the CMS site.
+    # rest with Chapter 20's last step.
     "20": [
         ("before", "20-register-before", "core", "/user/register", 1280, 1000, False),
         ("before", "20-contact-before", "core", "/contact", 1280, 1000, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
@@ -263,12 +263,17 @@ SHOTS = {
         ("dark", "20-captcha-dark", "core", "/user/register", 1280, 500, False, ".captcha"),
         ("profile", "20-profile", "core", "/user/9", 1280, 700, "ailsa"),
         ("profile", "20-profile-phone", "core", "/user/9", 360, 800, "ailsa"),
-        ("cms-before", "20-cms-contact-before", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
-        ("cms", "20-cms-contact-errors", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
-        ("dark", "20-cms-contact-dark", "cms", "/contact", 1280, 900, False, ".captcha", ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
-        ("cms", "20-cms-search", "cms", "/search?keywords=hill", 1280, 1000, False),
-        ("cms", "20-cms-login", "cms", "/user/login", 1280, 800, False),
-        ("cms", "20-cms-comment-form", "cms", "/galleries/pentlands-21-november", 1280, 900, "ailsa", ".comment-form"),
+    ],
+    # Before: Chapter 19's Mercury on the site (tools/use-step.sh 19 05), the
+    # rest with Chapter 21's step, after Chapter 20's 01-elements.php and
+    # 02-contact.php and Chapter 21's 01-cms.php on the Drupal CMS site.
+    "21": [
+        ("before", "21-contact-before", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("forms", "21-contact-errors", "cms", "/contact", 1280, 900, False, None, ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("dark", "21-contact-dark", "cms", "/contact", 1280, 900, False, ".captcha", ["#edit-name=Lucía", "#edit-mail=lucia", "#edit-submit"]),
+        ("forms", "21-search", "cms", "/search?keywords=hill", 1280, 1000, False),
+        ("forms", "21-login", "cms", "/user/login", 1280, 800, False),
+        ("forms", "21-comment-form", "cms", "/galleries/pentlands-21-november", 1280, 900, "ailsa", ".comment-form"),
     ],
 }
 

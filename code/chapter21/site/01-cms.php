@@ -2,7 +2,7 @@
 
 /**
  * @file
- * Chapter 20 on the Drupal CMS site, done by hand in the book:
+ * Chapter 21, the forms on the Drupal CMS site, done by hand in the book:
  * - The Messages block (Canvas's page layout: Library > Blocks > Messages,
  *   dragged above the page's content).
  * - The Search view's two title fields (one for content, one for Canvas
