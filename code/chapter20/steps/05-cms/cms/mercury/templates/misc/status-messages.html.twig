@@ -1,0 +1,97 @@
+{#
+/**
+ * @file
+ * Theme override for status messages.
+ *
+ * Displays status, error, and warning messages, grouped by type.
+ *
+ * An invisible heading identifies the messages for assistive technology.
+ * Sighted users see a colored box. See
+ * https://www.w3.org/TR/WCAG-TECHS/H69.html for info.
+ *
+ * Add an ARIA label to the contentinfo area so that assistive technology
+ * user agents will better describe this landmark.
+ *
+ * Available variables:
+ * - message_list: List of messages to be displayed, grouped by type.
+ * - status_headings: List of all status types.
+ * - attributes: HTML attributes for the element, including:
+ *   - class: HTML classes.
+ */
+#}
+{{ attach_library('mercury/messages') }}
+{#
+  The club: the messages stay where Drupal puts them, at the top of the
+  content, instead of floating over the page's bottom corner, where they
+  covered the form they were about. And in the club's colors, so they follow
+  dark mode: a stripe and an icon in the type's color on the card's color.
+#}
+<div data-drupal-messages class="mb-6 flex max-w-2xl flex-col gap-3">
+  {% for type, messages in message_list %}
+    {% if type == 'status' %}
+      {% set type_class = 'border-primary [&_.message-header]:text-primary' %}
+      {% set type_icon = 'check-circle' %}
+    {% elseif type == 'info' %}
+      {% set type_class = 'border-primary [&_.message-header]:text-primary' %}
+      {% set type_icon = 'info' %}
+    {% elseif type == 'warning' %}
+      {% set type_class = 'border-club-accent [&_.message-header]:text-club-accent-text' %}
+      {% set type_icon = 'warning' %}
+    {% elseif type == 'error' %}
+      {% set type_class = 'border-destructive [&_.message-header]:text-destructive' %}
+      {% set type_icon = 'x-circle' %}
+    {% endif %}
+    <div
+      class="message-item flex max-h-[calc(100vh-12rem)] flex-row items-start gap-2 overflow-y-auto rounded-md border-s-4 bg-card p-4 text-foreground transition-all duration-300 ease-out {{
+      type_class
+      }}"
+      data-message-item
+      role="contentinfo"
+      aria-label="{{ status_headings[type] }}"
+    >
+      <div class="message-header flex shrink-0">
+        <div class="message-{{ type }}-icon my-auto">
+          {{
+            include(
+              '@mercury/components/icon/icon.twig',
+              {
+                icon: type_icon,
+                icon_size: 'medium'
+              },
+              with_context: false
+            )
+          }}
+        </div>
+        <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+      </div>
+      <div class="message-body my-auto grow text-base xl:text-lg [&_a]:underline [&_a]:underline-offset-2">
+        {% if (messages|length) > 1 %}
+          <ul class="flex list-none flex-col gap-2 px-0">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          {{ messages|first }}
+        {% endif %}
+      </div>
+      <button
+        type="button"
+        class="shrink-0 cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
+        data-message-close
+        aria-label="{{ 'Close message'|t }}"
+      >
+        {{
+          include(
+            '@mercury/components/icon/icon.twig',
+            {
+              icon: 'x',
+              icon_size: 'small'
+            },
+            with_context: false
+          )
+        }}
+      </button>
+    </div>
+  {% endfor %}
+</div>

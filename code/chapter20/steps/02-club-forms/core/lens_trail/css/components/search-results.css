@@ -1,0 +1,61 @@
+/**
+ * @file
+ * The search page: the form, then the results.
+ *
+ * Attached by lens_trail's preprocess_views_view hook to the Search view.
+ * The form's layout comes from views.css (Chapter 19); here the search field
+ * gets a line of its own, and the three filters and the button share the
+ * next one.
+ */
+@layer components {
+  .view--search .form-item-keys {
+    flex-basis: 100%;
+    max-inline-size: none;
+
+    & input {
+      max-inline-size: 40rem;
+    }
+  }
+
+  .view--search .view__content {
+    margin-block-start: var(--space-l);
+  }
+
+  /* One result: the title (an h2, from the view's field settings), the type
+     of content, and the words around the match. */
+  .view--search .views-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    max-inline-size: 40rem;
+    padding-block: var(--space-s);
+    border-block-end: var(--border-thin) solid var(--color-border);
+  }
+
+  .search-result__title {
+    margin: 0;
+    font-size: var(--font-size-step-1);
+  }
+
+  .view--search .views-field-type {
+    color: var(--color-muted);
+    font-size: var(--font-size-step--1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Search API marks the words that matched with <strong>. A tint as well
+     as the weight makes them easy to spot in a line of text. */
+  .view--search .views-field-search-api-excerpt strong {
+    padding-inline: 0.15em;
+    border-radius: var(--radius-small);
+    background-color: var(--color-tint);
+    color: var(--color-on-tint);
+  }
+
+  /* An empty excerpt (a page whose match was only in its title). */
+  .view--search .views-field-search-api-excerpt:has(.field-content:empty) {
+    display: none;
+  }
+}

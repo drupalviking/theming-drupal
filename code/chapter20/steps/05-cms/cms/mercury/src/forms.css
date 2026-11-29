@@ -1,0 +1,184 @@
+/**
+ * @file forms.css
+ * Forms: labels, fields, buttons, errors. Mercury's own form rules, moved
+ * out of main.css into a file of their own, and changed where the club's
+ * design or WCAG asks for it (each change says why).
+ *
+ * In Tailwind's components layer, as they were in main.css: the utility
+ * classes in a template still win over them.
+ */
+@layer components {
+  .webform-submission-form {
+    .visually-hidden {
+      @apply sr-only;
+    }
+  }
+
+  .webform-submission-form,
+  .fieldset-wrapper,
+  *[id^="edit-page-"] {
+    @apply flex flex-col gap-8;
+  }
+
+  fieldset:not(.webform-type-fieldset) .fieldset-wrapper {
+    @apply gap-1;
+  }
+
+  /* The club: every form, not only Webform's, gets space between its
+     fields. */
+  form > .form-item,
+  form > .form-wrapper,
+  form > fieldset {
+    @apply mb-6;
+  }
+
+  label,
+  .fieldset-legend {
+    @apply mb-1 block text-sm font-semibold md:text-base;
+  }
+
+  /* Mercury colored the label of the focused field with accent, which is
+     the club's tint: about 1.2:1 on the page. The action color passes. */
+  .form-item:focus-within,
+  .fieldgroup:focus-within {
+    > label,
+    .fieldset-legend {
+      @apply text-primary;
+    }
+  }
+
+  /* The club: help text under a field, for every form (Mercury had it for
+     Webform only), in the muted color. */
+  .webform-element-description,
+  .description {
+    @apply mt-2 text-sm text-muted-foreground;
+  }
+
+  /* Mercury's red-500 is 3.4:1 on the page; destructive is the club's error
+     color (theme.css). The star is only for the eye: screen readers hear
+     "required" from the field itself. */
+  .form-required::after {
+    @apply ml-1 text-destructive;
+    content: "*";
+    content: "*" / "";
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  textarea,
+  select {
+    /* The club: the line under a field is in the muted color, not the
+       border color: it's the only thing that shows where the field is, so
+       it needs 3:1 (WCAG 1.4.11). And no wider than a line of text: 40rem. */
+    @apply w-full max-w-[40rem] border-0 border-b border-muted-foreground bg-transparent text-base outline-none;
+    /* @todo Add p-1.5 when this is fixed in Canvas: https://www.drupal.org/i/3572963. */
+    padding: calc(var(--spacing) * 1.5);
+  }
+
+  /* Mercury drew the focused field on a tint. The club: a thicker line in
+     the action color, and the focus ring from theme.css (outline: none
+     above is Mercury's, and theme.css's :focus-visible comes after it). */
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  input[type="url"]:focus,
+  input[type="number"]:focus,
+  input[type="password"]:focus,
+  input[type="search"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  textarea:focus,
+  select:focus {
+    @apply border-b-2 border-primary;
+  }
+
+  input::placeholder,
+  textarea::placeholder,
+  select {
+    @apply text-muted-foreground;
+  }
+
+  /* The club: a chosen option is text, not a placeholder. */
+  select:has(option:checked:not([value=""])),
+  select:focus {
+    @apply text-foreground;
+  }
+
+  /* The club: check boxes and radio buttons in the action color, beside
+     their labels (Mercury did this for Webform only). */
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply size-5 shrink-0;
+    accent-color: var(--primary);
+  }
+
+  .form-type-checkbox,
+  .form-type-radio,
+  .webform-type-checkbox.form-item,
+  .webform-type-radio.form-item {
+    @apply flex flex-wrap items-center gap-2;
+
+    label {
+      @apply m-0 font-normal;
+    }
+
+    .description {
+      @apply mt-0 basis-full ps-7;
+    }
+  }
+
+  /* Mercury filled every button. The club, as on the core site: the main
+     button is filled (Drupal gives it button--primary, or it's alone), the
+     others (Preview, Remove) are outlined. */
+  .form-submit,
+  input.button {
+    @apply min-h-11 cursor-pointer rounded-lg border-2 border-primary bg-transparent px-5 py-2 text-base font-semibold text-primary;
+  }
+
+  .form-submit:hover,
+  input.button:hover {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  /* input.button above weighs more than one class: so two classes here. */
+  .form-submit.button--primary,
+  .form-actions > .form-submit:only-child {
+    @apply bg-primary text-primary-foreground;
+
+    &:hover {
+      @apply bg-primary/85 text-primary-foreground;
+    }
+  }
+
+  .form-actions {
+    @apply flex flex-wrap gap-3;
+  }
+
+  /* Errors (with Inline Form Errors): the error color, and a thicker line so
+     the error isn't shown by color alone (WCAG 1.4.1). */
+  .form-item--error input,
+  .form-item--error textarea,
+  .form-item--error select,
+  [aria-invalid="true"] {
+    @apply border-b-2 border-destructive;
+  }
+
+  .form-item--error-message {
+    @apply mt-1 mb-3 basis-full text-sm font-semibold text-destructive;
+  }
+
+  .webform-options-display-one-column {
+    @apply flex flex-col gap-2;
+  }
+
+  .progress-text {
+    @apply text-inherit!;
+  }
+}

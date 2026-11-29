@@ -1,0 +1,216 @@
+/**
+ * @file
+ * Form elements: the label, the field, its description and its error, on
+ * the markup Drupal's Form API gives every form. Buttons are in button.css.
+ */
+@layer components {
+  /* One form item: the label, the field, the error and the description,
+     one under the other. Long enough for an email address, short enough to
+     read across: wide screens don't stretch it. */
+  .form-item {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3xs);
+    max-inline-size: 40rem;
+    margin-block: var(--space-m);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block: var(--space-l) 0;
+  }
+
+  /* Labels and the legend of a group of fields. */
+  .form-item > label,
+  .fieldset__legend,
+  legend {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* The required marker: a star after the label, in the error color. The
+     field itself has the required attribute, which is what a screen reader
+     says, so the star's alternative text (after the slash) is empty and it
+     isn't read out as "star" as well. Browsers without alternative text for
+     content drop the second line and keep the first. */
+  .form-required::after {
+    content: "*";
+    content: "*" / "";
+    margin-inline-start: var(--space-3xs);
+    color: var(--color-error);
+  }
+
+  /* Text fields, selects and text areas, by the classes Drupal gives each
+     type. A border of 3:1 or more against the page (WCAG 2.2 1.4.11): the
+     club's border color is for lines that only decorate, so fields take the
+     muted text color. */
+  :is(.form-text, .form-email, .form-search, .form-tel, .form-url, .form-number, .form-date, .form-time, .form-select, .form-textarea) {
+    max-inline-size: 100%;
+    min-block-size: var(--size-target);
+    padding: var(--space-3xs) var(--space-xs);
+    border: var(--border-thin) solid var(--color-muted);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &:hover {
+      border-color: var(--color-text);
+    }
+
+    &:disabled {
+      border-style: dashed;
+      color: var(--color-muted);
+      cursor: not-allowed;
+    }
+
+    &::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+  }
+
+  /* Text fields fill the form item; a select is as wide as its longest choice. */
+  :is(.form-text, .form-email, .form-search, .form-tel, .form-url) {
+    inline-size: 100%;
+  }
+
+  /* A text area (with or without an editor), and the two password fields,
+     take the form item's whole width: their wrappers would otherwise shrink
+     to their content. */
+  :is(.form-type-textarea, .text-format-wrapper, .form-type-password-confirm) {
+    align-items: stretch;
+  }
+
+  /* Checkboxes and radio buttons: the browser's own, in the club's color and
+     big enough to hit, with the label beside them. */
+  :is(.form-checkbox, .form-radio) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-action);
+  }
+
+  :is(.form-type-checkbox, .form-type-radio) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-xs);
+    margin-block: var(--space-2xs);
+
+    /* The description starts under the label, not under the box. */
+    & .description {
+      flex-basis: 100%;
+      padding-inline-start: calc(1.25rem + var(--space-xs));
+    }
+  }
+
+  /* A file field: the browser draws its button, and ::file-selector-button
+     lets us give it the club's look (the same as button.css). */
+  .form-file::file-selector-button {
+    min-block-size: var(--size-target);
+    margin-inline-end: var(--space-xs);
+    padding: var(--space-3xs) var(--space-m);
+    border: var(--border-thin) solid var(--color-action);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+    color: var(--color-action);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  .form-file:hover::file-selector-button {
+    background-color: var(--color-tint);
+    color: var(--color-on-tint);
+  }
+
+  label.option {
+    font-weight: var(--font-weight-regular);
+  }
+
+  /* A group of fields, such as the CAPTCHA: a thin frame, the legend on it. */
+  fieldset {
+    max-inline-size: 40rem;
+    margin-block: var(--space-m);
+    padding: var(--space-s) var(--space-m);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    & > legend {
+      padding-inline: var(--space-2xs);
+    }
+  }
+
+  /* The field's description: smaller and quieter than its label. */
+  .form-item .description,
+  .fieldset__description,
+  .form-composite > .fieldset-wrapper > .description {
+    color: var(--color-muted);
+    font-size: var(--font-size-step--1);
+  }
+
+  /* A field with an error: a thicker border in the error color. Color alone
+     isn't enough (WCAG 2.2 1.4.1), so the message under it has an icon and
+     words too. */
+  :is(input, select, textarea)[aria-invalid="true"] {
+    border-width: 2px;
+    border-color: var(--color-error);
+  }
+
+  .form-item--error-message {
+    display: flex;
+    gap: var(--space-2xs);
+    color: var(--color-error);
+
+    /* The icon in the text's color: the SVG is a mask, so the color comes
+       from the background, in light and in dark mode. */
+    &::before {
+      content: "";
+      flex: none;
+      inline-size: 1.1em;
+      block-size: 1.1em;
+      margin-block-start: 0.2em;
+      background-color: currentColor;
+      mask: url(../../images/icons/error.svg) no-repeat center / contain;
+    }
+
+    & a {
+      color: inherit;
+    }
+  }
+
+  /* In forced colors (Windows' high contrast themes), the browser picks the
+     colors; the thicker border still marks the field. The icon would vanish
+     as a background, so it takes the text's color. */
+  @media (forced-colors: active) {
+    .form-item--error-message::before {
+      background-color: CanvasText;
+    }
+  }
+
+  /* Kept from Starterkit (Chapter 8): what makes fields with several values
+     work, such as dragging their rows. */
+  form .field-multiple-table {
+    margin: 0;
+  }
+  form .field-multiple-table .field-multiple-drag {
+    inline-size: 30px;
+    padding-inline-end: 0;
+  }
+  form .field-multiple-table .field-multiple-drag .tabledrag-handle {
+    padding-inline-end: 0.5em;
+  }
+  form .field-add-more-submit {
+    margin: 0.5em 0 0;
+  }
+  tr.odd .form-item,
+  tr.even .form-item {
+    margin-block: 0;
+  }
+  abbr.tabledrag-changed,
+  abbr.ajax-changed {
+    border-block-end: none;
+  }
+}
