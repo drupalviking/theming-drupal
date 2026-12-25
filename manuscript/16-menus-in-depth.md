@@ -133,20 +133,18 @@ Core's menu links can't have fields: they're content, but without bundles you ca
 
 **[Menu Item Extras](https://www.drupal.org/project/menu_item_extras)** makes menu links fieldable. Each menu becomes a **bundle** of menu links, the way each content type is a bundle of nodes, so Main navigation gets **Manage fields**, **Manage form display** and **Manage display** tabs, like a content type. And it hands the rendered fields to the menu template, as `content` in each item. It's actively maintained, and its 3.2 release supports Drupal 10.3 to 12. We chose it over writing a block region per panel, because the panel's content then lives with the link it belongs to, and a second panel is a second link with the same fields.
 
-**[Views Reference](https://www.drupal.org/project/viewsreference)** adds a field type that points at a **view display**, with a few settings per field value, such as whether to show the view's title. The panel's lists are view displays, and this lets the editors choose them on the menu link: the areas today, perhaps the photo themes next year. The alternative is an entity reference to blocks, which works too, but then each list is a block that has to be placed somewhere first. Views Reference's 2.0 release is a beta, and it needed a patch for Drupal 12; the box below has the details.
+**[Views Reference](https://www.drupal.org/project/viewsreference)** adds a field type that points at a **view display**, with a few settings per field value, such as whether to show the view's title. The panel's lists are view displays, and this lets the editors choose them on the menu link: the areas today, perhaps the photo themes next year. The alternative is an entity reference to blocks, which works too, but then each list is a block that has to be placed somewhere first. Views Reference's 2.0 release is still a beta, and on Drupal 12 it needed a patch until December 2026; the box below tells that story.
 
-> **Patches for Drupal 12.** The core site runs Drupal 12, and Views Reference 8.x-2.0-beta14 says it supports it, but on Drupal 12 it doesn't run. When we wrote this (November 2026), there was no fix in its issue queue, so we wrote a patch, in the book's repository at `code/chapter16/patches/viewsreference-drupal-12.patch`. It fixes four things, each a change in Drupal 12:
+> **A patch we no longer need.** The core site runs Drupal 12, and when we first wrote this chapter (November 2026), Views Reference 8.x-2.0-beta14 said it supported Drupal 12, but on Drupal 12 it didn't run. There was no fix in its issue queue, so we wrote a patch. It fixed four things, each a change in Drupal 12:
 >
-> - A method in its form widget, `massageFormValues()`, has no return type, and Drupal 12's base class now declares one. PHP stops with a fatal error on *every* form that shows field widgets, not only the menu link's.
-> - It finds its settings plugins (Include View Title, Pager and so on) by **annotations**, the comments above a class, and Drupal 12 only finds plugins by PHP **attributes**. The patch adds the attribute class, and keeps the annotations for Drupal 11.
-> - Its formatter merges the view's cache information into a copy and throws the copy away. Drupal 12's PHP warns about that, and it's a real bug: a list could stay cached after its view changed.
-> - It sets the view's title in a `template_preprocess_HOOK()` function in its `.module` file, which Drupal 12 no longer calls. Without the fix, the lists in the panel have no headings.
+> - A method in its form widget, `massageFormValues()`, had no return type, and Drupal 12's base class now declares one. PHP stopped with a fatal error on *every* form that shows field widgets, not only the menu link's.
+> - It found its settings plugins (Include View Title, Pager and so on) by **annotations**, the comments above a class, and Drupal 12 only finds plugins by PHP **attributes**.
+> - Its formatter merged the view's cache information into a copy and threw the copy away. Drupal 12's PHP warns about that, and it's a real bug: a list could stay cached after its view changed.
+> - It set the view's title in a `template_preprocess_HOOK()` function in its `.module` file, which Drupal 12 no longer calls. Without the fix, the lists in the panel had no headings.
 >
-> Menu Item Extras' 3.2 release needed nothing. On the Drupal CMS site, which runs Drupal 11, the patch isn't needed, and applies without changing anything that matters. Install both, in the site's folder:
+> In December, Views Reference 8.x-2.0-beta18 fixed all four, so the patch is gone. The list is still worth keeping: when a module says it supports Drupal 12 and doesn't run, these are the usual suspects. Menu Item Extras' 3.2 release needed nothing. Install both, in the site's folder (the same commands work on the Drupal CMS site):
 >
-> <!-- include: code/chapter16/site/03-mega-modules.sh lines=17-24 as=terminal -->
->
-> The site keeps its patches in `patches.lock.json`, as in the images chapter, so `patches-relock` makes that list again and `patches-repatch` applies them.
+> <!-- include: code/chapter16/site/03-mega-modules.sh lines=14-15 as=terminal -->
 
 ### Hikes, as a link of its own
 
@@ -426,7 +424,7 @@ You can now:
 - close what you open with Escape, a click outside and tabbing away, and put the focus back where it belongs;
 - make menu links fieldable with Menu Item Extras, and fill a mega menu from views and media, so the club's editors decide what's in it;
 - find out why a module's template takes over, from the suggestions, and take it back;
-- patch a contributed module for a new Drupal version with composer-patches, and know what to look for;
+- know what to look for when a contributed module says it supports Drupal 12 and doesn't run;
 - build an off-canvas panel as a modal `<dialog>`, and know what the browser does for you there;
 - style core's breadcrumb, with a short version for phones;
 - finish another theme's hamburger, and add a slot to a component for something that has to stay outside its panel.

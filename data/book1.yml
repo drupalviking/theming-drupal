@@ -10,4 +10,4 @@
 # Book 1's public repository. tools/setup.sh clones it next to this book's
 # folder if there's no copy there yet.
 url: https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal.git
-ref: 'c37a523'  # Book 1, main: "Merge pull request #43 from drupalviking/fix/cms-search-link" (2026-11-14)
+ref: '96af789'  # Book 1: "README: the AI module is ready for Drupal 12 since 1.6.0; its recipe isn't" (2026-12-25), the commit the readers' repository's first release was made from (Drupal 12.0.1; Drupal CMS 2.3 on core 11.5.1)
