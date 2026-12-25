@@ -1,0 +1,47 @@
+/**
+ * @file
+ * The tabs: Log in, Create new account, Reset your password on the account
+ * pages; View, Edit, Hikes and Contact on a member's page.
+ *
+ * A row of links on a line, the current one underlined in the action color.
+ * They wrap on a phone; each is as tall as a tap target.
+ */
+@layer components {
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    margin: 0 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+    border-block-end: var(--border-thin) solid var(--color-border);
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--size-target);
+      /* The underline sits on the row's line. */
+      margin-block-end: calc(-1 * var(--border-thin));
+      border-block-end: var(--border-focus) solid transparent;
+      color: var(--color-text);
+      font-weight: var(--font-weight-semibold);
+      text-decoration: none;
+
+      &:hover {
+        border-block-end-color: var(--color-muted);
+      }
+
+      &[aria-current="page"] {
+        border-block-end-color: var(--color-action);
+        color: var(--color-action);
+      }
+    }
+  }
+
+  /* The second row, under the first, is quieter. */
+  .tabs.secondary {
+    margin-block-start: calc(-1 * var(--space-m));
+    border-block-end: 0;
+    font-size: var(--font-size-step--1);
+  }
+}

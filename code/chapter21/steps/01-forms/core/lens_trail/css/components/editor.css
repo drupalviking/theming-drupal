@@ -1,0 +1,53 @@
+/**
+ * @file
+ * CKEditor 5, the text editor in the comment form, in the club's colors.
+ *
+ * Added wherever an editor is (libraries-extend on editor/drupal.editor in
+ * lens_trail.info.yml). CKEditor draws its toolbar and frame from its own
+ * custom properties, declared on :root. Its CSS isn't in a cascade layer, so
+ * it would win over anything in ours on the same element; but a custom
+ * property set on the editor's own elements (.ck) is closer than :root, and
+ * that's what the editor's parts inherit. In dark mode, the club's roles
+ * switch by themselves, so the editor does too.
+ */
+@layer components {
+  .ck {
+    --ck-color-base-background: var(--color-surface);
+    --ck-color-base-foreground: var(--color-background);
+    --ck-color-base-border: var(--color-muted);
+    --ck-color-base-text: var(--color-text);
+    --ck-color-text: var(--color-text);
+    --ck-color-toolbar-background: var(--color-surface);
+    --ck-color-toolbar-border: var(--color-muted);
+    --ck-color-button-default-hover-background: var(--color-tint);
+    --ck-color-button-on-background: var(--color-tint);
+    --ck-color-button-on-hover-background: var(--color-tint);
+    --ck-color-button-on-color: var(--color-on-tint);
+    --ck-color-dropdown-panel-background: var(--color-surface);
+    --ck-color-dropdown-panel-border: var(--color-muted);
+    --ck-color-list-background: var(--color-surface);
+    --ck-color-list-button-hover-background: var(--color-tint);
+    --ck-color-list-button-on-background: var(--color-action);
+    --ck-color-list-button-on-text: var(--color-on-action);
+    --ck-color-panel-background: var(--color-surface);
+    --ck-color-panel-border: var(--color-muted);
+    --ck-color-input-background: var(--color-surface);
+    --ck-color-input-border: var(--color-muted);
+    --ck-color-input-text: var(--color-text);
+    --ck-color-focus-border: var(--color-action);
+    --ck-color-shadow-inner: transparent;
+    --ck-border-radius: var(--radius-small);
+    --ck-font-face: var(--font-family-body);
+  }
+
+  /* As wide as the other fields, and the text in the page's own color. */
+  .ck.ck-editor {
+    max-inline-size: 40rem;
+    inline-size: 100%;
+  }
+
+  .ck.ck-content {
+    min-block-size: 8rem;
+    color: var(--color-text);
+  }
+}

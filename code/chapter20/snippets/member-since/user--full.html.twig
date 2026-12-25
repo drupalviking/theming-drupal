@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * A member's page (Jordi's, at /user/9): the picture beside the details.
+ *
+ * What's shown, and in what order, is the user's display (Configuration >
+ * People > Account settings > Manage display). This template adds the two
+ * columns, the facts list for Camera (field--fact.html.twig, as on a hike's
+ * page), and the member's first letter in a circle when there's no picture.
+ *
+ * Available variables:
+ * - content: The fields of the user's display. Use 'content' to print them
+ *   all, or print a subset such as 'content.field_camera'.
+ * - user: The user entity, with its methods: user.displayname is the name
+ *   other members see.
+ * - attributes: HTML attributes for the container element.
+ *
+ * @see \Drupal\user\Hook\UserThemeHooks::preprocessUser()
+ */
+#}
+{{ attach_library('lens_trail/profile') }}
+<article{{ attributes.addClass('profile') }}>
+  <div class="profile__picture">
+    {% if not user.user_picture.isEmpty %}
+      {{ content.user_picture }}
+    {% else %}
+      {# Decoration: the name is the page's title already. #}
+      <span class="profile__initial" aria-hidden="true">{{ user.displayname|first|upper }}</span>
+    {% endif %}
+  </div>
+  <div class="profile__details">
+    {% if content.field_camera|render or content.created|render %}
+      <dl class="profile__facts">{{ content.field_camera }}{{ content.created }}</dl>
+    {% endif %}
+    {{ content|without('user_picture', 'field_camera', 'created') }}
+  </div>
+</article>
