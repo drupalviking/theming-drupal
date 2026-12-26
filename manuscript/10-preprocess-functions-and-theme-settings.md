@@ -53,7 +53,7 @@ The words go through `|t`, with `@time` standing in for the value, so a translat
 
 Rebuild the cache.
 
-![The Next hikes cards: each has a date, a difficulty badge, and a walking time such as About 2 hours 20 min on foot](images/10-front-walking-time.png)
+![The Next hikes cards: each has a date, a difficulty badge, and a walking time such as About 1 hour 20 min on foot](images/10-front-walking-time.png)
 *Figure 10.1: The walking time, from a value the template didn't have before.*
 
 > **Try it:** Edit the Turnhouse hike, and put 500 in the elevation gain. Rebuild nothing, reload the front page, and watch "2 hours 20 min" become "3 hours 10 min". Saving the hike clears what was stored, because the hike's cache tag is on the card. Put the field back as it was.

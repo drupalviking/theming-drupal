@@ -480,7 +480,7 @@ Three choices in those few lines:
 
 - **Inline SVG, not an image file.** An `<img>` can't see the page's CSS, so a file would be sandstone in dark mode too. Inline, the SVG draws its lines in `currentColor`, and the CSS in the next section gives it the color roles (`.hike-card__default-photo`), so it follows the color scheme like the rest of the card.
 - **`aria-hidden="true"`.** The default photo says nothing about the hike, so it's decoration, and screen readers skip it. A real photo keeps its alt text.
-- **In the component, not in the content.** In the first book, the club's Photo field is a media reference, and Drupal's **Default image** setting only exists on plain image fields. A media reference can have a default value, but that's a real media item stored in every *new* hike: North Berwick would still have none, and the club's lists of photos would show the logo as one of them. The first book's chapter on media says so too. Missing content is something every component has to handle, so we handle it where the card is drawn.
+- **In the component, not in the content.** In the first book, the club's Photo field is a media reference, and Drupal's **Default image** setting only exists on plain image fields. A media reference can have a default value, but that's a real media item stored in every *new* hike: Arthur's Seat by night would still have none, and the club's lists of photos would show the logo as one of them. The first book's chapter on media says so too. Missing content is something every component has to handle, so we handle it where the card is drawn.
 
 The design is in the book's repository as `design/default-photo.svg`, licensed as CC BY-SA 4.0 or GPL-2.0-or-later, so the theme can ship it.
 
@@ -603,8 +603,8 @@ Last, a little space between the rows of a list, in `css/layout.css`, until the 
 
 After a cache rebuild, the Next hikes block has photos, beside the text, because the block is in the wide content column:
 
-![The Next hikes block with three cards, each with a picture on the left and the text on the right; North Berwick's picture is the club's logo on light sandstone](images/13-front-cards.png)
-*Figure 13.2: Photos beside the text, because the cards have room. North Berwick has no photo yet, so it gets the default photo, and the cards keep their shape*
+![The Next hikes block with three cards, each with its photo on the left and the text on the right: North Berwick Law, Glencorse Reservoir and the Pentland Hills ridge](images/13-front-cards.png)
+*Figure 13.2: Photos beside the text, because the cards have room*
 
 ## One card, two headings
 
@@ -656,8 +656,8 @@ It includes the Card template and gives it one value. The Card template reads it
 
 After a cache rebuild:
 
-![The Upcoming hikes page: wide cards with the photo on the left and the text on the right, one below the other](images/13-hikes-wide.png)
-*Figure 13.3: The upcoming hikes, with `h2` titles under the page's `h1`*
+![The Upcoming hikes page: wide cards with the photo on the left and the text on the right, one below the other; the last, Arthur's Seat by night, has the club's logo on light sandstone instead of a photo](images/13-hikes-wide.png)
+*Figure 13.3: The upcoming hikes, with `h2` titles under the page's `h1`. Arthur's Seat by night has no photo yet, so it gets the default photo, and the cards keep their shape*
 
 ![The same page on a phone: the photos on top of each card](images/13-hikes-phone.png)
 *Figure 13.4: On a phone, the cards are narrower than 30rem, and the photos go on top*
@@ -754,7 +754,7 @@ And what isn't:
 
 - **The CSS.** Mercury styles with Tailwind classes in the markup, so `hike-card.css` goes, and the classes go into the Twig.
 - **The slots.** On the core site, Drupal rendered the facts and the photo. In Canvas, an editor fills in a form, and a form needs fields. A slot would leave the editor an empty box to drop other components into: anything at all, in any order. Props give them a date picker and a list of three difficulties, and the schema stops anything else. So here everything is a prop.
-- **The variants.** Canvas (1.12, the version on the site) doesn't offer a component's `variants` to editors. Mercury uses an `enum` prop instead, `orientation` on its own card, and so do we, with `layout`.
+- **The variants.** Canvas (1.14, the version on the site) doesn't offer a component's `variants` to editors. Mercury uses an `enum` prop instead, `orientation` on its own card, and so do we, with `layout`.
 
 The contract on this site:
 
@@ -910,20 +910,20 @@ ddev exec -d /var/www/html/web/themes/custom/mercury npm run build
 
 Open the Home page in Canvas, and the card is in the **Library**, under **Lens & Trail**, the component's `group`:
 
-![The Canvas editor with the Library open, searched for hike, showing Lens & Trail and the Hike card under it](images/13-canvas-library.png)
+![The Canvas editor with the Library open, searched for hike, showing Lens & Trail with the Hike card under it, and Lists (Views) with Albums from this hike and Next hikes](images/13-canvas-library.png)
 *Figure 13.9: The Hike card in the Canvas library*
 
 The first book's Home page lists the next hikes with a view block, **Next hikes**. We replaced it with a section of Hike cards:
 
 1. Select the **Next hikes** block on the page, and delete it. Then drag a **Section** from the library to where it was. In its settings, set **Grid layout** to **33-33-33** and **Columns on mobile** to **1**, and turn on **Show header region**.
 2. Drag a **Heading** into the section's **Header**, with the text **Next hikes** and the **Heading level** **2**.
-3. Drag three **Hike cards** into the section's **Grid**, and fill them in with the club's next three hikes: Turnhouse Hill and Carnethy Hill, North Berwick Law and the harbour, and the Glencorse Reservoir winter loop. **Link** each one to its hike page. The Turnhouse and Glencorse cards get their hike's photo from the media library. North Berwick has no photo, and gets the default photo.
+3. Drag three **Hike cards** into the section's **Grid**, and fill them in with the club's next three hikes: Turnhouse Hill and Carnethy Hill, North Berwick Law and the harbour, and the Glencorse Reservoir winter loop. **Link** each one to its hike page. Each card gets its hike's photo from the media library. The cards are typed by hand, so they keep the dates you give them, even when the hikes move: ours say 2026, the dates in Book 1's figures.
 4. Click **Review changes**, and publish the page from there.
 
 ![The Canvas editor: the Layers panel shows the Section with its Heading and three Hike cards, and the Settings panel shows the third card's form: Title, Link, Heading level, Layout, Photo, Date and time, and Difficulty](images/13-canvas-form.png)
 *Figure 13.10: Every field in the form comes from the component's schema*
 
-![The Next hikes section on the Home page: three cards, Turnhouse Hill with its photo, North Berwick Law with the default photo, the club's logo on light sandstone, and Glencorse Reservoir with its photo](images/13-cms-home.png)
+![The Next hikes section on the Home page: three cards, Turnhouse Hill, North Berwick Law and Glencorse Reservoir, each with its photo](images/13-cms-home.png)
 *Figure 13.11: The Next hikes section on the Drupal CMS site*
 
 ![The same section on a phone, with the cards one below the other](images/13-cms-home-phone.png)

@@ -272,7 +272,7 @@ final class ThemeHooks {
   /**
    * Implements hook_preprocess_views_view_summary().
    *
-   * The months on the Hike archive, "202701", as "January 2027": Views does it
+   * The months on the Hike archive, "203801", as "January 2038": Views does it
    * for the Authored on date, not for a date field. As in the core theme.
    */
   #[Hook('preprocess_views_view_summary')]
@@ -288,7 +288,7 @@ final class ThemeHooks {
   /**
    * Implements hook_views_pre_render().
    *
-   * The same for the title of one month's page, "Hikes in 202612".
+   * The same for the title of one month's page, "Hikes in 203712".
    */
   #[Hook('views_pre_render')]
   public function viewsPreRender(ViewExecutable $view): void {
@@ -308,7 +308,7 @@ final class ThemeHooks {
   }
 
   /**
-   * "202701" as "January 2027", in the Month and year date format.
+   * "203801" as "January 2038", in the Month and year date format.
    */
   private function monthName(string $year_month): ?string {
     // The middle of the month, so no time zone can move it to the next one.

@@ -492,31 +492,23 @@ Core's menu links can't have fields: they're content, but without bundles you ca
 
 **[Menu Item Extras](https://www.drupal.org/project/menu_item_extras)** makes menu links fieldable. Each menu becomes a **bundle** of menu links, the way each content type is a bundle of nodes, so Main navigation gets **Manage fields**, **Manage form display** and **Manage display** tabs, like a content type. And it hands the rendered fields to the menu template, as `content` in each item. It's actively maintained, and its 3.2 release supports Drupal 10.3 to 12. We chose it over writing a block region per panel, because the panel's content then lives with the link it belongs to, and a second panel is a second link with the same fields.
 
-**[Views Reference](https://www.drupal.org/project/viewsreference)** adds a field type that points at a **view display**, with a few settings per field value, such as whether to show the view's title. The panel's lists are view displays, and this lets the editors choose them on the menu link: the areas today, perhaps the photo themes next year. The alternative is an entity reference to blocks, which works too, but then each list is a block that has to be placed somewhere first. Views Reference's 2.0 release is a beta, and it needed a patch for Drupal 12; the box below has the details.
+**[Views Reference](https://www.drupal.org/project/viewsreference)** adds a field type that points at a **view display**, with a few settings per field value, such as whether to show the view's title. The panel's lists are view displays, and this lets the editors choose them on the menu link: the areas today, perhaps the photo themes next year. The alternative is an entity reference to blocks, which works too, but then each list is a block that has to be placed somewhere first. Views Reference's 2.0 release is still a beta, and on Drupal 12 it needed a patch until December 2026; the box below tells that story.
 
-> **Patches for Drupal 12.** The core site runs Drupal 12, and Views Reference 8.x-2.0-beta14 says it supports it, but on Drupal 12 it doesn't run. When we wrote this (November 2026), there was no fix in its issue queue, so we wrote a patch, in the book's repository at `code/chapter16/patches/viewsreference-drupal-12.patch`. It fixes four things, each a change in Drupal 12:
+> **A patch we no longer need.** The core site runs Drupal 12, and when we first wrote this chapter (November 2026), Views Reference 8.x-2.0-beta14 said it supported Drupal 12, but on Drupal 12 it didn't run. There was no fix in its issue queue, so we wrote a patch. It fixed four things, each a change in Drupal 12:
 >
-> - A method in its form widget, `massageFormValues()`, has no return type, and Drupal 12's base class now declares one. PHP stops with a fatal error on *every* form that shows field widgets, not only the menu link's.
-> - It finds its settings plugins (Include View Title, Pager and so on) by **annotations**, the comments above a class, and Drupal 12 only finds plugins by PHP **attributes**. The patch adds the attribute class, and keeps the annotations for Drupal 11.
-> - Its formatter merges the view's cache information into a copy and throws the copy away. Drupal 12's PHP warns about that, and it's a real bug: a list could stay cached after its view changed.
-> - It sets the view's title in a `template_preprocess_HOOK()` function in its `.module` file, which Drupal 12 no longer calls. Without the fix, the lists in the panel have no headings.
+> - A method in its form widget, `massageFormValues()`, had no return type, and Drupal 12's base class now declares one. PHP stopped with a fatal error on *every* form that shows field widgets, not only the menu link's.
+> - It found its settings plugins (Include View Title, Pager and so on) by **annotations**, the comments above a class, and Drupal 12 only finds plugins by PHP **attributes**.
+> - Its formatter merged the view's cache information into a copy and threw the copy away. Drupal 12's PHP warns about that, and it's a real bug: a list could stay cached after its view changed.
+> - It set the view's title in a `template_preprocess_HOOK()` function in its `.module` file, which Drupal 12 no longer calls. Without the fix, the lists in the panel had no headings.
 >
-> Menu Item Extras' 3.2 release needed nothing. On the Drupal CMS site, which runs Drupal 11, the patch isn't needed, and applies without changing anything that matters. Install both, in the site's folder:
+> In December, Views Reference 8.x-2.0-beta18 fixed all four, so the patch is gone. The list is still worth keeping: when a module says it supports Drupal 12 and doesn't run, these are the usual suspects. Menu Item Extras' 3.2 release needed nothing. Install both, in the site's folder (the same commands work on the Drupal CMS site):
 >
 > `terminal` ([source](../code/chapter16/site/03-mega-modules.sh))
 >
 > ```bash
-> # Usage, from the core test site's folder (../lens-and-trail-theme):
-> #   bash ../theming-drupal/code/chapter16/site/03-mega-modules.sh
-> set -euo pipefail
-> BOOK2=$(cd "$(dirname "$0")/../../.." && pwd)
->
-> mkdir -p patches
-> cp "$BOOK2/code/chapter16/patches/viewsreference-drupal-12.patch" patches/
-> ddev composer config --json extra.patches.drupal/viewsreference '[{"description": "Drupal 12: massageFormValues() return type, and an attribute class for the settings plugins. Ours (2026-11-14)", "url": "patches/viewsreference-drupal-12.patch"}]'
+> ddev composer require drupal/menu_item_extras:^3.2 'drupal/viewsreference:^2.0@beta'
+> ddev drush pm:install menu_item_extras viewsreference -y
 > ```
->
-> The site keeps its patches in `patches.lock.json`, as in the images chapter, so `patches-relock` makes that list again and `patches-repatch` applies them.
 
 ### Hikes, as a link of its own
 
@@ -1194,7 +1186,7 @@ The panel is the dropdown, made wide. From the wide breakpoint (64rem), an item 
 
 Two details. The views' titles are small, muted labels, not headings that compete with the links. And "All upcoming hikes" and "Hike archive" get an arrow, "→", as generated content with empty alternative text, like the language switcher's dot: it says "onwards" to the eye, and nothing to a screen reader, which already knows it's a link.
 
-![The Hikes panel open under the header, the full width of the page: Areas with Pentland Hills, East Lothian and Edinburgh on the left; Next hikes in the middle, with Sat 21 November · 9:30 and Turnhouse Hill and Carnethy Hill, Sat 5 December · 9:30 and North Berwick Law and the harbour, then All upcoming hikes and Hike archive with arrows; and on the right a snowy valley, with the caption A burn in the Pentland Hills in winter, and the credit](images/16-mega.png)
+![The Hikes panel open under the header, the full width of the page: Areas with Pentland Hills, East Lothian and Edinburgh on the left; Next hikes in the middle, with Sat 5 December · 9:30 and North Berwick Law and the harbour, Sat 19 December · 9:30 and Glencorse Reservoir winter loop, then All upcoming hikes and Hike archive with arrows; and on the right a snowy valley, with the caption A burn in the Pentland Hills in winter, and the credit](images/16-mega.png)
 *Figure 16.5: The Hikes panel*
 
 ![The same panel in dark mode, on a dark brown background, with the links in light text and the arrows in light green](images/16-mega-dark.png)
@@ -2272,7 +2264,7 @@ ddev exec -d /var/www/html/web/themes/custom/mercury npm run build
 ![The same panel in Spanish: Inicio underlined, Excursiones with its arrow, Álbumes, Nosotros, Únete and Buscar excursión](images/16-cms-menu-es-phone.png)
 *Figure 16.17: In Spanish, with Inicio and Únete*
 
-![The Spanish Hikes panel on a wide screen: Áreas with Pentland Hills, East Lothian and Edimburgo; Próximas excursiones with Sáb 21 Noviembre · 9:30 and Sáb 5 Diciembre · 9:30; Todas las próximas excursiones and Archivo de excursiones; and the photo, captioned Un arroyo en las Pentland Hills en invierno](images/16-cms-mega-es.png)
+![The Spanish Hikes panel on a wide screen: Áreas with Pentland Hills, East Lothian and Edimburgo; Próximas excursiones with Sáb 5 Diciembre · 9:30 and Sáb 19 Diciembre · 9:30; Todas las próximas excursiones and Archivo de excursiones; and the photo, captioned Un arroyo en las Pentland Hills en invierno](images/16-cms-mega-es.png)
 *Figure 16.18: The panel in Spanish*
 
 ## Summary
@@ -2285,7 +2277,7 @@ You can now:
 - close what you open with Escape, a click outside and tabbing away, and put the focus back where it belongs;
 - make menu links fieldable with Menu Item Extras, and fill a mega menu from views and media, so the club's editors decide what's in it;
 - find out why a module's template takes over, from the suggestions, and take it back;
-- patch a contributed module for a new Drupal version with composer-patches, and know what to look for;
+- know what to look for when a contributed module says it supports Drupal 12 and doesn't run;
 - build an off-canvas panel as a modal `<dialog>`, and know what the browser does for you there;
 - style core's breadcrumb, with a short version for phones;
 - finish another theme's hamburger, and add a slot to a component for something that has to stay outside its panel.

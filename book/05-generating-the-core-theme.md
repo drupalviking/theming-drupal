@@ -6,7 +6,7 @@ On the core site, the theme comes from **Starterkit**, a theme in Drupal core th
 
 Then we'll do two things to make the theme the club's own. We'll remove the files we don't need, because a file in your theme is a file you look after. And we'll write a small Python script, `tokens.py`, that turns the design tokens from Penpot into CSS, so the theme's colors, fonts and sizes come straight from the design. The script is shared by both sites: the next chapter teaches it a second trick for the Drupal CMS site.
 
-The site starts where Book 1 left it: Drupal 12.0.0-beta2, with Olivero as its theme. Olivero isn't part of core in Drupal 12 any more; Book 1's site installs it from drupal.org, like any other contributed theme.
+The site starts where Book 1 left it: Drupal 12.0.1, with Olivero as its theme. Olivero isn't part of core in Drupal 12 any more; Book 1's site installs it from drupal.org, like any other contributed theme.
 
 ![The hike page for the Glencorse Reservoir winter loop in Olivero, 1280 pixels wide: the club's logo and name on a green block at the top left, the main menu and the language links at the top right, a Search the club box under the header, the breadcrumb, the title in big dark type, the photo of the reservoir, and the Join the club and Next hikes blocks in a sidebar on the right](images/05-hike-olivero.png)
 *Figure 5.1: The hike page in Olivero, as Book 1 left it.*
@@ -242,6 +242,8 @@ This is what a page looks like with almost no style at all: the browser's own de
 
 ![The front page in the new theme: the Drupal drop, the site name and slogan, the menu and language links as lists, the Search the club heading with its field and button, the heading Welcome to Lens & Trail, two paragraphs, and Next hikes with three hikes as big blue underlined headings with their date and difficulty, then Newest photos with photos side by side at full width](images/05-front-bare.png)
 *Figure 5.5: The front page, with no style of its own.*
+
+> **Yes, 2037.** The club's next hikes are in December 2037 and January 2038, in this figure and in every figure after it, although Book 1's figures show the same hikes in late 2026. That's on purpose. An upcoming hike drops off the club's lists the moment its date has passed, so Book 1's export, which `tools/setup.sh` builds our sites from, moves the upcoming hikes eleven years ahead, and they stay upcoming for years. 2037's calendar is the same as 2026's, so every hike is still on a Saturday. The two hikes that have already happened, in October and November 2026, keep their dates and their albums. Book 1's Chapter 7 explains it all in its box *About the dates in this book*.
 
 It's not pretty, but look at what *is* there: every block, every link, every heading, in a sensible order. That's Book 1's site building, and the HTML Drupal writes, doing their job. A page that makes sense without CSS is a page that works for a screen reader, for a search engine, and for a visitor on a slow connection whose CSS hasn't arrived yet. Everything from here on is presentation, and every line of it will be one the club chose.
 

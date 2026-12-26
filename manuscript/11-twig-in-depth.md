@@ -25,7 +25,7 @@ Reload the front page. The output isn't where you put it:
 
 It comes before the `<!DOCTYPE>`, above everything else. That can throw the page into the browser's older layout rules, so don't be alarmed if the page looks wrong underneath. And with development mode off, `dump()` prints nothing at all. That's a good safety net, but take your dumps out anyway.
 
-> **Devel.** Older tutorials reach for the Devel module and its `kint()`. Be careful on Drupal 12 for now. Devel 5.5.0 says it supports Drupal 12, but when we installed it on Drupal 12.0.0-beta2, Drush stopped working, and the site gave an error on every page. Removing it took some repair work. On the Drupal CMS site, which runs Drupal 11, it works, and it's useful for one thing `dump()` can't do: `{{ dpm(page|keys) }}` shows the value in the page's message area, and `{{ devel_dump(page|keys) }}` prints where you put it. Both need development mode, as `dump()` does, and the Twig function `kint()` isn't among the ones Devel offers today. With `dump()` built in, we don't need the module for anything in this book.
+> **Devel.** Older tutorials reach for the Devel module and its `kint()`. On Drupal 12 you need Devel 5.6 or newer: 5.5.0 can't be installed there, because it wants an older version of the Symfony library that `dump()` itself comes from. `ddev composer require drupal/devel` picks the newest version that fits, and in December 2026 that was 5.6.0-rc2, a release candidate (the last test version before a stable release). It worked on Drupal 12.0.1, Drush and all. On the Drupal CMS site, which runs Drupal 11, any recent version works. Devel is useful for one thing `dump()` can't do: `{{ dpm(page|keys) }}` shows the value in the page's message area, and `{{ devel_dump(page|keys) }}` prints where you put it. Both need development mode, as `dump()` does, and the Twig function `kint()` isn't among the ones Devel offers today. With `dump()` built in, we don't need the module for anything in this book.
 
 ## What's in a render array
 
@@ -174,7 +174,7 @@ We tried that on the Spanish front page, and three cards put three new strings i
 
 To see a translation work, the card's walking time is ready as it is. Open the front page in Spanish once, so that Drupal learns the string exists. Then go to **Configuration > Regional and language > User interface translation**, search for *About @time on foot*, and enter *Unas @time a pie*:
 
-![The Spanish front page, where each hike card reads Unas 2 horas 20 min a pie](images/11-card-spanish.png)
+![The Spanish front page, where each hike's walking time reads Unas … a pie, such as Unas 1 hora 20 min a pie for North Berwick Law y el puerto](images/11-card-spanish.png)
 *Figure 11.2: The walking time in Spanish. Our sentence is translated, and Drupal's `formatInterval()` has already put the hours and minutes in Spanish*
 
 No code changed: that's what marking the string in the chapter on preprocess functions bought us. We'll come back to this properly in the chapter on translations.

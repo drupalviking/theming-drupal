@@ -137,7 +137,7 @@ Book 1's club had an email address in the footer and no form. Drupal's way to gi
 ddev composer require 'drupal/contact:^1.0'
 ```
 
-%% Check before publication: drupal/contact 1.0.0, Drupal 12.0.0-beta2. The contributed module ships the personal form only; the site-wide form is made by hand. %%
+%% Check before publication: drupal/contact 1.0.0 (still the newest, 2026-12-26), Drupal 12.0.1. The contributed module ships the personal form only; the site-wide form is made by hand. %%
 
 Then turn it on (**Extend**, Contact), and in **Structure** › **Contact forms**, **Add contact form**: Write to the club, sent to the club's address, with the message "Thank you for writing. One of us will answer within a few days.", and **Make this the default form**. In **People** › **Permissions**, let anonymous and authenticated users use the site-wide contact form, and members use the personal ones. Add the CAPTCHA to both forms as Book 1 did for registration (**Configuration** › **People** › **CAPTCHA module settings** › **Form settings**), and a **Write to us** link to `/contact` in the footer menu, after Privacy, with its Spanish label, Escríbenos.
 
@@ -160,7 +160,7 @@ The search page (Book 1's Search API view) has a form at the top, the keywords a
 
 Each result's title was a link in a `<span>`; in the view's **Fields** › **Content: Title** › **Style settings**, it's now an **H2** with the class `search-result__title`, so the results are a list of headings a screen reader can jump through. That's site building, not a template.
 
-%% Author: code/chapter20/site/02-search.php changes the field, and the view's caching. On Drupal 12.0.0-beta2, Search API's tag-based cache hits a core bug (serialize() warnings about "entity" and "target_id", then unserialize() errors on every search page; no issue yet, related to #3566626): the script sets the view's caching to None. Logged in the PROJECT-LOG backlog. %%
+%% Author: code/chapter20/site/02-search.php changes the field. On Drupal 12.0.0-beta2 it also set the view's caching to None, because Search API's tag-based cache gave serialize() warnings (related to #3566626). On Drupal 12.0.1 with Search API 1.44.0 the tag-based cache works, with no warnings (checked 2026-12-26), so the script leaves Book 1's caching alone. %%
 
 The form itself gets two attributes, and those can only come from PHP: a form's render array is built before any template sees it. A theme may alter a form with `hook_form_FORM_ID_alter()`, as a module does, and the rule for a theme is simple to say: change how a form looks and reads, never what it does. No new fields, no validation, nothing on submit; those belong in a module, where they keep working when the theme changes.
 

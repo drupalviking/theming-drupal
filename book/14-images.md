@@ -158,35 +158,34 @@ There are other ways to choose a crop, and we looked at two:
 
 Focal Point is one click per photo, it serves every shape we'll ever add, and it's what Drupal CMS uses already, so both sites work the same way. It's what we chose.
 
-> **Focal Point on Drupal 12.** The core site runs Drupal 12, and when we wrote this (November 2026), Focal Point and Crop API had no release for it yet. Both have merge requests in their issue queues that make them work on Drupal 12, so we install the current releases with those merge requests applied as patches. Changing the version line in the modules' `.info.yml` files isn't enough: Drupal 12 no longer finds plugins that are only described in annotations, and both modules still use annotations for their image effect and crop type. The steps, run in the site's folder:
+> **Focal Point on Drupal 12.** The core site runs Drupal 12, and when we wrote this, Focal Point had no release for it yet: its newest, 2.1.3, lists Drupal 9 to 11. Its issue queue has a merge request that makes it work on Drupal 12, so we install the current release with that merge request applied as a patch. Changing the version line in the module's `.info.yml` file isn't enough: Drupal 12 no longer finds plugins that are only described in annotations, and Focal Point still uses annotations for its image effect. Crop API, which Focal Point needs, got its Drupal 12 release in December 2026 (2.7.0), so it comes as it is. The steps, run in the site's folder:
 >
 > `terminal` ([source](../code/chapter14/site/02-focal-point.sh))
 >
 > ```bash
-> # 1. Let Composer install modules whose releases don't list Drupal 12 yet.
+> # 1. Let Composer install Focal Point, whose release doesn't list Drupal 12
+> # yet. The site may have the plugin already (Book 1 used it): --merge adds
+> # Focal Point to its list instead of replacing the list.
 > ddev composer config --no-plugins allow-plugins.mglaman/composer-drupal-lenient true
 > ddev composer require mglaman/composer-drupal-lenient
-> ddev composer config --json extra.drupal-lenient.allowed-list '["drupal/focal_point", "drupal/crop"]'
+> ddev composer config --json --merge extra.drupal-lenient.allowed-list '["drupal/focal_point"]'
 >
-> # 2. The Drupal 12 merge requests from both issue queues, as patches.
+> # 2. The Drupal 12 merge request from Focal Point's issue queue, as a patch.
+> # Crop API, which Focal Point needs, has a Drupal 12 release since 2.7.0
+> # (December 2026), so it comes as it is.
 > mkdir -p patches
 > cp "$BOOK2/code/chapter14/patches/"*.patch patches/
-> # The second Crop patch is ours: on Drupal 12, Crop's procedural
-> # hook_requirements() in crop.install stops every module from installing
-> # ("Class crop_requirements does not exist"; core issue #3574003). It moves the
-> # check into Drupal's requirements classes. Not posted upstream (2026-11-14).
-> ddev composer config --json extra.patches.drupal/crop '[{"description": "Drupal 12 compatibility https://www.drupal.org/project/crop/issues/3629654 (MR !37)", "url": "patches/crop-3629654-drupal-12.patch"}, {"description": "Drupal 12: hook_requirements() as InstallRequirementsInterface and hook_runtime_requirements. Ours, see core #3574003 (2026-11-14)", "url": "patches/crop-drupal-12-requirements.patch"}]'
 > ddev composer config --json extra.patches.drupal/focal_point '[{"description": "Drupal 12 readiness https://www.drupal.org/project/focal_point/issues/3634508 (MR !67, with its src/ Hook folder renamed to src/Hook)", "url": "patches/focal_point-3634508-drupal-12.patch"}]'
 >
 > # 3. The module. The site keeps its patches in patches.lock.json (Book 1's
-> # Chapter 22), so the lock is made again with the new ones, and applied.
+> # Chapter 22), so the lock is made again with the new one, and applied.
 > ddev composer require drupal/focal_point
 > ddev composer patches-relock
 > ddev composer patches-repatch
 > ddev drush pm:install focal_point -y
 > ```
 >
-> `mglaman/composer-drupal-lenient` is a Composer plugin that lets Composer install a module whose release doesn't list your version of Drupal; you name the modules it may do that for. The patches are in the book's repository, under `code/chapter14/patches/`. The site already has `composer-patches`, with its list of applied patches in `patches.lock.json` (Book 1's Chapter 22), so after the new patches are added, `patches-relock` makes that list again and `patches-repatch` applies them. The second Crop patch is ours, and not from the issue queue: on Drupal 12, Crop's old-style `hook_requirements()` stops *every* module from installing, with Drush and on **Extend** alike ("Class crop_requirements does not exist"). Drupal 12 wants those checks as classes, so the patch moves Crop's into one. Core's issue about it, [#3574003](https://www.drupal.org/project/drupal/issues/3574003), was still open when we wrote this. On the Drupal CMS site, which runs Drupal 11, none of this is needed: Focal Point comes with it.
+> `mglaman/composer-drupal-lenient` is a Composer plugin that lets Composer install a module whose release doesn't list your version of Drupal; you name the modules it may do that for. The core site has it already, from the first book, so `--merge` adds Focal Point to its list instead of replacing the list. The patch is in the book's repository, under `code/chapter14/patches/`. The site already has `composer-patches`, with its list of applied patches in `patches.lock.json` (Book 1's Chapter 22), so after the new patch is added, `patches-relock` makes that list again and `patches-repatch` applies it. On the Drupal CMS site, which runs Drupal 11, none of this is needed: Focal Point comes with it.
 
 With the module installed, the image field's widget has to be the Focal Point one, on both of the image's forms:
 

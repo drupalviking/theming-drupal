@@ -509,7 +509,7 @@ The title itself comes from a preprocess function, the second hook in the diff a
 
 After a cache rebuild, the front page opens with the next hike:
 
-![The front page with a hero under the header: a photo of a rowing boat on Glencorse Reservoir, darker on the left, with Next hike, Saturday, 21 November 2026 at 09:30, the heading Turnhouse Hill and Carnethy Hill and a green See the hike button; the photo credit in the bottom right corner; the club's two sentences under it](images/17-hero.png)
+![The front page with a hero under the header: a photo of North Berwick Law above the town's old houses, darker on the left, with Next hike, Saturday, 5 December 2037 at 09:30, the heading North Berwick Law and the harbour and a green See the hike button; the photo credit in the bottom right corner; the club's two sentences under it](images/17-hero.png)
 *Figure 17.4: The next hike, in a hero.*
 
 ![The same on a phone: the photo is taller than it is wide, darker at the bottom, where the text is, and the credit is in the top right corner](images/17-hero-phone.png)
@@ -1126,7 +1126,7 @@ The controls are first in the HTML, so they're first when you Tab, and the CSS d
 
 On a phone, the controls take the bottom of the hero, which is why the credit moved to the top:
 
-![The front page in Spanish on a phone: Próxima excursión, the date in Spanish, the hike's Spanish title, a Ver la excursión button, and the controls under it; the credit, Foto: dave souza, at the top](images/17-slider-phone-es.png)
+![The front page in Spanish on a phone: Próxima excursión, the date in Spanish, the hike's Spanish title, a Ver la excursión button, and the controls under it; the credit, Foto: Kim Traynor, at the top](images/17-slider-phone-es.png)
 *Figure 17.12: In Spanish, on a phone.*
 
 The new text needs Spanish, on **Configuration** › **Regional and language** › **User interface translation**: Próxima excursión, Ver la excursión, Álbum más reciente, Ver las fotos, Lo último del club, carrusel, diapositiva, @number de @total, Diapositiva @number de @total, Pausar las diapositivas, Reanudar las diapositivas, Diapositiva anterior and Diapositiva siguiente. The photo credit's "Photo:", from Chapter 14, had none yet: Foto:.
@@ -1712,7 +1712,7 @@ Then the Home page, in Canvas. Open **Home** from **Pages**, and open **Layers**
    - **Link**: type *How to*, and choose **How to join** from the list. Canvas stores it as a link to the page, not to its address, so Spanish visitors go to the Spanish page.
    - **Link text**: How to join. **Photo credit**: empty.
 
-![The Canvas editor with the Hero selected in the Slides slot, after the two view blocks; the preview shows the Join the club slide on the peach tint with its How to join button and the third dot filled; the form on the right: Style Color, Eyebrow and Meta empty, Heading Join the club, Heading level 2, Text Membership is £20 a year, £10 for students., Link How to join (3), Link text How to join](images/17-canvas-join.png)
+![The Canvas editor with the Hero selected in the Slides slot, after the two view blocks; the preview shows the Join the club slide on the peach tint with its How to join button and the third dot filled; the form on the right: Style Color, Eyebrow and Meta empty, Heading Join the club, Heading level 2, Text Membership is £20 a year, £10 for students., Link How to join (node/3), Link text How to join](images/17-canvas-join.png)
 *Figure 17.15: The Join the club slide, a Hero filled in by hand.*
 
 5. **Review 1 change**, check **Welcome to Lens & Trail**, and **Publish 1 selected**.
@@ -1732,15 +1732,15 @@ Last, the Spanish. As Book 1 showed, a Canvas page's translations share its comp
 
 The URL is the one box to copy as it is. `entity:node/3` means "page 3, How to join", not an address, and Drupal gives each language that page's own address: `/es/unete` for Spanish visitors. (Book 1's Hero CTA had `internal:/join`, an address, and needed `internal:/unete`.) The two blocks' **Description** is a label for editors, and their **Title** is empty; leave them, as in Book 1.
 
-![Canvas Translate for Welcome to Lens & Trail, English to Spanish: the Newest album block's Description and Title untranslated, and the Hero's Heading Únete al club, Text La cuota es de 20 £ al año, 10 £ para estudiantes., URL entity:node/3 and Link text Cómo unirse; Draft, Saved, 10/24 fields](images/17-canvas-translate.png)
+![Canvas Translate for Welcome to Lens & Trail, English to Spanish: the Newest album block with none of its two fields translated, and the Hero's Heading Únete al club, Text La cuota es de 20 £ al año, 10 £ para estudiantes., URL entity:node/3 and Link text Cómo unirse; Draft, Saved, 10/24 fields](images/17-canvas-translate.png)
 *Figure 17.16: The Join the club slide, in Spanish.*
 
 Then **Review & publish**, and **Publish all**.
 
-![Drupal CMS's Home with the club's hero under the Navbar: the Turnhouse Hill photo, Next hike, the date, the heading, See the hike, the controls and the credit; the club's two sentences and When and where under it](images/17-cms-home.png)
+![Drupal CMS's Home with the club's hero under the Navbar: the North Berwick Law photo, Next hike, the date, the heading, See the hike, the controls and the credit; the club's two sentences and When and where under it](images/17-cms-home.png)
 *Figure 17.17: The slider on Drupal CMS's Home.*
 
-![The same in Spanish on a phone, with Próxima excursión, the Spanish date and title, Ver la excursión, the controls, and Foto: dave souza at the top](images/17-cms-home-es-phone.png)
+![The same in Spanish on a phone, with Próxima excursión, the Spanish date and title, Ver la excursión, the controls, and Foto: Kim Traynor at the top](images/17-cms-home-es-phone.png)
 *Figure 17.18: In Spanish, on a phone.*
 
 ## Summary

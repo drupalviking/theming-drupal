@@ -356,12 +356,12 @@ The first book filled the page template already. Its navbar has the logo, the ma
 
 ### The page template in Canvas
 
-Open any page in Canvas. In the **Page data** panel on the right, under **Page template**, it says **Site default**, with an **Edit template** button:
+Open any page in Canvas. In the **Page data** panel on the right, open **Page template**: it says **Site default**, with an **Edit template** button:
 
 ![Canvas's Page data panel for the Home page: Title, URL alias, and under Page template, a drop-down set to Site default and an Edit template button](images/15-cms-page-template-link.png)
 *Figure 15.11: Where Canvas keeps the page template*
 
-The template opens in the same editor as a page. Its **Layers** panel shows the tree: the theme's page template component, with Mercury's three regions as its slots; the Navbar in Header, with its slots **Site logo**, **Navigation menu** and **CTAs**; the **Page content** marker in Content, where each page's own components go; and the Footer, with **Branding & Social**, **Call to action**, **Utility links** and **Copyright text**.
+The template opens in the same editor as a page. Its **Layers** panel shows the tree: the theme's page template component, with Mercury's three regions as its slots; the Navbar in Header, with its slots **Site logo**, **Navigation menu** and **CTAs**; the **Page content** marker in Content, where each page's own components go, with the first book's **Albums from this hike** block under it; and the Footer, with **Branding & Social**, **Call to action**, **Utility links** and **Copyright text**.
 
 The first book's components are already in the slots: **Site branding** in **Site logo**, the main menu in **Navigation menu**, the **Language switcher** and the search box in **CTAs**; the meeting times in **Branding & Social**, *Join the club* in **Call to action**, and the footer menu in **Utility links**. What the design adds:
 
@@ -374,7 +374,7 @@ The first book's components are already in the slots: **Site branding** in **Sit
 
 Then **Review changes**, and publish.
 
-![The page template in Canvas, with the Layers panel open: Mercury theme page template, with Content holding Page content, Header holding the Navbar with Site branding, Main navigation, Language switcher and Color scheme toggle, and Footer holding the Footer with Site branding, Heading, Text, Footer, User account menu, Text and Powered by Drupal. The preview shows the new header and footer around a striped Page content placeholder](images/15-cms-page-template.png)
+![The page template in Canvas, with the Layers panel open: Mercury theme page template, with Content holding Page content and Albums from this hike, Header holding the Navbar with Site branding, Main navigation, the Language switcher, the search form and the Color scheme toggle, and Footer holding the Footer with Site branding and Text in Branding & Social, and Heading, Text and Button in Call to action. The preview shows the new header and footer, with Join the club and its How to join button, around a striped Page content placeholder](images/15-cms-page-template.png)
 *Figure 15.12: The page template, with the header and the footer filled in*
 
 %% Author: on the test site, the page template was filled in by code/chapter15/site/03-cms.php (same result); the panel's labels and Figures 15.11 and 15.12 are from the real editor, but the drag-and-drop steps weren't walked by hand. %%
