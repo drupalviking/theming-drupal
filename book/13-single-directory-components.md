@@ -910,7 +910,7 @@ ddev exec -d /var/www/html/web/themes/custom/mercury npm run build
 
 Open the Home page in Canvas, and the card is in the **Library**, under **Lens & Trail**, the component's `group`:
 
-![The Canvas editor with the Library open, searched for hike, showing Lens & Trail and the Hike card under it](images/13-canvas-library.png)
+![The Canvas editor with the Library open, searched for hike, showing Lens & Trail with the Hike card under it, and Lists (Views) with Albums from this hike and Next hikes](images/13-canvas-library.png)
 *Figure 13.9: The Hike card in the Canvas library*
 
 The first book's Home page lists the next hikes with a view block, **Next hikes**. We replaced it with a section of Hike cards:

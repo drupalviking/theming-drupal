@@ -1712,7 +1712,7 @@ Then the Home page, in Canvas. Open **Home** from **Pages**, and open **Layers**
    - **Link**: type *How to*, and choose **How to join** from the list. Canvas stores it as a link to the page, not to its address, so Spanish visitors go to the Spanish page.
    - **Link text**: How to join. **Photo credit**: empty.
 
-![The Canvas editor with the Hero selected in the Slides slot, after the two view blocks; the preview shows the Join the club slide on the peach tint with its How to join button and the third dot filled; the form on the right: Style Color, Eyebrow and Meta empty, Heading Join the club, Heading level 2, Text Membership is £20 a year, £10 for students., Link How to join (3), Link text How to join](images/17-canvas-join.png)
+![The Canvas editor with the Hero selected in the Slides slot, after the two view blocks; the preview shows the Join the club slide on the peach tint with its How to join button and the third dot filled; the form on the right: Style Color, Eyebrow and Meta empty, Heading Join the club, Heading level 2, Text Membership is £20 a year, £10 for students., Link How to join (node/3), Link text How to join](images/17-canvas-join.png)
 *Figure 17.15: The Join the club slide, a Hero filled in by hand.*
 
 5. **Review 1 change**, check **Welcome to Lens & Trail**, and **Publish 1 selected**.
@@ -1732,7 +1732,7 @@ Last, the Spanish. As Book 1 showed, a Canvas page's translations share its comp
 
 The URL is the one box to copy as it is. `entity:node/3` means "page 3, How to join", not an address, and Drupal gives each language that page's own address: `/es/unete` for Spanish visitors. (Book 1's Hero CTA had `internal:/join`, an address, and needed `internal:/unete`.) The two blocks' **Description** is a label for editors, and their **Title** is empty; leave them, as in Book 1.
 
-![Canvas Translate for Welcome to Lens & Trail, English to Spanish: the Newest album block's Description and Title untranslated, and the Hero's Heading Únete al club, Text La cuota es de 20 £ al año, 10 £ para estudiantes., URL entity:node/3 and Link text Cómo unirse; Draft, Saved, 10/24 fields](images/17-canvas-translate.png)
+![Canvas Translate for Welcome to Lens & Trail, English to Spanish: the Newest album block with none of its two fields translated, and the Hero's Heading Únete al club, Text La cuota es de 20 £ al año, 10 £ para estudiantes., URL entity:node/3 and Link text Cómo unirse; Draft, Saved, 10/24 fields](images/17-canvas-translate.png)
 *Figure 17.16: The Join the club slide, in Spanish.*
 
 Then **Review & publish**, and **Publish all**.

@@ -330,7 +330,7 @@ We tried that on the Spanish front page, and three cards put three new strings i
 
 To see a translation work, the card's walking time is ready as it is. Open the front page in Spanish once, so that Drupal learns the string exists. Then go to **Configuration > Regional and language > User interface translation**, search for *About @time on foot*, and enter *Unas @time a pie*:
 
-![The Spanish front page, where each hike card reads Unas 2 horas 20 min a pie](images/11-card-spanish.png)
+![The Spanish front page, where each hike's walking time reads Unas … a pie, such as Unas 1 hora 20 min a pie for North Berwick Law y el puerto](images/11-card-spanish.png)
 *Figure 11.2: The walking time in Spanish. Our sentence is translated, and Drupal's `formatInterval()` has already put the hours and minutes in Spanish*
 
 No code changed: that's what marking the string in the chapter on preprocess functions bought us. We'll come back to this properly in the chapter on translations.
