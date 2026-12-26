@@ -88,6 +88,17 @@ When Book 1 changes a site: re-export it there and commit, put the new commit in
 
 `PROJECT-LOG.md` ("Where we are") has their URLs and state.
 
+### The design in Penpot, through MCP
+
+The design (`design/lens-and-trail.penpot`, `design/tokens.json`, `design/wireframes/`) is edited in Penpot's web app, and Claude works on it through **Penpot's MCP server**: Penpot's hosted endpoint, `https://design.penpot.app/mcp/stream?userToken=<token>`, added to Claude Code as an HTTP MCP server named `penpot`. It's set up in the author's **personal** Claude account (`~/.claude-personal`), scoped to this folder, so start Claude Code with that account from this folder to have it:
+
+```bash
+cd ~/websites/open-university/theming-drupal
+CLAUDE_CONFIG_DIR=~/.claude-personal claude
+```
+
+The token is personal, like a password: it lives in `~/.claude-personal/.claude.json` (under `projects` > this folder > `mcpServers` > `penpot`), never in this repository. To set it up on another account or machine, make a token in Penpot's settings and run `claude mcp add --transport http penpot '<the URL with the token>'` here. Keep the *Lens & Trail* file open in Penpot in the browser while Claude works on it (start Penpot's MCP plugin there if Penpot asks), and export the file to `design/lens-and-trail.penpot` afterwards.
+
 ## Contents and status
 
 The plan for each chapter is in `OUTLINE.md` (2026-11-07, revised with the author the same day). Chapter 3 is drafted. Chapters are cut by material, not by number: similar topics merged, big ones split (the author, 2026-11-07).
