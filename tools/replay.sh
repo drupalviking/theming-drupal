@@ -8,6 +8,7 @@
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
 # from a chapter, restore the snapshots of the chapter before it first
 # (ddev snapshot restore chNN-core / chNN-cms in each site's folder).
+# It starts by flushing both sites' image styles (see below).
 #
 # Both sites must be at the same point when it starts: it snapshots both
 # after each chapter, even one that only changes one site.
@@ -89,6 +90,16 @@ chapter() {
   local n=$((10#$1))
   (( n >= FROM && n <= TO ))
 }
+
+# Image derivatives (the resized and cropped copies of each photo in
+# sites/default/files/styles/) are files, and a DDEV snapshot holds only the
+# database. So after restoring an earlier chapter's snapshot, the derivatives a
+# later chapter made are still there, and Drupal serves them instead of making
+# new ones: a Chapter 5 figure showed Chapter 14's focal-point crop of the
+# Glencorse photo (found 2026-12-25). Flush them first, on both sites.
+echo "== image:flush --all (core, cms)"
+(cd "$CORE" && ddev drush image:flush --all -q)
+(cd "$CMS" && ddev drush image:flush --all -q)
 
 if chapter 05; then
   shot 05 olivero appearance

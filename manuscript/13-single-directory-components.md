@@ -175,8 +175,8 @@ Last, a little space between the rows of a list, in `css/layout.css`, until the 
 
 After a cache rebuild, the Next hikes block has photos, beside the text, because the block is in the wide content column:
 
-![The Next hikes block with three cards, each with a picture on the left and the text on the right; North Berwick's picture is the club's logo on light sandstone](images/13-front-cards.png)
-*Figure 13.2: Photos beside the text, because the cards have room. North Berwick has no photo yet, so it gets the default photo, and the cards keep their shape*
+![The Next hikes block with three cards, each with its photo on the left and the text on the right: North Berwick Law, Glencorse Reservoir and the Pentland Hills ridge](images/13-front-cards.png)
+*Figure 13.2: Photos beside the text, because the cards have room*
 
 ## One card, two headings
 
@@ -201,8 +201,8 @@ It includes the Card template and gives it one value. The Card template reads it
 
 After a cache rebuild:
 
-![The Upcoming hikes page: wide cards with the photo on the left and the text on the right, one below the other](images/13-hikes-wide.png)
-*Figure 13.3: The upcoming hikes, with `h2` titles under the page's `h1`*
+![The Upcoming hikes page: wide cards with the photo on the left and the text on the right, one below the other; the last, Arthur's Seat by night, has the club's logo on light sandstone instead of a photo](images/13-hikes-wide.png)
+*Figure 13.3: The upcoming hikes, with `h2` titles under the page's `h1`. Arthur's Seat by night has no photo yet, so it gets the default photo, and the cards keep their shape*
 
 ![The same page on a phone: the photos on top of each card](images/13-hikes-phone.png)
 *Figure 13.4: On a phone, the cards are narrower than 30rem, and the photos go on top*
@@ -314,7 +314,7 @@ The first book's Home page lists the next hikes with a view block, **Next hikes*
 ![The Canvas editor: the Layers panel shows the Section with its Heading and three Hike cards, and the Settings panel shows the third card's form: Title, Link, Heading level, Layout, Photo, Date and time, and Difficulty](images/13-canvas-form.png)
 *Figure 13.10: Every field in the form comes from the component's schema*
 
-![The Next hikes section on the Home page: three cards, Turnhouse Hill with its photo, North Berwick Law with the default photo, the club's logo on light sandstone, and Glencorse Reservoir with its photo](images/13-cms-home.png)
+![The Next hikes section on the Home page: three cards, Turnhouse Hill, North Berwick Law and Glencorse Reservoir, each with its photo](images/13-cms-home.png)
 *Figure 13.11: The Next hikes section on the Drupal CMS site*
 
 ![The same section on a phone, with the cards one below the other](images/13-cms-home-phone.png)

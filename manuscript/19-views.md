@@ -177,10 +177,10 @@ Core's summary is a `<ul>` with the count in brackets after each link. The club'
 
 <!-- include: code/chapter19/steps/03-hikes/core/lens_trail/css/components/summary.css as=css/components/summary.css -->
 
-![The December 2026 page of the Hike archive: the title Hikes in December 2026, then four round links, January 2027 with 2, December 2026 with 2 filled in green, November 2026 with 1 and October 2026 with 1, then the two December hikes as cards](images/19-archive.png)
+![The December 2037 page of the Hike archive: the title Hikes in December 2037, then four round links, January 2038 with 2, December 2037 with 2 filled in green, November 2026 with 1 and October 2026 with 1, then the two December hikes as cards](images/19-archive.png)
 *Figure 19.7: One month of the Hike archive.*
 
-![The Spanish Hike archive on a phone: Archivo de excursiones, then the months one under the other, Enero de 2027, Diciembre de 2026, Noviembre de 2026 and Octubre de 2026](images/19-archive-es-phone.png)
+![The Spanish Hike archive on a phone: Archivo de excursiones, then the months one under the other, Enero de 2038, Diciembre de 2037, Noviembre de 2026 and Octubre de 2026](images/19-archive-es-phone.png)
 *Figure 19.8: The months in Spanish, from the Month and year format's translation.*
 
 ## The albums
@@ -253,7 +253,7 @@ The album's page uses the **Album** component from Chapter 14 for its grid and l
 
 `{% embed %}` fills the component's `photos` slot with an `<li>` per row, as the field template does with the field's items. The lightbox comes with it: the component's library is attached when the component renders, wherever that is.
 
-![The Hills page: the term's name as the title, then four square photos in a row, each with the photographer and the license under it](images/19-photo-theme.png)
+![The Hills page: the term's name as the title, then five square photos, four in a row and one under them, each with the photographer and the license under it](images/19-photo-theme.png)
 *Figure 19.12: Hills: the photos with that theme, in the Album component.*
 
 > **Try it:** Click a photo on the Hills page. The lightbox opens, and its Next button goes through the Hills photos, not an album's. Then open a node's page, such as a hike, and check in the page source that there's no `view--photo-themes` on it.
@@ -301,8 +301,8 @@ The Hike archive on Drupal CMS is the first list that shows North Berwick Law, w
 
 `props|merge()` adds to a Twig hash, and `include … with props only` passes it whole. The previous chapter's code has the same change.
 
-![The December 2026 page of the Hike archive on the Drupal CMS site: the four months as round links, December filled in, then North Berwick Law and the harbour with the placeholder instead of a photo, then Glencorse Reservoir winter loop](images/19-cms-archive.png)
-*Figure 19.16: The archive in Mercury, with North Berwick Law's placeholder.*
+![The December 2037 page of the Hike archive on the Drupal CMS site: the four months as round links, December 2037 filled in, then North Berwick Law and the harbour and Glencorse Reservoir winter loop, each with its photo](images/19-cms-archive.png)
+*Figure 19.16: The archive in Mercury.*
 
 ## Summary
 

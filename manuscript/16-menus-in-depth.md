@@ -234,7 +234,7 @@ The panel is the dropdown, made wide. From the wide breakpoint (64rem), an item 
 
 Two details. The views' titles are small, muted labels, not headings that compete with the links. And "All upcoming hikes" and "Hike archive" get an arrow, "→", as generated content with empty alternative text, like the language switcher's dot: it says "onwards" to the eye, and nothing to a screen reader, which already knows it's a link.
 
-![The Hikes panel open under the header, the full width of the page: Areas with Pentland Hills, East Lothian and Edinburgh on the left; Next hikes in the middle, with Sat 21 November · 9:30 and Turnhouse Hill and Carnethy Hill, Sat 5 December · 9:30 and North Berwick Law and the harbour, then All upcoming hikes and Hike archive with arrows; and on the right a snowy valley, with the caption A burn in the Pentland Hills in winter, and the credit](images/16-mega.png)
+![The Hikes panel open under the header, the full width of the page: Areas with Pentland Hills, East Lothian and Edinburgh on the left; Next hikes in the middle, with Sat 5 December · 9:30 and North Berwick Law and the harbour, Sat 19 December · 9:30 and Glencorse Reservoir winter loop, then All upcoming hikes and Hike archive with arrows; and on the right a snowy valley, with the caption A burn in the Pentland Hills in winter, and the credit](images/16-mega.png)
 *Figure 16.5: The Hikes panel*
 
 ![The same panel in dark mode, on a dark brown background, with the links in light text and the arrows in light green](images/16-mega-dark.png)
@@ -409,7 +409,7 @@ The templates have new Tailwind classes, so build Mercury's CSS again:
 ![The same panel in Spanish: Inicio underlined, Excursiones with its arrow, Álbumes, Nosotros, Únete and Buscar excursión](images/16-cms-menu-es-phone.png)
 *Figure 16.17: In Spanish, with Inicio and Únete*
 
-![The Spanish Hikes panel on a wide screen: Áreas with Pentland Hills, East Lothian and Edimburgo; Próximas excursiones with Sáb 21 Noviembre · 9:30 and Sáb 5 Diciembre · 9:30; Todas las próximas excursiones and Archivo de excursiones; and the photo, captioned Un arroyo en las Pentland Hills en invierno](images/16-cms-mega-es.png)
+![The Spanish Hikes panel on a wide screen: Áreas with Pentland Hills, East Lothian and Edimburgo; Próximas excursiones with Sáb 5 Diciembre · 9:30 and Sáb 19 Diciembre · 9:30; Todas las próximas excursiones and Archivo de excursiones; and the photo, captioned Un arroyo en las Pentland Hills en invierno](images/16-cms-mega-es.png)
 *Figure 16.18: The panel in Spanish*
 
 %% Author: on the Drupal CMS site, the language switcher doesn't mark Español as the current language on the Spanish pages (no aria-current, no bold), from the header chapter on; the core site does. Not this chapter's to fix; logged in PROJECT-LOG's backlog. %%

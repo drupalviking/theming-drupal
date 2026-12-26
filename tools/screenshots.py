@@ -230,7 +230,7 @@ SHOTS = {
         ("news", "19-news-view", "core", "/admin/structure/views/view/news", 1280, 900, True),
         ("markup", "19-pager", "core", "/news", 1280, 600, False, ".view--news--page-1 .views-row:last-child"),
         ("hikes", "19-hikes-filter", "core", "/hikes", 1280, 700, False),
-        ("hikes", "19-archive", "core", "/hikes/archive/202612", 1280, 900, False),
+        ("hikes", "19-archive", "core", "/hikes/archive/203712", 1280, 900, False),
         ("hikes", "19-archive-es-phone", "core", "/es/hikes/archive", 360, 800, False),
         ("albums", "19-albums", "core", "/galleries", 1280, 800, False),
         ("albums", "19-from-hike", "core", "/hikes/arthurs-seat-sunrise", 1280, 700, False, "#block-lens-trail-albums-from-this-hike"),
@@ -239,7 +239,7 @@ SHOTS = {
         ("cms", "19-cms-news", "cms", "/news", 1280, 900, False),
         ("cms", "19-cms-home-news", "cms", "/", 1280, 700, False, ".view-id-news"),
         ("cms", "19-cms-albums", "cms", "/galleries", 1280, 800, False),
-        ("cms", "19-cms-archive", "cms", "/hikes/archive/202612", 1280, 800, False),
+        ("cms", "19-cms-archive", "cms", "/hikes/archive/203712", 1280, 800, False),
     ],
     # Before: Chapter 19's theme on the site (tools/use-step.sh 19 05), the
     # rest with Chapter 20's last step.

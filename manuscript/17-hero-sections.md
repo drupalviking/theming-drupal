@@ -148,7 +148,7 @@ The title itself comes from a preprocess function, the second hook in the diff a
 
 After a cache rebuild, the front page opens with the next hike:
 
-![The front page with a hero under the header: a photo of a rowing boat on Glencorse Reservoir, darker on the left, with Next hike, Saturday, 21 November 2026 at 09:30, the heading Turnhouse Hill and Carnethy Hill and a green See the hike button; the photo credit in the bottom right corner; the club's two sentences under it](images/17-hero.png)
+![The front page with a hero under the header: a photo of North Berwick Law above the town's old houses, darker on the left, with Next hike, Saturday, 5 December 2037 at 09:30, the heading North Berwick Law and the harbour and a green See the hike button; the photo credit in the bottom right corner; the club's two sentences under it](images/17-hero.png)
 *Figure 17.4: The next hike, in a hero.*
 
 ![The same on a phone: the photo is taller than it is wide, darker at the bottom, where the text is, and the credit is in the top right corner](images/17-hero-phone.png)
@@ -287,7 +287,7 @@ The controls are first in the HTML, so they're first when you Tab, and the CSS d
 
 On a phone, the controls take the bottom of the hero, which is why the credit moved to the top:
 
-![The front page in Spanish on a phone: Próxima excursión, the date in Spanish, the hike's Spanish title, a Ver la excursión button, and the controls under it; the credit, Foto: dave souza, at the top](images/17-slider-phone-es.png)
+![The front page in Spanish on a phone: Próxima excursión, the date in Spanish, the hike's Spanish title, a Ver la excursión button, and the controls under it; the credit, Foto: Kim Traynor, at the top](images/17-slider-phone-es.png)
 *Figure 17.12: In Spanish, on a phone.*
 
 The new text needs Spanish, on **Configuration** › **Regional and language** › **User interface translation**: Próxima excursión, Ver la excursión, Álbum más reciente, Ver las fotos, Lo último del club, carrusel, diapositiva, @number de @total, Diapositiva @number de @total, Pausar las diapositivas, Reanudar las diapositivas, Diapositiva anterior and Diapositiva siguiente. The photo credit's "Photo:", from Chapter 14, had none yet: Foto:.
@@ -427,10 +427,10 @@ Then **Review & publish**, and **Publish all**.
 
 %% Author: walked in the Canvas editor and Canvas Translate on the test site (Canvas 1.12.0, 2026-11-15), with Playwright. code/chapter17/site/05-cms-home.php does the same for rebuilds; it saves English first, then the Spanish inputs by UUID, because setting both languages' trees in one save shifted the Spanish inputs by two components. %%
 
-![Drupal CMS's Home with the club's hero under the Navbar: the Turnhouse Hill photo, Next hike, the date, the heading, See the hike, the controls and the credit; the club's two sentences and When and where under it](images/17-cms-home.png)
+![Drupal CMS's Home with the club's hero under the Navbar: the North Berwick Law photo, Next hike, the date, the heading, See the hike, the controls and the credit; the club's two sentences and When and where under it](images/17-cms-home.png)
 *Figure 17.17: The slider on Drupal CMS's Home.*
 
-![The same in Spanish on a phone, with Próxima excursión, the Spanish date and title, Ver la excursión, the controls, and Foto: dave souza at the top](images/17-cms-home-es-phone.png)
+![The same in Spanish on a phone, with Próxima excursión, the Spanish date and title, Ver la excursión, the controls, and Foto: Kim Traynor at the top](images/17-cms-home-es-phone.png)
 *Figure 17.18: In Spanish, on a phone.*
 
 ## Summary

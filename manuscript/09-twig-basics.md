@@ -114,7 +114,7 @@ And the CSS, in the `components` layer:
 
 Rebuild the cache, since the libraries file changed.
 
-![The Next hikes block after the change: three smaller titles as links, each with a muted date beside a small rounded badge saying Moderate or Easy, and a thin line between the hikes](images/09-front-after.png)
+![The Next hikes block after the change: three smaller titles as links, each with a muted date beside a small rounded badge saying Easy or Hard, and a thin line between the hikes](images/09-front-after.png)
 *Figure 9.3: The cards now. The headings are in the right order, and the difficulty is a badge.*
 
 ![The Next hikes cards on a phone: the title above, the date and the badge on the line below](images/09-front-after-phone.png)
