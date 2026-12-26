@@ -480,7 +480,7 @@ Three choices in those few lines:
 
 - **Inline SVG, not an image file.** An `<img>` can't see the page's CSS, so a file would be sandstone in dark mode too. Inline, the SVG draws its lines in `currentColor`, and the CSS in the next section gives it the color roles (`.hike-card__default-photo`), so it follows the color scheme like the rest of the card.
 - **`aria-hidden="true"`.** The default photo says nothing about the hike, so it's decoration, and screen readers skip it. A real photo keeps its alt text.
-- **In the component, not in the content.** In the first book, the club's Photo field is a media reference, and Drupal's **Default image** setting only exists on plain image fields. A media reference can have a default value, but that's a real media item stored in every *new* hike: North Berwick would still have none, and the club's lists of photos would show the logo as one of them. The first book's chapter on media says so too. Missing content is something every component has to handle, so we handle it where the card is drawn.
+- **In the component, not in the content.** In the first book, the club's Photo field is a media reference, and Drupal's **Default image** setting only exists on plain image fields. A media reference can have a default value, but that's a real media item stored in every *new* hike: Arthur's Seat by night would still have none, and the club's lists of photos would show the logo as one of them. The first book's chapter on media says so too. Missing content is something every component has to handle, so we handle it where the card is drawn.
 
 The design is in the book's repository as `design/default-photo.svg`, licensed as CC BY-SA 4.0 or GPL-2.0-or-later, so the theme can ship it.
 
@@ -917,7 +917,7 @@ The first book's Home page lists the next hikes with a view block, **Next hikes*
 
 1. Select the **Next hikes** block on the page, and delete it. Then drag a **Section** from the library to where it was. In its settings, set **Grid layout** to **33-33-33** and **Columns on mobile** to **1**, and turn on **Show header region**.
 2. Drag a **Heading** into the section's **Header**, with the text **Next hikes** and the **Heading level** **2**.
-3. Drag three **Hike cards** into the section's **Grid**, and fill them in with the club's next three hikes: Turnhouse Hill and Carnethy Hill, North Berwick Law and the harbour, and the Glencorse Reservoir winter loop. **Link** each one to its hike page. The Turnhouse and Glencorse cards get their hike's photo from the media library. North Berwick has no photo, and gets the default photo.
+3. Drag three **Hike cards** into the section's **Grid**, and fill them in with the club's next three hikes: Turnhouse Hill and Carnethy Hill, North Berwick Law and the harbour, and the Glencorse Reservoir winter loop. **Link** each one to its hike page. Each card gets its hike's photo from the media library. The cards are typed by hand, so they keep the dates you give them, even when the hikes move: ours say 2026, the dates in Book 1's figures.
 4. Click **Review changes**, and publish the page from there.
 
 ![The Canvas editor: the Layers panel shows the Section with its Heading and three Hike cards, and the Settings panel shows the third card's form: Title, Link, Heading level, Layout, Photo, Date and time, and Difficulty](images/13-canvas-form.png)

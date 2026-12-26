@@ -1,6 +1,6 @@
 # Views
 
-Almost every list on the club's site is a view: the hikes, the hike archive, the albums, Next hikes on the front page, Albums from this hike at the end of a hike's page. Book 1 built them, and so far this book has themed what's *in* them: the Hike card, the teasers. The views themselves still wear what Drupal gives every view: a `<div>` with no class to style by, the albums as a grid of labeled fields, the hike archive's months as "202701 (2)", a pager that is a bulleted list.
+Almost every list on the club's site is a view: the hikes, the hike archive, the albums, Next hikes on the front page, Albums from this hike at the end of a hike's page. Book 1 built them, and so far this book has themed what's *in* them: the Hike card, the teasers. The views themselves still wear what Drupal gives every view: a `<div>` with no class to style by, the albums as a grid of labeled fields, the hike archive's months as "203801 (2)", a pager that is a bulleted list.
 
 This chapter themes the lists themselves:
 
@@ -140,13 +140,13 @@ The select list and the button themselves are still the browser's. Form controls
 
 ### The archive's months
 
-The Hike archive (`/hikes/archive`) has a list of months above the hikes, from an **attachment** display with a **contextual filter** on the hike's Date field, granularity year and month, showing a **summary**: one link per month, with the number of hikes. Its links said "202701", and they all went to `/hikes`, the Hikes page, which has no month filter.
+The Hike archive (`/hikes/archive`) has a list of months above the hikes, from an **attachment** display with a **contextual filter** on the hike's Date field, granularity year and month, showing a **summary**: one link per month, with the number of hikes. Its links said "203801", and they all went to `/hikes`, the Hikes page, which has no month filter.
 
-The links first, because they're the site builder's part. An attachment has no address of its own, so its summary links to its view's first page display, unless it's told which one. On the attachment, **Advanced** › **Other** › **Link display** › **Page 3** (the Hike archive), and each month goes to `/hikes/archive/202701`, where the same contextual filter shows that month's hikes.
+The links first, because they're the site builder's part. An attachment has no address of its own, so its summary links to its view's first page display, unless it's told which one. On the attachment, **Advanced** › **Other** › **Link display** › **Page 3** (the Hike archive), and each month goes to `/hikes/archive/203801`, where the same contextual filter shows that month's hikes.
 
 %% Author: done on the test sites by code/chapter19/site/03-archive.php, with the Month and year date format and the Spanish for "Hikes in …" (Excursiones de …). %%
 
-Then the names. Views turns a year and a month into "January 2027" for a node's **Authored on** date, but not for a **date field** like the hike's Date: there the argument plugin (Datetime's `YearMonthDate`) has no method for the summary's text, or the page's title, so both are the raw value. This is a gap in core, and the theme can fill it, in two places.
+Then the names. Views turns a year and a month into "January 2038" for a node's **Authored on** date, but not for a **date field** like the hike's Date: there the argument plugin (Datetime's `YearMonthDate`) has no method for the summary's text, or the page's title, so both are the raw value. This is a gap in core, and the theme can fill it, in two places.
 
 The summary's months are in the summary template's `rows`, which a preprocess hook can change before the template prints them:
 
@@ -157,9 +157,9 @@ The summary's months are in the summary template's `rows`, which a preprocess ho
 <!-- include: code/chapter19/steps/03-hikes/core/lens_trail/src/Hook/LensTrailHooks.php function=monthName -->
 
 - **`yearMonthArgument()`** checks that the view's last contextual filter is a year and month from a date field. Any other summary on the site is left alone.
-- **`monthName()`** turns "202701" into a date in the middle of the month (the 15th at noon, so no time zone can move it into the next or the previous month), and formats it with another new date format, **Month and year** (`month_year`): "January 2027", in Spanish "Enero de 2027".
+- **`monthName()`** turns "203801" into a date in the middle of the month (the 15th at noon, so no time zone can move it into the next or the previous month), and formats it with another new date format, **Month and year** (`month_year`): "January 2038", in Spanish "Enero de 2038".
 
-The page's title, "Hikes in 202612", is made before any template sees it. For that, Views has hooks that run while the view is built, and one of them, `hook_views_pre_render()`, also runs in the theme: it's called after the view has its results and its title, before anything is rendered. Views' own comment on it says why: "prerender is a very themey thing".
+The page's title, "Hikes in 203712", is made before any template sees it. For that, Views has hooks that run while the view is built, and one of them, `hook_views_pre_render()`, also runs in the theme: it's called after the view has its results and its title, before anything is rendered. Views' own comment on it says why: "prerender is a very themey thing".
 
 <!-- include: code/chapter19/steps/03-hikes/core/lens_trail/src/Hook/LensTrailHooks.php function=viewsPreRender -->
 
@@ -295,7 +295,7 @@ Home is a Canvas page, so Latest news goes into it as a component: a **Section**
 
 ### A card without a photo
 
-The Hike archive on Drupal CMS is the first list that shows North Berwick Law, which has no photo, as a Card. The Hike card template from the previous chapter stopped the page: it passed `photo: null` to the component, and the component's schema wants an object or nothing. The template now builds the props first and adds the photo only when there is one:
+The Hike archive on Drupal CMS is the first list that shows Arthur's Seat by night, which has no photo, as a Card. The Hike card template from the previous chapter stopped the page: it passed `photo: null` to the component, and the component's schema wants an object or nothing. The template now builds the props first and adds the photo only when there is one:
 
 <!-- include: code/chapter19/steps/05-cms/cms/mercury/templates/content/node--hike--card.html.twig as=mercury/templates/content/node--hike--card.html.twig -->
 

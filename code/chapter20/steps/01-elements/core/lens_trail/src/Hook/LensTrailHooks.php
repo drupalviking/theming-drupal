@@ -298,8 +298,8 @@ class LensTrailHooks {
    * Implements hook_preprocess_views_view_summary().
    *
    * A summary of hikes by month, such as the one on the Hike archive, gets
-   * its months from the hike's Date field: "202701". Views does turn the
-   * months of the Authored on date into "January 2027", but not those of a
+   * its months from the hike's Date field: "203801". Views does turn the
+   * months of the Authored on date into "January 2038", but not those of a
    * date field, so the theme does it here.
    */
   #[Hook('preprocess_views_view_summary')]
@@ -315,7 +315,7 @@ class LensTrailHooks {
   /**
    * Implements hook_views_pre_render().
    *
-   * The same for the title of one month's page, "Hikes in 202612". Views
+   * The same for the title of one month's page, "Hikes in 203712". Views
    * calls this hook in the theme too, after the view has its title and its
    * results and before they are rendered.
    */
@@ -337,7 +337,7 @@ class LensTrailHooks {
   }
 
   /**
-   * "202701" as "January 2027", in the Month and year date format.
+   * "203801" as "January 2038", in the Month and year date format.
    */
   protected function monthName(string $year_month): ?string {
     // The middle of the month, so no time zone can move it to the next one.
