@@ -275,6 +275,19 @@ SHOTS = {
         ("forms", "21-login", "cms", "/user/login", 1280, 800, False),
         ("forms", "21-comment-form", "cms", "/galleries/pentlands-21-november", 1280, 900, "ailsa", ".comment-form"),
     ],
+    "22": [
+        ("about", "22-core-about", "core", "/about", 1280, 1500, False),
+        ("about", "22-core-about-phone", "core", "/about", 360, 900, False, ".photo-story"),
+        ("about", "22-styleguide-photo-story", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Aphoto-story/left", 1280, 700, True),
+        ("about", "22-photo-story-form", "core", "/admin/content/block/13", 1280, 2000, True),
+        ("about", "22-layout-builder-about", "core", "/node/1/layout", 1280, 1300, True, ".layout--stack"),
+        ("about", "22-layout-builder-stack", "core", "/node/1/layout", 1280, 800, True, None, ["a:has-text(\"Add section\")"]),
+        # The Drupal CMS site at step 02, About as 02-cms-about.php left it.
+        ("cms", "22-cms-about", "cms", "/about", 1280, 1500, False),
+        ("cms", "22-cms-taking-photos", "cms", "/taking-photos-hike", 1280, 1000, False),
+        # At step 04, before 04-cms-rename-prop.php.
+        ("rename", "22-cms-about-no-link", "cms", "/about", 1280, 600, False, "main h2"),
+    ],
 }
 
 

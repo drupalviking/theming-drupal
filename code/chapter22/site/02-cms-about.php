@@ -121,15 +121,17 @@ $parts = [
       'heading' => 'Twice a month, on the trail',
       'text' => $html('<p>We meet for a hike in the Pentland Hills, along the coast or further into the Highlands, with plenty of stops for photos on the way.</p>'),
       // Canvas stores a link as a link field does: its uri, here the path of
-      // the Hikes page.
-      'link_url' => ['uri' => 'internal:/hikes'],
+      // the Hikes page, and its options. Leave out the options and the page
+      // still shows the link, but the Canvas editor shows the field empty
+      // and drops the link from the page's draft as soon as it's opened.
+      'link_url' => ['uri' => 'internal:/hikes', 'options' => []],
       'link_text' => 'See the next hikes',
       'credit' => "Photo: Alan O'Dowd · CC BY-SA 2.0",
     ],
     'es' => [
       'heading' => 'Dos veces al mes, de excursión',
       'text' => $html('<p>Hacemos una excursión por las Pentland Hills, por la costa o más lejos, en las Highlands, con muchas paradas para hacer fotos por el camino.</p>'),
-      'link_url' => ['uri' => 'internal:/hikes'],
+      'link_url' => ['uri' => 'internal:/hikes', 'options' => []],
       'link_text' => 'Ver las próximas excursiones',
       'credit' => "Foto: Alan O'Dowd · CC BY-SA 2.0",
     ],

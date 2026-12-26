@@ -1,0 +1,81 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Photo story
+description: A photo beside a heading, a short text and an optional link, as on the About page. On a narrow screen the photo goes on top.
+group: Lens & Trail
+status: stable
+props:
+  type: object
+  required:
+    - heading
+    - photo
+    - credit
+  properties:
+    heading:
+      type: string
+      title: Heading
+      examples:
+        - Twice a month, on the trail
+    text:
+      type: string
+      title: Text
+      description: A paragraph or two.
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - <p>We meet for a hike in the Pentland Hills, along the coast or further into the Highlands, with plenty of stops for photos on the way.</p>
+    # Renamed in step 04 from link_url, the name the Hero and the Hike card
+    # use. Canvas sees a removed prop and a new one: see the chapter.
+    url:
+      type: string
+      format: uri-reference
+      title: Link
+      description: Where the link under the text goes. Leave it empty for no link.
+      examples:
+        - /hikes
+    label:
+      type: string
+      title: Link text
+      description: Say where it goes, not "Read more".
+      examples:
+        - See the next hikes
+    photo:
+      $ref: json-schema-definitions://canvas.module/image
+      type: object
+      title: Photo
+      # Canvas leaves out a component whose required prop has no example:
+      # it puts the example in when an editor adds the component. The
+      # path is relative to this folder.
+      examples:
+        - src: demo/default-photo.svg
+          alt: ''
+          width: 480
+          height: 320
+    credit:
+      type: string
+      title: Photo credit
+      description: Who took the photo, and its license, as the club's license asks.
+      examples:
+        - "Photo: Alan O'Dowd · CC BY-SA 2.0"
+    # Added in step 03, after the component was on About: an optional prop,
+    # the safest change to a component already on pages.
+    credit_url:
+      type: string
+      format: uri-reference
+      title: Photo source
+      description: Where the photo comes from, such as its page on Wikimedia Commons. The credit links to it.
+      examples:
+        - https://commons.wikimedia.org/wiki/File:Carnethy_Hill_views_-_geograph.org.uk_-_4185120.jpg
+    photo_position:
+      # A prop, not an SDC variant: Canvas doesn't offer variants to editors.
+      type: string
+      title: Photo position
+      description: Where the photo goes when there's room beside the text. On a narrow screen it's always on top.
+      enum:
+        - left
+        - right
+      meta:enum:
+        left: Photo on the left
+        right: Photo on the right
+      default: left
+      examples:
+        - left

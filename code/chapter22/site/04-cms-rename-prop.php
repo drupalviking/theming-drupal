@@ -84,16 +84,20 @@ $props = \Drupal::service('plugin.manager.sdc')->find($component->getComponentSo
 foreach ($audit->getContentRevisionsUsingAuditTarget($component, [], RevisionAuditEnum::Default) as $entity) {
   assert($entity instanceof ContentEntityInterface);
   $entity = $entity->getUntranslated();
-  // The old values, by field and component instance.
+  // The old values, by field, language and component instance: a link is
+  // the same in every translation, but a prop that is translated, such as
+  // the link text, isn't.
   $values = [];
-  foreach ($entity->getFields() as $field_name => $field) {
-    if (!$field instanceof ComponentTreeItemList) {
-      continue;
-    }
-    foreach ($field as $item) {
-      $inputs = $item->getInputs() ?? [];
-      if ($item->getComponentId() == $component_id && array_key_exists($old_name, $inputs)) {
-        $values[$field_name][$item->getUuid()] = $inputs[$old_name];
+  foreach ($entity->getTranslationLanguages() as $langcode => $language) {
+    foreach ($entity->getTranslation($langcode)->getFields() as $field_name => $field) {
+      if (!$field instanceof ComponentTreeItemList) {
+        continue;
+      }
+      foreach ($field as $item) {
+        $inputs = $item->getInputs() ?? [];
+        if ($item->getComponentId() == $component_id && array_key_exists($old_name, $inputs)) {
+          $values[$field_name][$langcode][$item->getUuid()] = $inputs[$old_name];
+        }
       }
     }
   }
@@ -120,7 +124,8 @@ foreach ($audit->getContentRevisionsUsingAuditTarget($component, [], RevisionAud
   // those go too.
   $entity = $storage($entity)->load($entity->id());
   foreach ($entity->getTranslationLanguages() as $langcode => $language) {
-    foreach ($values as $field_name => $by_uuid) {
+    foreach ($values as $field_name => $by_language) {
+      $by_uuid = $by_language[$langcode] ?? [];
       foreach ($entity->getTranslation($langcode)->get($field_name) as $item) {
         if ($item->getComponentId() != $component_id) {
           continue;
