@@ -1,0 +1,13 @@
+name: Photo right, without a link
+description: The photo on the right, and no link, because the link is optional.
+props:
+  heading: Photo evenings in town
+  heading_level: 2
+  # SDC Styleguide passes a prop a demo leaves out as NULL, which a string
+  # prop refuses, so the link's props are here, empty: no link.
+  link_url: ''
+  link_text: ''
+  photo_position: right
+slots:
+  photo: '<figure class="photo photo--credit-below"><img src="/themes/custom/lens_trail/components/photo-story/demo/default-photo.svg" width="1280" height="720" alt=""><figcaption class="photo__caption"><span class="photo__credit">Photo: Jim Barton · <span class="photo__license">CC BY-SA 2.0</span></span></figcaption></figure>'
+  text: '<p>Once a month we meet in a café to look at each other''s photos over a cup of tea. Now and then we go out at night, to photograph the city lights from Calton Hill.</p>'

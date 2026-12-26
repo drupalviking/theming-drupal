@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * The Photo story: a photo beside a heading, a short text and a link.
+ *
+ * Props: heading, heading_level, link_url, link_text, photo_position.
+ * Slots: photo, text.
+ * The text comes before the photo in the HTML, so a screen reader meets the
+ * heading first; the CSS draws the photo on the left or the right.
+ */
+#}
+{% set heading_tag = 'h' ~ heading_level|default(2) %}
+{% set photo_position = photo_position|default('left') %}
+<div{{ attributes.addClass('photo-story', 'photo-story--photo-' ~ photo_position) }}>
+  <div class="photo-story__layout">
+    <div class="photo-story__text">
+      <{{ heading_tag }} class="photo-story__heading">{{ heading }}</{{ heading_tag }}>
+      <div class="photo-story__body">
+        {% block text %}{{ text }}{% endblock %}
+      </div>
+      {% if link_url and link_text %}
+        <a class="photo-story__link" href="{{ link_url }}">{{ link_text }}<span aria-hidden="true"> →</span></a>
+      {% endif %}
+    </div>
+    <div class="photo-story__photo">
+      {% block photo %}{{ photo }}{% endblock %}
+    </div>
+  </div>
+</div>
