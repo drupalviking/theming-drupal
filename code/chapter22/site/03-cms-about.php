@@ -11,8 +11,10 @@
  *    storage of what each page puts in the exposed slot. Canvas makes it
  *    when you expose a slot in the template editor.
  * 2. The Basic page template (node.page.full, from Drupal CMS, switched off
- *    in Book 1): a second section after the text, as wide as the first,
- *    whose grid is exposed as Page parts. Then the template is switched on.
+ *    in Book 1): the page's featured image above the text (only Taking
+ *    photos on a hike has one), and a second section after the text, as wide
+ *    as the first, whose grid is exposed as Page parts. Then the template is
+ *    switched on.
  * 3. About: its text keeps the first paragraph, and Page parts gets two
  *    Photo stories and a Text with the closing paragraphs, in English and
  *    Spanish.
@@ -68,6 +70,37 @@ if (!isset($exposed[$field_name])) {
   $exposed[$field_name] = ['component_uuid' => $section_uuid, 'slot_name' => 'main_slot', 'label' => 'Page parts'];
   $template->set('component_tree', $tree);
   $template->set('exposed_slots', $exposed);
+}
+// The featured image, above the text. Without it, switching the template on
+// would drop the photo of the one Basic page that has one: the template
+// shows only what's in it. The binding is the one Canvas suggests for the
+// Image component's Image prop: Featured image → Image → Image.
+// A fixed UUID, so running this again finds the image it added.
+$image_uuid = '5b0e8a3c-6f1d-4e7a-9c2b-3d8f0a1e4c71';
+if (!isset($tree[$image_uuid])) {
+  $section = array_key_first(array_filter($tree, fn($item) => $item['component_id'] == 'sdc.mercury.section'));
+  $image = [
+    $image_uuid => [
+      'parent_uuid' => $section,
+      'slot' => 'main_slot',
+      'uuid' => $image_uuid,
+      'component_id' => 'sdc.mercury.image',
+      'component_version' => $version('sdc.mercury.image'),
+      'inputs' => [
+        'media' => [
+          'sourceType' => 'entity-field',
+          'expression' => 'ℹ︎␜entity:node:page␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}',
+        ],
+        'size' => '16:9',
+        'radius' => 'large',
+      ],
+    ],
+  ];
+  // Before the text: the first item in the section's grid.
+  $text = array_key_first(array_filter($tree, fn($item) => ($item['parent_uuid'] ?? NULL) == $section && $item['slot'] == 'main_slot'));
+  $position = array_search($text, array_keys($tree));
+  $tree = array_slice($tree, 0, $position, TRUE) + $image + array_slice($tree, $position, NULL, TRUE);
+  $template->set('component_tree', $tree);
 }
 $template->setStatus(TRUE)->save();
 
