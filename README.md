@@ -90,14 +90,15 @@ When Book 1 changes a site: re-export it there and commit, put the new commit in
 
 ### The design in Penpot, through MCP
 
-The design (`design/lens-and-trail.penpot`, `design/tokens.json`, `design/wireframes/`) is edited in Penpot's web app, and Claude works on it through **Penpot's MCP server**: Penpot's hosted endpoint, `https://design.penpot.app/mcp/stream?userToken=<token>`, added to Claude Code as an HTTP MCP server named `penpot`. It's set up in the author's **personal** Claude account (`~/.claude-personal`), scoped to this folder, so start Claude Code with that account from this folder to have it:
+The design (`design/lens-and-trail.penpot`, `design/tokens.json`, `design/wireframes/`) is edited in Penpot's web app, and Claude works on it through **Penpot's MCP server**: Penpot's hosted endpoint, `https://design.penpot.app/mcp/stream?userToken=<token>`, added to Claude Code as an HTTP MCP server named `penpot`. It's set up in both of the author's Claude accounts, **personal** (`~/.claude-personal`) and **work** (`~/.claude`), scoped to this folder, so start Claude Code from this folder, with either account, to have it:
 
 ```bash
 cd ~/websites/open-university/theming-drupal
-CLAUDE_CONFIG_DIR=~/.claude-personal claude
+CLAUDE_CONFIG_DIR=~/.claude-personal claude   # personal
+env -u CLAUDE_CONFIG_DIR claude               # work
 ```
 
-The token is personal, like a password: it lives in `~/.claude-personal/.claude.json` (under `projects` > this folder > `mcpServers` > `penpot`), never in this repository. To set it up on another account or machine, make a token in Penpot's settings and run `claude mcp add --transport http penpot '<the URL with the token>'` here. Keep the *Lens & Trail* file open in Penpot in the browser while Claude works on it (start Penpot's MCP plugin there if Penpot asks), and export the file to `design/lens-and-trail.penpot` afterwards.
+The token is personal, like a password: it lives in `~/.claude-personal/.claude.json` and `~/.claude.json` (in each, under `projects` > this folder > `mcpServers` > `penpot`), never in this repository. Both accounts use the same token, so a new one has to go into both. To set it up on another account or machine, make a token in Penpot's settings and run `claude mcp add --transport http penpot '<the URL with the token>'` here. Keep the *Lens & Trail* file open in Penpot in the browser while Claude works on it (start Penpot's MCP plugin there if Penpot asks), and export the file to `design/lens-and-trail.penpot` afterwards.
 
 ## Contents and status
 
