@@ -290,8 +290,6 @@ The button's and the panel's words, *Menu* and *Close*, are Drupal's own, and Sp
 ![The panel on the Spanish front page: Cerrar, Excursiones and Archivo de excursiones, Álbumes, Nosotros, Únete, then English · Español with Español in bold](images/16-panel-es-phone.png)
 *Figure 16.10: In Spanish*
 
-%% Author: Figure 16.10 was taken with JavaScript aggregation turned off. On the core site (Drupal 12.0.0-beta2), with aggregation on, the page doesn't load the script translations at all, so the button says Menu and Close in Spanish too; the Drupal CMS site (Drupal 11) is fine. Logged in PROJECT-LOG, Bugs found in other projects. Check again on Drupal 12.0.0 before publication. %%
-
 This is the panel in the accessibility tree. The header has a button called "Menu"; the open panel is a dialog called "Menu", with the Close button, the menu, the languages and the toggle, and nothing else:
 
 <!-- include: code/chapter16/snippets/panel-accessibility.txt as=accessibility-tree -->

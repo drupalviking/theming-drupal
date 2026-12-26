@@ -425,7 +425,7 @@ The URL is the one box to copy as it is. `entity:node/3` means "page 3, How to j
 
 Then **Review & publish**, and **Publish all**.
 
-%% Author: walked in the Canvas editor and Canvas Translate on the test site (Canvas 1.12.0, 2026-11-15), with Playwright. code/chapter17/site/05-cms-home.php does the same for rebuilds; it saves English first, then the Spanish inputs by UUID, because setting both languages' trees in one save shifted the Spanish inputs by two components. %%
+%% Author: walked in the Canvas editor and Canvas Translate on the test site (Canvas 1.12.0, 2026-11-15), with Playwright. code/chapter17/site/05-cms-home.php does the same for rebuilds; it saves English first, then the Spanish inputs by UUID, because setting both languages' trees in one save shifted the Spanish inputs by two components. The script ran again on Canvas 1.14.2 in the rebuild of 2026-12-26, with no errors. %%
 
 ![Drupal CMS's Home with the club's hero under the Navbar: the North Berwick Law photo, Next hike, the date, the heading, See the hike, the controls and the credit; the club's two sentences and When and where under it](images/17-cms-home.png)
 *Figure 17.17: The slider on Drupal CMS's Home.*

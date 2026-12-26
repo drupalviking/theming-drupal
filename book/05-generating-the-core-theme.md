@@ -6,7 +6,7 @@ On the core site, the theme comes from **Starterkit**, a theme in Drupal core th
 
 Then we'll do two things to make the theme the club's own. We'll remove the files we don't need, because a file in your theme is a file you look after. And we'll write a small Python script, `tokens.py`, that turns the design tokens from Penpot into CSS, so the theme's colors, fonts and sizes come straight from the design. The script is shared by both sites: the next chapter teaches it a second trick for the Drupal CMS site.
 
-The site starts where Book 1 left it: Drupal 12.0.0-beta2, with Olivero as its theme. Olivero isn't part of core in Drupal 12 any more; Book 1's site installs it from drupal.org, like any other contributed theme.
+The site starts where Book 1 left it: Drupal 12.0.1, with Olivero as its theme. Olivero isn't part of core in Drupal 12 any more; Book 1's site installs it from drupal.org, like any other contributed theme.
 
 ![The hike page for the Glencorse Reservoir winter loop in Olivero, 1280 pixels wide: the club's logo and name on a green block at the top left, the main menu and the language links at the top right, a Search the club box under the header, the breadcrumb, the title in big dark type, the photo of the reservoir, and the Join the club and Next hikes blocks in a sidebar on the right](images/05-hike-olivero.png)
 *Figure 5.1: The hike page in Olivero, as Book 1 left it.*

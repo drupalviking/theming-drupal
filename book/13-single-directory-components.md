@@ -754,7 +754,7 @@ And what isn't:
 
 - **The CSS.** Mercury styles with Tailwind classes in the markup, so `hike-card.css` goes, and the classes go into the Twig.
 - **The slots.** On the core site, Drupal rendered the facts and the photo. In Canvas, an editor fills in a form, and a form needs fields. A slot would leave the editor an empty box to drop other components into: anything at all, in any order. Props give them a date picker and a list of three difficulties, and the schema stops anything else. So here everything is a prop.
-- **The variants.** Canvas (1.12, the version on the site) doesn't offer a component's `variants` to editors. Mercury uses an `enum` prop instead, `orientation` on its own card, and so do we, with `layout`.
+- **The variants.** Canvas (1.14, the version on the site) doesn't offer a component's `variants` to editors. Mercury uses an `enum` prop instead, `orientation` on its own card, and so do we, with `layout`.
 
 The contract on this site:
 

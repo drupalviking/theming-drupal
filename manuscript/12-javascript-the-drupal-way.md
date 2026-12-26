@@ -120,9 +120,7 @@ Second, look at the `context` in the toggle's calls. We almost missed this: on t
 Once the strings are translated, under **User interface translation** as in the previous chapter:
 
 ![The header in Spanish, with the toggle reading Combinación de colores, Claro, Oscuro and Predeterminado del sitio](images/12-toggle-spanish.png)
-*Figure 12.4: The toggle in Spanish, on Drupal 12.0.0-beta2 with JavaScript aggregation turned off*
-
-> **Watch out, while Drupal 12 is in beta.** That caption matters. On 12.0.0-beta2, with JavaScript aggregation on, the translations didn't reach the page: the file with them was there and correct, but the page didn't load it, so the labels stayed in English. With aggregation off, as above, it worked. If yours stay in English, that's the first thing to check.
+*Figure 12.4: The toggle in Spanish*
 
 ## JavaScript modules
 
