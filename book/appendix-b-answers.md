@@ -555,3 +555,65 @@ The `<time>` element comes from the formatter, with the full date in its `dateti
 *Figure B.1: When Jordi joined.*
 
 We tested it on the core site: Jordi's page shows "Member since: November 2026" under Camera, in the description list, and the date doesn't move when the page is cached, because it's a date, not a time ago.
+
+## Chapter 22, exercise 5: renaming the link text
+
+Two changes, in this order: the component first, then the stored values.
+
+The component is the one from step 05 with `link_text` renamed to `label`, in its contract, its template and its two demos:
+
+```diff
+--- components/photo-story/photo-story.twig (before)
++++ components/photo-story/photo-story.twig (after)
+@@ -17,8 +17,8 @@
+       {% if text %}
+         <div class="text-step-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{{ text }}</div>
+       {% endif %}
+-      {% if url and link_text %}
+-        <a href="{{ url }}" class="font-semibold text-club-action underline hover:no-underline">{{ link_text }}<span aria-hidden="true"> →</span></a>
++      {% if url and label %}
++        <a href="{{ url }}" class="font-semibold text-club-action underline hover:no-underline">{{ label }}<span aria-hidden="true"> →</span></a>
+       {% endif %}
+     </div>
+     {# On top on a narrow screen; on the left or the right when there's room. #}
+```
+
+```diff
+--- components/photo-story/photo-story.component.yml (before)
++++ components/photo-story/photo-story.component.yml (after)
+@@ -32,7 +32,7 @@
+       description: Where the link under the text goes. Leave it empty for no link.
+       examples:
+         - /hikes
+-    link_text:
++    label:
+       type: string
+       title: Link text
+       description: Say where it goes, not "Read more".
+```
+
+After a cache rebuild, About loses its link, as it did in the chapter: the template now wants `label` and `url` together, and About's stories still keep their text under `link_text`.
+
+Then the rename script, with two lines changed:
+
+```diff
+--- rename-link-text.php (before)
++++ rename-link-text.php (after)
+@@ -36,8 +36,8 @@
+ use Drupal\user\Entity\User;
+
+ $component_id = 'sdc.mercury.photo-story';
+-$old_name = 'link_url';
+-$new_name = 'url';
++$old_name = 'link_text';
++$new_name = 'label';
+
+ $component = \Drupal::entityTypeManager()->getStorage('component')->load($component_id);
+ $audit = \Drupal::service(ComponentAudit::class);
+```
+
+Run it as in the chapter. The link comes back, with "See the next hikes" on the English page and "Ver las próximas excursiones" on the Spanish one.
+
+That last part is the point of the exercise. The link text is translated, and the link isn't, so a script that took the old value from the English page and wrote it into every translation would have been right for `link_url` and wrong here: the Spanish About would say "See the next hikes". The chapter's script reads the old value in each translation and writes it back in the same one, so it works for both kinds of prop. If you write your own, test it on a page in two languages, and check the second language, not only the first.
+
+We tested it on the Drupal CMS site, from the end of the chapter: About's first story has `label` and `url` in both languages afterwards, and no `link_text`.

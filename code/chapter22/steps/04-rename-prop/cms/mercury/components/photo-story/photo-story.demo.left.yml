@@ -1,0 +1,15 @@
+name: Photo left
+description: As on the About page. Make the window narrower to see the photo move on top.
+props:
+  heading: Twice a month, on the trail
+  heading_level: 2
+  text: <p>We meet for a hike in the Pentland Hills, along the coast or further into the Highlands, with plenty of stops for photos on the way.</p>
+  url: /hikes
+  link_text: See the next hikes
+  photo:
+    src: /themes/custom/mercury/components/photo-story/demo/default-photo.svg
+    alt: ''
+    width: 480
+    height: 320
+  credit: 'Photo: Alan O''Dowd · CC BY-SA 2.0'
+  photo_position: left

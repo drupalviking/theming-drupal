@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * The Photo story: the core theme's component, styled with Tailwind.
+ *
+ * In Canvas, editors fill everything in by hand, so the photo, its credit and
+ * the text are props here, not slots. The text comes before the photo in the
+ * HTML, so a screen reader meets the heading first.
+ */
+#}
+{% set heading_tag = 'h' ~ heading_level|default(2) %}
+{% set photo_right = photo_position|default('left') == 'right' %}
+<div{{ attributes.addClass('@container w-full') }}>
+  <div class="grid gap-club-s @[40rem]:grid-cols-2 @[40rem]:items-center @[40rem]:gap-club-xl">
+    <div class="flex flex-col items-start gap-club-xs">
+      <{{ heading_tag }} class="m-0 text-step-3 font-semibold">{{ heading }}</{{ heading_tag }}>
+      {% if text %}
+        <div class="text-step-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{{ text }}</div>
+      {% endif %}
+      {% if link_url and link_text %}
+        <a href="{{ link_url }}" class="font-semibold text-club-action underline hover:no-underline">{{ link_text }}<span aria-hidden="true"> →</span></a>
+      {% endif %}
+    </div>
+    {# On top on a narrow screen; on the left or the right when there's room. #}
+    <figure class="-order-1 m-0{{ photo_right ? ' @[40rem]:order-none' }}">
+      {% if photo.src %}
+        {% include 'canvas:image' with {
+          src: photo.src,
+          alt: photo.alt,
+          width: photo.width,
+          height: photo.height,
+          sizes: 'auto, (min-width: 48rem) 50vw, 100vw',
+          class: 'block aspect-[3/2] h-auto w-full rounded-lg object-cover',
+        } only %}
+      {% endif %}
+      <figcaption class="pt-club-2xs text-step--1 text-club-muted">{{ credit }}</figcaption>
+    </figure>
+  </div>
+</div>

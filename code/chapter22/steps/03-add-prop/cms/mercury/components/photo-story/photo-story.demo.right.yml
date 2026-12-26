@@ -1,0 +1,15 @@
+name: Photo right, without a link
+description: The photo on the right, and no link, because the link is optional.
+props:
+  heading: Photo evenings in town
+  heading_level: 2
+  text: <p>Once a month we meet in a café to look at each other's photos over a cup of tea. Now and then we go out at night, to photograph the city lights from Calton Hill.</p>
+  link_url: ''
+  link_text: ''
+  photo:
+    src: /themes/custom/mercury/components/photo-story/demo/default-photo.svg
+    alt: ''
+    width: 480
+    height: 320
+  credit: 'Photo: Jim Barton · CC BY-SA 2.0'
+  photo_position: right

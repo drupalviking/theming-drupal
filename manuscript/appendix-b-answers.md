@@ -204,3 +204,25 @@ The `<time>` element comes from the formatter, with the full date in its `dateti
 *Figure B.1: When Jordi joined.*
 
 We tested it on the core site: Jordi's page shows "Member since: November 2026" under Camera, in the description list, and the date doesn't move when the page is cached, because it's a date, not a time ago.
+
+## Chapter 22, exercise 5: renaming the link text
+
+Two changes, in this order: the component first, then the stored values.
+
+The component is the one from step 05 with `link_text` renamed to `label`, in its contract, its template and its two demos:
+
+<!-- diff: code/chapter22/steps/05-remove-prop/cms/mercury/components/photo-story/photo-story.twig code/chapter22/snippets/rename-link-text/photo-story/photo-story.twig as=components/photo-story/photo-story.twig -->
+
+<!-- diff: code/chapter22/steps/05-remove-prop/cms/mercury/components/photo-story/photo-story.component.yml code/chapter22/snippets/rename-link-text/photo-story/photo-story.component.yml as=components/photo-story/photo-story.component.yml -->
+
+After a cache rebuild, About loses its link, as it did in the chapter: the template now wants `label` and `url` together, and About's stories still keep their text under `link_text`.
+
+Then the rename script, with two lines changed:
+
+<!-- diff: code/chapter22/site/04-cms-rename-prop.php code/chapter22/snippets/rename-link-text/rename-link-text.php as=rename-link-text.php -->
+
+Run it as in the chapter. The link comes back, with "See the next hikes" on the English page and "Ver las próximas excursiones" on the Spanish one.
+
+That last part is the point of the exercise. The link text is translated, and the link isn't, so a script that took the old value from the English page and wrote it into every translation would have been right for `link_url` and wrong here: the Spanish About would say "See the next hikes". The chapter's script reads the old value in each translation and writes it back in the same one, so it works for both kinds of prop. If you write your own, test it on a page in two languages, and check the second language, not only the first.
+
+We tested it on the Drupal CMS site, from the end of the chapter: About's first story has `label` and `url` in both languages afterwards, and no `link_text`.

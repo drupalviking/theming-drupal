@@ -17,6 +17,9 @@ Each group needs its site in a chapter's state first; put it there by hand
   15  cms site: `ddev snapshot restore ch15-cms`, `tools/use-step.sh 15 04`.
   17  cms site: `ddev snapshot restore ch17-cms`, `tools/use-step.sh 17 05`.
       The figures show the finished Home page in the editor.
+  22  cms site at Chapter 22's step 02 (`tools/use-step.sh 22 02`, then
+      code/chapter22/site/02-cms-about.php). 22-03: `tools/use-step.sh 22 03`
+      after that; opening About makes a draft, discard it afterwards.
 
 Afterwards, restore chNN snapshots and steps for whatever comes next (for the
 finished sites: ch21-core, ch21-cms and `tools/use-step.sh 21 01`).
@@ -191,6 +194,28 @@ def canvas_translate(page):
     page.wait_for_timeout(800)
 
 
+
+def canvas_template(page):
+    """The Basic page template, previewed with Taking photos on a hike."""
+    editor(page, "/canvas/template/node/page/full/24")
+    panel(page, "Layers")
+
+
+def canvas_about(page):
+    editor(page, "/canvas/editor/node/2")
+    panel(page, "Layers")
+    layer(page, "Photo story")
+    # The prop form loads slowly.
+    page.wait_for_timeout(8000)
+
+
+def canvas_photo_source(page):
+    canvas_about(page)
+    page.get_by_text("Photo source", exact=True).first.evaluate(
+        "el => el.scrollIntoView({block: 'center'})")
+    page.wait_for_timeout(800)
+
+
 # --- The table ----------------------------------------------------------------
 
 # group: [(file name, site, width, height, logged in, function)]
@@ -212,6 +237,13 @@ FIGURES = {
         ("17-canvas-slides", "cms", 1440, 900, True, canvas_slides),
         ("17-canvas-join", "cms", 1440, 900, True, canvas_join),
         ("17-canvas-translate", "cms", 1440, 900, True, canvas_translate),
+    ],
+    "22": [
+        ("22-canvas-template", "cms", 1440, 900, True, canvas_template),
+        ("22-canvas-about", "cms", 1440, 900, True, canvas_about),
+    ],
+    "22-03": [
+        ("22-canvas-photo-source", "cms", 1440, 900, True, canvas_photo_source),
     ],
 }
 
