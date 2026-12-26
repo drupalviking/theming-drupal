@@ -1,0 +1,18 @@
+# The theme's own layouts, for Layout Builder (Chapter 22). Each is a Twig
+# template with regions, and Layout Builder offers it next to core's layouts
+# when you add a section.
+lens_trail_stack:
+  label: 'Stack'
+  description: 'One column, with the space of the design between its blocks: for a page told in parts, such as About.'
+  category: 'Lens & Trail'
+  path: templates/layout
+  template: layout--stack
+  library: lens_trail/layout-stack
+  default_region: content
+  icon_map:
+    - [content]
+    - [content]
+    - [content]
+  regions:
+    content:
+      label: Content

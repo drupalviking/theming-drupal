@@ -1,0 +1,31 @@
+{% extends "block.html.twig" %}
+{#
+/**
+ * @file
+ * A block that shows a Photo story content block, wherever it's placed: in
+ * a Layout Builder section, or in a region.
+ *
+ * The block content entity's fields become the Photo story's props and
+ * slots. The heading, the link and the photo's position are values, read
+ * from the entity in the page's language. The text and the photo are
+ * rendered by their field formatters: the text through its text format, the
+ * photo through the Story view mode of media (media--image--story).
+ *
+ * A story without a link has no link title: NULL, which the component's
+ * string prop refuses, so it gets an empty string instead.
+ */
+#}
+{% block content %}
+  {% set story = content['#block_content'] %}
+  {{ include('lens_trail:photo-story', {
+    heading: story.field_heading.value,
+    link_url: story.field_link.0 ? story.field_link.0.getUrl().toString() : '',
+    link_text: story.field_link.title ?? '',
+    photo_position: story.field_photo_position.value ?: 'left',
+    photo: content.field_photo,
+    text: content.body,
+  }, with_context = false) }}
+  {# The rest prints nothing, but carries the block's cache tags, so the
+     story changes when an editor changes the block. #}
+  {{ content|without('field_heading', 'field_link', 'field_photo_position', 'field_photo', 'body') }}
+{% endblock %}

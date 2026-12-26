@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * The Stack layout (lens_trail.layouts.yml): one region, its blocks one
+ * under the other, with the design's space between them.
+ *
+ * Available variables:
+ * - content: The region's rendered blocks, in content.content.
+ * - attributes: The layout's attributes.
+ * - region_attributes: The attributes of each region, by its name.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--stack') }}>
+    <div{{ region_attributes.content.addClass('layout__region', 'layout__region--content') }}>
+      {{ content.content }}
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,19 @@
+/**
+ * @file
+ * The Stack layout: blocks one under the other, as far apart as the parts of
+ * the About wireframe. Drupal attaches it with the layout.
+ */
+@layer layout {
+  .layout--stack > .layout__region {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  /* Text that runs the page's whole width is hard to read: paragraphs stop
+     at about 75 characters, as in the design. A Photo story's text is in
+     its half of the story, so it never gets that wide. */
+  .layout--stack p {
+    max-inline-size: 48rem;
+  }
+}
