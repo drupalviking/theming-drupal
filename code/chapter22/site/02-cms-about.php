@@ -6,7 +6,8 @@
  * by hand in the book (in Canvas: the Basic page template, then About).
  *
  * Run with: ddev drush php:script <this file>, from the Drupal CMS site's
- * folder, with step 01 of the theme on the site (it has the Photo story).
+ * folder, with step 02 of the theme on the site (its Image component prints
+ * nothing without an image).
  * 1. A slot field on Basic page, Page parts (canvas_slot_page_parts): the
  *    storage of what each page puts in the exposed slot. Canvas makes it
  *    when you expose a slot in the template editor.
