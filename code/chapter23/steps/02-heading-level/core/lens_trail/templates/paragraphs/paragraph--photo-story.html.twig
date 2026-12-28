@@ -1,0 +1,39 @@
+{% extends "paragraph.html.twig" %}
+{#
+/**
+ * @file
+ * A Photo story paragraph: one part of a news item.
+ *
+ * The same component as the Photo story block on the About page
+ * (block--block-content--type--photo-story.html.twig), so the template is
+ * nearly the same: the heading, the link and the photo's position are values,
+ * read from the paragraph; the text and the photo are rendered by their field
+ * formatters, the photo through the Story view mode of media.
+ *
+ * The heading's level depends on where the story sits. In a news item, the
+ * parts are under the item's h1, so the heading is an h2. In a paragraph that
+ * holds other paragraphs, such as a Section with a heading of its own, it is
+ * one level below: an h3. The paragraph's parent, from getParentEntity(), is
+ * the node or the paragraph it belongs to.
+ *
+ * Paragraphs have no render cache of their own: a part is cached as part of
+ * its parent's page, with the parent's cache tags. A part can't move to
+ * another parent without a new revision of the parent, so the level is
+ * always up to date. A value from outside the parent, such as the route or
+ * the user, would need cache metadata of its own.
+ *
+ * For the variables, see Paragraphs' paragraph.html.twig.
+ */
+#}
+{% block content %}
+  {% set parent = paragraph.getParentEntity() %}
+  {{ include('lens_trail:photo-story', {
+    heading: paragraph.field_heading.value,
+    heading_level: parent and parent.getEntityTypeId() == 'paragraph' ? 3 : 2,
+    link_url: paragraph.field_link.0 ? paragraph.field_link.0.getUrl().toString() : '',
+    link_text: paragraph.field_link.title ?? '',
+    photo_position: paragraph.field_photo_position.value ?: 'left',
+    photo: content.field_photo,
+    text: content.field_text,
+  }, with_context = false) }}
+{% endblock %}

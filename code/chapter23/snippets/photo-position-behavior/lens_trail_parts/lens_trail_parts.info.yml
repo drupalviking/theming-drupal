@@ -1,0 +1,7 @@
+name: 'Lens & Trail parts'
+type: module
+description: 'The Photo position of a Photo story paragraph, as a Paragraphs behavior. The answer to Chapter 23, exercise 3.'
+package: 'Lens & Trail'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - paragraphs:paragraphs

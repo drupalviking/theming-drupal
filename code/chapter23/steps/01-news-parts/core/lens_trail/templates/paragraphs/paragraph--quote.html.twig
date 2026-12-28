@@ -1,0 +1,20 @@
+{% extends "paragraph.html.twig" %}
+{#
+/**
+ * @file
+ * A Quote paragraph: a few words from a member, in a news item.
+ *
+ * The paragraph's three fields are plain text, so the template reads their
+ * values and hands them to the Quote component. The Quote paragraph type
+ * displays no fields at all: nothing in content would be printed.
+ *
+ * For the variables, see Paragraphs' paragraph.html.twig.
+ */
+#}
+{% block content %}
+  {{ include('lens_trail:quote', {
+    text: paragraph.field_quote.value,
+    name: paragraph.field_quote_by.value,
+    about: paragraph.field_quote_about.value ?? '',
+  }, with_context = false) }}
+{% endblock %}

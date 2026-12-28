@@ -288,6 +288,19 @@ SHOTS = {
         # At step 04, before 04-cms-rename-prop.php.
         ("rename", "22-cms-about-no-link", "cms", "/about", 1280, 600, False, "main h2"),
     ],
+    # Core only. At step 01, after 01-news-parts.php; preview after
+    # 02-preview.php.
+    "23": [
+        ("parts", "23-news", "core", "/news/photo-evening-autumn-pentlands", 1280, 1500, False),
+        ("parts", "23-news-phone", "core", "/news/photo-evening-autumn-pentlands", 360, 900, False, ".paragraph--type--photo-story"),
+        ("dark", "23-news-es-dark", "core", "/es/noticias/velada-de-fotos-otono-en-los-pentland", 1280, 900, False, ".news__body"),
+        ("parts", "23-styleguide-quote", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Aquote/member", 1280, 500, True),
+        ("parts", "23-paragraph-types", "core", "/admin/structure/paragraphs_type", 1280, 600, True),
+        ("parts", "23-photo-story-fields", "core", "/admin/structure/paragraphs_type/photo_story/fields", 1280, 700, True),
+        ("translation", "23-translation", "core", "/admin/config/regional/content-language", 1280, 1500, True, "#edit-settings-paragraphs-message", ["#edit-settings-paragraph > summary"]),
+        ("parts", "23-news-form-summary", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
+        ("preview", "23-news-form-preview", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
+    ],
 }
 
 

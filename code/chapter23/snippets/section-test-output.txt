@@ -1,0 +1,3 @@
+h2 photo-story__heading: The photo of the evening
+h2 section__heading: More from the evening
+h3 photo-story__heading: A story inside a section
