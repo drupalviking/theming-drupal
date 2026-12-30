@@ -30,7 +30,28 @@ The dark versions are in `design/wireframes/` with the others.
 
 ## The Paragraphs module
 
-[Paragraphs](https://www.drupal.org/project/paragraphs) is a contributed module that has been around since Drupal 7. It adds a new kind of entity, the **paragraph**, and a field that holds a list of them. A site builder makes paragraph types on **Structure** › **Paragraph types**, each with its own fields, the way they'd make a content type. An editor fills in a page's paragraphs in the page's own form.
+[Paragraphs](https://www.drupal.org/project/paragraphs) is a contributed module that has been around since Drupal 7. It gives a site three things:
+
+- **A new kind of entity, the paragraph.** Like content types for nodes, paragraphs come in types. A site builder makes **paragraph types** on **Structure** › **Paragraph types**, the way they'd make a content type: a name, then fields on **Manage fields**, the order of the form on **Manage form display**, and how it looks on **Manage display**, with view modes, as you know them from Book 1.
+- **A field type that holds a list of paragraphs.** You add it to a content type like any other field, and say which paragraph types it allows. One field can hold paragraphs of many types, mixed, in any order.
+- **A widget for the editor**, in the page's own form. The editor picks a type from a button, fills in its fields, drags the parts into order, and folds them up to see the whole page at a glance. There's no separate screen and no second thing to save.
+
+For a theme, a paragraph is an entity like a node: it's rendered through its display, it has a template, `paragraph.html.twig`, with suggestions per type and view mode, and its fields come in as `content`. Everything we did with nodes in the chapter on templates for content works here too.
+
+### Where it came from
+
+Before Paragraphs, a site had two ways to let an editor build a page from parts, and neither was good.
+
+The first was to put everything in the body. The editor wrote the text, pasted in a photo, and made a quote out of a bold line and some italics. That gives the editor freedom, and the theme nothing to hold on to: there's no "quote" in the markup to style, the photo has no credit field, and every news item looks a little different from the last. Translating it means translating one big block of HTML.
+
+The second was more fields on the content type, each with its place. The fields are structured, but the page is fixed: one quote, always after the text. Two modules from the Drupal 7 days made that better, without solving it:
+
+- **[Field Group](https://www.drupal.org/project/field_group)** puts fields into groups on the form and in the display: fieldsets, details, tabs. You met it in Book 1, where Drupal CMS uses it for its boxes and tabs. It only arranges fields. It stores nothing, so the page is as fixed as before, only tidier.
+- **[Field Collection](https://www.drupal.org/project/field_collection)** (2010) was a field that held a set of other fields, such as a photo, a heading and a text, saved together as a small entity inside the page. The set could repeat, so a page could have three photo stories. But one field held one kind of set: a list of photo stories, or a list of quotes, never the two mixed in the order the editor wants.
+
+Paragraphs started in November 2013 at VDMi, a Dutch web agency, as an answer to that last point: one field, many types of part. It became the usual way to build pages from parts in Drupal 7. For Drupal 8, VDMi and the Swiss agency MD Systems rebuilt it on the new entity system, with translation and revisions, and that work gave us Entity Reference Revisions in 2015. Field Collection's own project page now tells Drupal 8 and later sites to use Paragraphs and Entity Reference Revisions instead. Paragraphs is still among the most used contributed modules, though, as the end of this chapter shows, Drupal now has other answers to the same question.
+
+### What a paragraph is, and isn't
 
 What makes a paragraph different from a content block is who owns it. A paragraph belongs to one page, which Drupal calls its **parent** (a paragraph can also be the parent of other paragraphs, as we'll see). It has no page of its own, no title, no place in the content list, and no life outside its parent. When the page gets a new revision, its paragraphs get one too, and a revision of the page always shows the paragraphs as they were then. That's done by a second module, [Entity Reference Revisions](https://www.drupal.org/project/entity_reference_revisions), which Paragraphs needs: its field type points at a *revision* of an entity, where core's entity reference points at the entity.
 
