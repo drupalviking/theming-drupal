@@ -310,6 +310,11 @@ SHOTS = {
         ("pages", "24-styleguide-photo-story-page", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Aphoto-story/page", 1280, 700, True),
         ("pages", "24-error-page-fields", "core", "/admin/structure/types/manage/error_page/fields", 1280, 700, True),
         ("pages", "24-site-settings", "core", "/admin/config/system/site-information", 1280, 900, True, "#edit-error-page"),
+        # With the site in maintenance mode: before (step 01) and after (step 02).
+        ("maintenance-before", "24-maintenance-before", "core", "/", 1280, 720, False),
+        ("maintenance", "24-maintenance", "core", "/", 1280, 720, False),
+        ("maintenance", "24-maintenance-phone", "core", "/es", 360, 640, False),
+        ("maintenance", "24-maintenance-settings", "core", "/admin/config/development/maintenance", 1280, 800, True),
     ],
 }
 
