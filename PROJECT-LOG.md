@@ -204,6 +204,8 @@ What each chapter adds to the two themes, so later chapters and exercises don't 
 
 ### Other
 
+- **Never stop one test site's database container while the other site runs** (found 2026-12-31): both DDEV database containers answer to `db` on the shared `ddev_default` network, so the core site, with its own database stopped, connected to the CMS site's database, wrote its caches there and broke it (500, "canvas_page entity type does not exist" on core; missing hook classes on CMS). Fixed by `ddev drush cr` on core and restoring `ch23-cms` on CMS. To test a database outage, `ddev stop` the other project first.
+
 - **Chapter 14's Focal Point script** (found 2026-12-28): `ddev composer config --json --merge extra.drupal-lenient.allowed-list` adds the module again on every run (the core site's list had `drupal/paragraphs` three times after replays of Chapter 23's script, which now checks first). Chapter 14's script has the same line; it also runs `patches-repatch`, which reinstalls every patched package. Fix both when Chapter 14 is next touched.
 - **Canvas page variants** (`PageVariant`, new in Canvas 1.14; 2026-12-26): left out of Chapter 22. Worth a look for a later chapter or the translation chapter.
 - **Search** (Decisions: Search, both books, 2026-11-13). Order: the author's Chapter 15 review, then the Drupal CMS views and About tooling (below), then Book 1's Search chapter (check Search API and Facets on Drupal 12 first), then Chapter 15's search box and the header's redesign.
