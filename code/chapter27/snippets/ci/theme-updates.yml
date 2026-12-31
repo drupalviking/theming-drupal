@@ -1,0 +1,38 @@
+# .github/workflows/theme-updates.yml in the site's repository: Appendix B's
+# answer to Chapter 27's last exercise. Every Monday, compare the originals
+# of the files our themes copied, as they were when we last went through
+# them, with the newest releases, and fail when one of them has changed.
+# The job needs no Drupal site: overrides.py downloads the releases itself.
+name: Theme updates
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  # A button to run it by hand, under Actions.
+  workflow_dispatch:
+
+env:
+  # The releases we last went through. Change them when you have read the
+  # changes and taken what the themes need.
+  CORE_CHECKED: "12.0.1"
+  MERCURY_CHECKED: "1.0.6"
+
+jobs:
+  originals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Core's templates under lens_trail
+        run: >
+          python3 scripts/overrides.py web/themes/custom/lens_trail
+          --from "$CORE_CHECKED" --to latest --diff --fail-on-change
+      - name: Mercury's files under our copy
+        # Our Mercury runs on the Drupal CMS site, in its own repository:
+        # this step goes in that repository's copy of the workflow.
+        if: hashFiles('web/themes/custom/mercury/mercury.info.yml') != ''
+        run: >
+          python3 scripts/overrides.py web/themes/custom/mercury
+          --package drupal/mercury --from "$MERCURY_CHECKED" --to latest --diff --fail-on-change

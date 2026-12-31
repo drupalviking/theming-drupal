@@ -25,6 +25,10 @@ Only Python's standard library. The downloads are kept in tools/audit/.cache.
   python3 tools/audit/overrides.py ../lens-and-trail-theme/web/themes/custom/lens_trail --from 11.3.0 --diff
   python3 tools/audit/overrides.py ../lens-and-trail-cms-theme/web/themes/custom/mercury \
     --package drupal/mercury --from 1.0.5 --to 1.0.6 --diff
+
+--to latest compares with the newest stable release, and --fail-on-change
+makes the script exit with status 1 when an original changed or was removed,
+so a scheduled job can tell you (Appendix B).
 """
 
 import argparse
@@ -54,13 +58,22 @@ def fetch(url):
         return response.read()
 
 
+def versions(package):
+    url = METADATA.get(package, METADATA["default"]).format(name=package)
+    return json.loads(fetch(url))["packages"][package]
+
+
+def latest(package):
+    """The newest stable release: no alpha, beta, rc or dev."""
+    return next(v["version"] for v in versions(package)
+                if re.fullmatch(r"\d+\.\d+\.\d+", v["version"]))
+
+
 def release(package, version):
     """Download a release once and return the folder it was unpacked in."""
     target = CACHE / f"{package.replace('/', '-')}-{version}"
     if not target.exists():
-        url = METADATA.get(package, METADATA["default"]).format(name=package)
-        versions = json.loads(fetch(url))["packages"][package]
-        dist = next((v["dist"]["url"] for v in versions if v["version"] == version), None)
+        dist = next((v["dist"]["url"] for v in versions(package) if v["version"] == version), None)
         if dist is None:
             sys.exit(f"{package} has no release {version}")
         print(f"Downloading {package} {version} ...", file=sys.stderr)
@@ -164,7 +177,7 @@ def compare_core(theme, old_root, new_root, show_diff):
         if fallback and same(ours, read(drupal[fallback])):
             status += ", can go"
         rows.append((status, path, source, (before, now)))
-    report(theme, rows, show_diff)
+    return report(theme, rows, show_diff)
 
 
 def compare_package(theme, old_root, new_root, show_diff):
@@ -192,10 +205,11 @@ def compare_package(theme, old_root, new_root, show_diff):
         relative = path.relative_to(new_root).as_posix()
         if not (old_root / relative).exists() and not relative.startswith(SKIP):
             rows.append(("new upstream", theme / relative, relative, None))
-    report(theme, rows, show_diff)
+    return report(theme, rows, show_diff)
 
 
 def report(theme, rows, show_diff):
+    """Print the list and the counts; return the statuses found."""
     width = max((len(r[0]) for r in rows), default=0)
     counts = {}
     for status, path, source, texts in rows:
@@ -216,6 +230,7 @@ def report(theme, rows, show_diff):
             if texts and isinstance(texts[0], str) and isinstance(texts[1], str) and not same(*texts):
                 print()
                 print(diff(texts[0], texts[1], source), end="")
+    return counts
 
 
 def main():
@@ -227,7 +242,11 @@ def main():
     parser.add_argument("--to", dest="new", help="the release to compare with "
                         "(default for core: the version of the site the theme is in)")
     parser.add_argument("--diff", action="store_true", help="print what changed in each original")
+    parser.add_argument("--fail-on-change", action="store_true", help="exit with status 1 when an "
+                        "original changed or was removed (for a scheduled job)")
     args = parser.parse_args()
+    if args.new == "latest":
+        args.new = latest(args.package)
 
     old, new = args.old, args.new
     if args.package == "drupal/core":
@@ -240,9 +259,12 @@ def main():
     print(f"{args.package}: {old} -> {new}\n")
     old_root, new_root = release(args.package, old), release(args.package, new)
     if args.package == "drupal/core":
-        compare_core(args.theme, old_root, new_root, args.diff)
+        counts = compare_core(args.theme, old_root, new_root, args.diff)
     else:
-        compare_package(args.theme, old_root, new_root, args.diff)
+        counts = compare_package(args.theme, old_root, new_root, args.diff)
+    news = ("core changed", "removed", "changed upstream", "new upstream")
+    if args.fail_on_change and any(status.startswith(news) for status in counts):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
