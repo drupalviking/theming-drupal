@@ -171,7 +171,10 @@
   </header>
   <main>
     <div class="text">
-      <p class="kicker">Error 500</p>
+      <!-- nginx fills in the code, with Server Side Includes (error-page.conf):
+           502 or 504 from the query string, 500 for anything else. It
+           compares, and never prints what's in the address. -->
+      <p class="kicker">Error <!--# if expr="$args = 502" -->502<!--# elif expr="$args = 504" -->504<!--# else -->500<!--# endif --></p>
       <h1>Something went wrong on our side</h1>
       <p>The site ran into a problem it couldn't get past. Try again in a few minutes, and if it keeps happening, write to us.</p>
       <ul>

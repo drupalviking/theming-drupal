@@ -31,9 +31,9 @@ The **maintenance page** is laid out like the 404: a photo beside the text, here
 ![The maintenance wireframe: the logo and Lens and Trail at the top, then a photo of a stream in a snowy valley on the left with its credit, and Back soon, Site under maintenance, a short message and the club's email address on the right](images/24-maintenance-wireframe.png)
 *Figure 24.3: The maintenance page.*
 
-The **error page for when Drupal can't answer** looks like the maintenance page, with the same photo, "Something went wrong on our side" and a link home. It has to work without Drupal, so it can only use what a plain HTML file can: no menu, no language switcher, no theme switch.
+The **error page for when Drupal can't answer** looks like the maintenance page, with the same photo, "Something went wrong on our side" and a link home. It has to work without Drupal, so it can only use what a plain HTML file can: no menu, no language switcher, no theme switch. Without a language switcher, it can't know which language the visitor reads, so it says everything twice: in English, then in Spanish.
 
-![The error page wireframe: the club's name, the same winter photo on the left, and on the right the kicker Error 500, the heading Something went wrong on our side, a text, and the links Home and the club's email address](images/24-error-500-wireframe.png)
+![The error page wireframe: the club's name, the same winter photo on the left, and on the right the kicker Error 500, the heading Something went wrong on our side, a text, the links Home and the club's email address, and the same in Spanish under it](images/24-error-500-wireframe.png)
 *Figure 24.4: The page for when Drupal can't answer.*
 
 The phone and dark versions are in `design/wireframes/` with the others.
@@ -1132,7 +1132,10 @@ The file lives in the theme, in a `static` folder, so it's in version control wi
   </header>
   <main>
     <div class="text">
-      <p class="kicker">Error 500</p>
+      <!-- nginx fills in the code, with Server Side Includes (error-page.conf):
+           502 or 504 from the query string, 500 for anything else. It
+           compares, and never prints what's in the address. -->
+      <p class="kicker">Error <!--# if expr="$args = 502" -->502<!--# elif expr="$args = 504" -->504<!--# else -->500<!--# endif --></p>
       <h1>Something went wrong on our side</h1>
       <p>The site ran into a problem it couldn't get past. Try again in a few minutes, and if it keeps happening, write to us.</p>
       <ul>
@@ -1166,6 +1169,19 @@ The file lives in the theme, in a `static` folder, so it's in version control wi
 
 The colors are the tokens' values, copied, with `light-dark()` so the page follows the visitor's system setting, as the theme does before anyone has picked light or dark. When the design changes, this file changes by hand; the comment at its top says so. And `noindex` keeps search engines from keeping it, should they meet it.
 
+The page says which error it is, as the 404 and 403 pages do. One file serves three codes, though, and a static file can't know which one it's being sent for, nor can a script in the browser: the page is sent under the address the visitor asked for, and nothing in it carries the status code. So nginx tells the page. Each code sends the file with the code as its query string, `error.html?502`, which only nginx sees, and nginx's **Server Side Includes** (SSI), switched on for this one file, fill in the kicker. SSI is a small language of HTML comments that the web server reads before it sends the page, much older than Twig and much smaller: it can compare, print a variable, and include another file. Here it compares:
+
+`static/error.html` ([source](../code/chapter24/steps/03-static-error/core/lens_trail/static/error.html))
+
+```html
+<!-- nginx fills in the code, with Server Side Includes (error-page.conf):
+     502 or 504 from the query string, 500 for anything else. It
+     compares, and never prints what's in the address. -->
+<p class="kicker">Error <!--# if expr="$args = 502" -->502<!--# elif expr="$args = 504" -->504<!--# else -->500<!--# endif --></p>
+```
+
+It prints 502 or 504 when the query string is exactly that, and 500 otherwise, including when someone opens the file directly. It never prints what's in the address, so nobody can make the club's page say something by sending a link with words in it.
+
 To make nginx send it, DDEV lets a project add to its nginx configuration: any `.conf` file in the project's `.ddev/nginx/` folder is included in the site's `server` block.
 
 `.ddev/nginx/error-page.conf` ([source](../code/chapter24/site/error-page.conf))
@@ -1177,12 +1193,35 @@ To make nginx send it, DDEV lets a project add to its nginx configuration: any `
 # For the errors nginx makes itself, when Drupal can't answer at all:
 # 500 (nginx's own), 502 (PHP isn't running) and 504 (PHP took too long).
 # Not 503: that's Drupal's maintenance page, which the theme draws.
-error_page 500 502 504 /themes/custom/lens_trail/static/error.html;
+#
+# One page for all three. The code goes along in the page's query string,
+# which only nginx sees: the visitor's address bar keeps the address they
+# asked for.
+error_page 500 /themes/custom/lens_trail/static/error.html?500;
+error_page 502 /themes/custom/lens_trail/static/error.html?502;
+error_page 504 /themes/custom/lens_trail/static/error.html?504;
+
+# Server Side Includes for this one file, so it can print the code.
+location = /themes/custom/lens_trail/static/error.html {
+  ssi on;
+}
 ```
 
-Copy it into the core site's `.ddev/nginx/` and restart the project; `code/chapter24/site/03-error-page.sh` does both. To see the page, stop PHP for a moment, `ddev exec sudo killall php-fpm`, load any page, and `ddev restart` afterwards:
+Copy it into the core site's `.ddev/nginx/` and restart the project; `code/chapter24/site/03-error-page.sh` does both. To see the page as a visitor would, stop PHP for a moment:
 
-![The static error page: the club's logo and name, the winter photo on the left, and on the right Error 500, Something went wrong on our side, a text, the links Home and the club's address, and the same in Spanish under it](images/24-error-500.png)
+`terminal` ([source](../code/chapter24/snippets/stop-php.sh))
+
+```bash
+# Stop PHP for a moment: nginx answers every page with a 502, and the club's
+# static page. Then start it again.
+ddev exec sudo supervisorctl stop php-fpm
+curl -s -o /dev/null -w "%{http_code}\n" https://lens-and-trail-theme.ddev.site:8443/hikes
+ddev exec sudo supervisorctl start php-fpm
+```
+
+Stopping it with `kill` doesn't work for long: DDEV's process manager, supervisord, starts PHP again at once. While it's stopped, every page is the club's static page, with "Error 502":
+
+![The static error page: the club's logo and name, the winter photo on the left, and on the right Error 502, Something went wrong on our side, a text, the links Home and the club's address, and the same in Spanish under it](images/24-error-500.png)
 *Figure 24.21: The static page, for when Drupal can't answer.*
 
 ![The same page on a phone](images/24-error-500-phone.png)
@@ -1192,7 +1231,7 @@ Copy it into the core site's `.ddev/nginx/` and restart the project; `code/chapt
 
 When PHP runs but Drupal stops with an error, it's PHP that sends the 500, with Drupal's text in it. nginx passes it through as it is, because `fastcgi_intercept_errors` is off in DDEV's configuration. We tried turning it on, so the static page would cover Drupal's 500 as well. It did, and it also replaced Drupal's 404 and 403 pages with DDEV's own: once nginx intercepts the errors PHP sends, DDEV's `error_page` lines for 404 and 403 take over, and the club's pages from earlier in this chapter disappear. So interception stays off. Drupal's own 500 stays Drupal's, and on a live site, with errors set to **None**, it's a one-line apology.
 
-The page says "Error 500", though nginx sends it for 502 and 504 too. To a visitor, those are all "something went wrong on our side", and the number is for whoever reads it to the club's webmaster; the status code the browser gets is still the real one.
+To a visitor, 500, 502 and 504 are all "something went wrong on our side", so the text is the same for all three. The number is for whoever reads it out to the club's webmaster, and it tells them where to look: 502 is PHP not running, 504 is PHP too slow.
 
 > **On Apache.** Many hosts run Apache instead of nginx. There, `ErrorDocument` chooses the page for an error Apache makes itself, such as a 502 or 504 when PHP-FPM doesn't answer:
 >
@@ -1266,7 +1305,7 @@ The club's lost visitors now land on a page that sounds like the club, in their 
 2. Write `page--4xx.html.twig` for the core site, a copy of `page.html.twig` without the breadcrumb. What does an error page gain without one, and what does it lose?
 3. Give the 403 a third text, for members with the **Editor** role, saying who to ask. How many cache contexts does the template need now, and which ones? *(challenge)*
 4. Put the core site in maintenance mode, log in as an administrator, and look at the front page. What does Drupal show an administrator so they don't forget the site is closed? Where does it come from?
-5. Make the static page's kicker say the right code for each error, without a page per error. Hint: nginx's `error_page` can send a different file for each code, or one file with something in its address that a line of JavaScript can read. Which is the better idea, on a page meant for when things are broken? *(challenge)*
+5. Give the static page's Spanish section its own kicker, "Error 502" in Spanish, with the same SSI comparison. Then ask whether the page should say more about each error: a different sentence for 504, perhaps. What would you put there, and what would you leave for the webmaster to find in the logs? *(challenge)*
 
 ## Want to know more?
 
