@@ -1,0 +1,59 @@
+/**
+ * @file
+ * Buttons: Drupal's form buttons and any link with the button class.
+ *
+ * Form API writes <input type="submit" class="button form-submit"> and adds
+ * button--primary to a form's main button. The look is the Button component
+ * from the design (Chapter 4), and the hero's link (Chapter 17).
+ */
+@layer components {
+  .button,
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--size-target);
+    padding: var(--space-3xs) var(--space-m);
+    border: var(--border-thin) solid var(--color-action);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+    color: var(--color-action);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+
+    &:hover {
+      background-color: var(--color-tint);
+      color: var(--color-on-tint);
+    }
+
+    &:disabled,
+    &.is-disabled {
+      border-style: dashed;
+      background-color: transparent;
+      color: var(--color-muted);
+      cursor: not-allowed;
+    }
+  }
+
+  /* The main button of a form, and the only one in a form with one button. */
+  .button--primary,
+  .form-actions > .form-submit:only-child {
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--color-action), var(--color-text) 30%);
+      color: var(--color-on-action);
+    }
+  }
+
+  /* A button that only removes something: no frame, like a link. */
+  .button--danger {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--color-error);
+    text-decoration: underline;
+  }
+}
