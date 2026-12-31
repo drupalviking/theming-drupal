@@ -1,0 +1,89 @@
+== front: /es (13 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Kim Traynor
+   text        CC BY-SA 4.0
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Jaroslaw Musialkowski
+   text        Alan O'Dowd
+   text        Bops92
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Drupal
+== hike: /es/excursiones/vuelta-invernal-al-embalse-de-glencorse (9 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        9.0 km
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Drupal
+== hikes: /es/hikes (11 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        7.0 km
+   text        9.0 km
+   text        16.0 km
+   text        5.0 km
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== album: /es/albumes/pentlands-21-de-noviembre (17 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Turnhouse Hill
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        Bops92
+   text        admin
+   text        The second photo is my favorite: you can see the snow line on Carnethy Hill.
+   text        lucia
+   text        Lovely light on the Turnhouse photo! Which lens was that?
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Drupal
+== news: /es/news (7 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== contact: /es/contact (10 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        CAPTCHA
+   text        Reload Captcha
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+   title       Generate new CAPTCHA image
+== search: /es/search?keywords=hill (12 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Turnhouse Hill (2)
+   text        Pentland Hills (1)
+   text        … Turnhouse
+   text        Hill
+   text        Turnhouse
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== login: /es/user/login (2 the same as in English)
+   text        Enter your username or email address.
+   alt         Lens & Trail

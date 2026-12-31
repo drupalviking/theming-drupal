@@ -1,0 +1,21 @@
+== front (phone): 0
+== hike (phone): 0
+== hikes (phone): 0
+== album (phone): 0
+== news (phone): 1
+   THE PAGE SCROLLS SIDEWAYS by 20px
+== news item (phone): 1
+   THE PAGE SCROLLS SIDEWAYS by 34px
+== contact (phone): 0
+== search (phone): 0
+== login (phone): 0
+== front (wide): 0
+== hike (wide): 0
+== hikes (wide): 0
+== album (wide): 0
+== news (wide): 0
+== news item (wide): 0
+== contact (wide): 0
+== search (wide): 0
+== login (wide): 0
+2 problems.

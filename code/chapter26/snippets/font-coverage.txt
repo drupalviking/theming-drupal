@@ -1,0 +1,21 @@
+../lens-and-trail-theme/web/themes/custom/lens_trail/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic.woff2
+  English   52 of 52
+  Spanish   16 of 16
+  German     7 of 8
+  Polish     2 of 18
+  Arabic     0 of 28
+  Hebrew     0 of 22
+../lens-and-trail-theme/web/themes/custom/lens_trail/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next.woff2
+  English   52 of 52
+  Spanish   16 of 16
+  German     7 of 8
+  Polish     2 of 18
+  Arabic     0 of 28
+  Hebrew     0 of 22
+../lens-and-trail-theme/web/themes/custom/lens_trail/fonts/bricolage-grotesque/bricolage-grotesque.woff2
+  English   52 of 52
+  Spanish   16 of 16
+  German     7 of 8
+  Polish     2 of 18
+  Arabic     0 of 28
+  Hebrew     0 of 22

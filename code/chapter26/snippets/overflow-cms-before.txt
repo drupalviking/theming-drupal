@@ -1,0 +1,30 @@
+== front (phone): 8
+   THE PAGE SCROLLS SIDEWAYS by 54px
+   p: 28px too wide: Þĥöţö éṽéñîñĝš: ţĥé ƒîŕšţ Ţĥûŕšðåý öƒ ţĥé ɱöñţĥ, åţ 19:00, î
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+   div: 17px too wide: [Þĥöţöĝŕåþĥéŕ·····]
+== hike (phone): 0
+== hikes (phone): 0
+== album (phone): 0
+== news (phone): 0
+== news item (phone): 1
+   THE PAGE SCROLLS SIDEWAYS by 11px
+== contact (phone): 0
+== search (phone): 0
+== login (phone): 0
+== front (wide): 2
+   THE PAGE SCROLLS SIDEWAYS by 6px
+   p: 56px too wide: Þĥöţö éṽéñîñĝš: ţĥé ƒîŕšţ Ţĥûŕšðåý öƒ ţĥé ɱöñţĥ, åţ 19:00, î
+== hike (wide): 0
+== hikes (wide): 0
+== album (wide): 0
+== news (wide): 0
+== news item (wide): 0
+== contact (wide): 0
+== search (wide): 0
+== login (wide): 0
+11 problems.

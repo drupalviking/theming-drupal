@@ -1,0 +1,198 @@
+== front: /es (32 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Kim Traynor
+   text        CC BY-SA 4.0
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Next hikes
+   text        Turnhouse Hill and Carnethy Hill
+   text        Moderate
+   text        About 2 hours 20 min on foot
+   text        North Berwick Law and the harbour
+   text        About 1 hour 20 min on foot
+   text        Glencorse Reservoir winter loop
+   text        About 1 hour 50 min on foot
+   text        Jaroslaw Musialkowski
+   text        Alan O'Dowd
+   text        Bops92
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   value       Search
+== hike: /es/excursiones/vuelta-invernal-al-embalse-de-glencorse (22 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        9.0 km
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+   value       Search
+== hikes: /es/hikes (26 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        Difficulty
+   text        7.0 km
+   text        9.0 km
+   text        16.0 km
+   text        5.0 km
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        CC BY-SA 4.0
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+   value       Search
+   value       Apply
+== album: /es/albumes/pentlands-21-de-noviembre (33 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        Turnhouse Hill
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        Bops92
+   text        admin
+   text        The second photo is my favorite: you can see the snow line on Carnethy Hill.
+   text        lucia
+   text        Lovely light on the Turnhouse photo! Which lens was that?
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        Drupal
+   text        Previous photo
+   text        Next photo
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+   aria-label  Photo viewer
+   value       Search
+== news: /es/news (20 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        CC BY-SA 4.0
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+   value       Search
+== contact: /es/contact (23 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        CAPTCHA
+   text        Reload Captcha
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        CC BY-SA 4.0
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+   title       Generate new CAPTCHA image
+   value       Search
+== search: /es/search?keywords=hill (32 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Breadcrumb
+   text        Search
+   text        Area
+   text        Turnhouse Hill (2)
+   text        Pentland Hills (1)
+   text        Content type
+   text        News (5)
+   text        Gallery (2)
+   text        Hike (2)
+   text        Difficulty
+   text        … Turnhouse
+   text        Hill
+   text        and Carnethy
+   text        Turnhouse
+   text        hello@lens-and-trail-cms.ddev.site
+   text        Flickr
+   text        Footer
+   text        My privacy settings
+   text        Write to us
+   text        User account menu
+   text        Photos and text:
+   text        CC BY-SA 4.0
+   text        Drupal
+   aria-label  Hide menu
+   placeholder Enter search keywords
+   aria-label  Show menu
+   aria-label  breadcrumb
+== login: /es/user/login (2 the same as in English)
+   text        Enter your username or email address.
+   alt         Lens & Trail

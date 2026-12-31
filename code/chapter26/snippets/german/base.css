@@ -1,0 +1,21 @@
+/**
+ * @file
+ * Appendix B's answer to Chapter 26's German exercise: the lines it adds to
+ * css/base.css, in the base layer, next to the Spanish quotes.
+ */
+@layer base {
+  /* German writes long words as one: Fotografiegemeinschaft, Wanderkarte.
+     The browser hyphenates them at the syllables in its German dictionary,
+     which only works because the page (or the element) says lang="de".
+     hyphenate-limit-chars asks for words of 10 letters or more, with at
+     least 4 before and 4 after the hyphen, so short words are left whole;
+     a browser that doesn't know it hyphenates with its own limits. */
+  :lang(de) {
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  /* No quotes for German: the browser's default, quotes: auto, already
+     gives „…“, and ‚…‘ inside them, which is German style. Spanish needed
+     its line because Chromium gives Spanish “…”. */
+}
