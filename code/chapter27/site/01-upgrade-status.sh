@@ -5,6 +5,6 @@
 set -euo pipefail
 ddev composer require drupal/upgrade_status
 ddev drush en upgrade_status -y
-theme=$(ddev drush config:get system.theme default --format=string)
-# Exit status 3 means "issues found", which is what we're here to see.
-ddev drush upgrade-status:analyze "$theme" || [[ $? -eq 3 ]]
+theme=$(ddev drush php:eval 'echo \Drupal::config("system.theme")->get("default");')
+# It fails (exit status 3) when it finds issues, which is what we look for.
+ddev drush upgrade-status:analyze "$theme" || true

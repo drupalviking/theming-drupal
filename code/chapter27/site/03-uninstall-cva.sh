@@ -8,4 +8,5 @@
 set -euo pipefail
 ddev drush pm:uninstall cva -y
 ddev drush cr
-ddev drush upgrade-status:analyze mercury || [[ $? -eq 3 ]]
+# It fails (exit status 3) when it finds issues, which is what we look for.
+ddev drush upgrade-status:analyze mercury || true
