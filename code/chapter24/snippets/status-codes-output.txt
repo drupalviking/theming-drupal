@@ -1,0 +1,3 @@
+/no-such-page 404 You&#039;re a little off the trail | Lens &amp; Trail
+/admin 403 This part of the trail is closed | Lens &amp; Trail
+/node/29 200 You&#039;re a little off the trail | Lens &amp; Trail
