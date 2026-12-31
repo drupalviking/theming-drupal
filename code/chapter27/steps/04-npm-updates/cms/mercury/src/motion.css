@@ -1,0 +1,17 @@
+/* Reduced motion, as on the core site (its css/base.css): when the visitor's
+   system asks for less motion, nothing glides. Mercury's components scale
+   and slide on hover (hover:scale-103, group-hover:translate-x-1) with
+   transitions; this one rule makes those changes instant everywhere, instead
+   of a motion-safe: variant in each component (Chapter 25). */
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

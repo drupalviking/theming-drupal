@@ -112,6 +112,8 @@ if chapter 06; then
   # Before Chapter 6, the site has Drupal CMS's own Mercury. A copy of ours
   # left on disk by an earlier replay would take its place.
   rm -rf "$CMS/web/themes/custom/mercury"; (cd "$CMS" && ddev drush cr -q)
+  # The chapter pins Node.js in DDEV (nodejs_version in .ddev/config.yaml).
+  (cd "$CMS" && ddev config --nodejs-version=26 && ddev restart)
   shot 06 before; step 06 01; step 06 02; step 06 03; shot 06 after dark; snap ch06; fi
 if chapter 07; then
   shot 07 before; step 07 01; shot 07 regions demonstrate
