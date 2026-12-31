@@ -301,6 +301,16 @@ SHOTS = {
         ("parts", "23-news-form-summary", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
         ("preview", "23-news-form-preview", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
     ],
+    "24": [
+        ("pages", "24-404", "core", "/no-such-page", 1280, 760, False),
+        ("pages", "24-404-phone", "core", "/no-such-page", 360, 1100, False),
+        ("dark", "24-404-es-dark", "core", "/es/no-such-page", 1280, 760, False),
+        ("pages", "24-403", "core", "/admin", 1280, 760, False),
+        ("pages", "24-403-member", "core", "/admin", 1280, 760, "ailsa"),
+        ("pages", "24-styleguide-photo-story-page", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Aphoto-story/page", 1280, 700, True),
+        ("pages", "24-error-page-fields", "core", "/admin/structure/types/manage/error_page/fields", 1280, 700, True),
+        ("pages", "24-site-settings", "core", "/admin/config/system/site-information", 1280, 900, True, "#edit-error-page"),
+    ],
 }
 
 
