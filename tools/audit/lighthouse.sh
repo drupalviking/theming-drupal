@@ -53,7 +53,8 @@ for site in "${sites[@]}"; do
       runs.sort((a, b) => a.categories.performance.score - b.categories.performance.score);
       const lh = runs[1], a = lh.audits;
       const kb = n => Math.round(n / 1024);
-      const lcp = a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.selector ?? "";
+      const find = (o) => o && typeof o === "object" ? (typeof o.snippet === "string" ? o.snippet : Object.values(o).map(find).find(Boolean)) : undefined;
+      const lcp = (find(a["lcp-breakdown-insight"]?.details) ?? "").replace(/ (src|srcset|sizes|alt)="[^"]*"/g, "").slice(0, 60);
       console.log([site, name.padEnd(6),
         "perf " + Math.round(lh.categories.performance.score * 100),
         "a11y " + Math.round(lh.categories.accessibility.score * 100),
