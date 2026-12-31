@@ -8,10 +8,9 @@
  * Run with: ddev drush php:script <this file>, from the Drupal CMS site's
  * folder, with step 02 of the theme on the site.
  * 1. The footer's "Join the club" is a Mercury Heading in Canvas's page
- *    layout (Appearance > Mercury's Canvas regions, the footer): level 3
- *    after the page's h1 skips a level. It becomes level 2, with the same
- *    text size. The level isn't translatable, so the Spanish page gets it
- *    too.
+ *    layout, the regions around every page: level 3 after the page's h1
+ *    skips a level. It becomes level 2, with the same text size. The level
+ *    isn't translatable, so the Spanish page gets it too.
  * 2. The Search view's pager has a hidden "Pagination" heading at h4, Views'
  *    default (the pager's Pagination heading level). It becomes h2.
  */
