@@ -318,6 +318,12 @@ SHOTS = {
         # The static page at its own address: what nginx sends for a 502.
         ("static", "24-error-500", "core", "/themes/custom/lens_trail/static/error.html", 1280, 800, False),
         ("static", "24-error-500-phone", "core", "/themes/custom/lens_trail/static/error.html", 360, 900, False),
+        # The Drupal CMS site on step 04 (after 04-cms-error-page.php), and
+        # "cms-maintenance" with that site in maintenance mode.
+        ("cms", "24-cms-404", "cms", "/no-such-page", 1280, 900, False),
+        ("cms", "24-cms-404-phone", "cms", "/es/no-such-page", 360, 1200, False),
+        ("cms", "24-cms-403-member", "cms", "/admin", 1280, 600, "ailsa"),
+        ("cms-maintenance", "24-cms-maintenance", "cms", "/", 1280, 720, False),
     ],
 }
 

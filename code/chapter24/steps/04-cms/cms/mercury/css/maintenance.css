@@ -1,0 +1,47 @@
+/**
+ * @file
+ * The maintenance page: the club's name, then one column of text, as in the
+ * Maintenance wireframes and on the core site.
+ */
+.maintenance__header {
+  padding-block-start: var(--spacing-club-s);
+  border-block-end: 1px solid var(--border);
+}
+
+.maintenance {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-club-s);
+  padding-block: var(--spacing-club-xl);
+}
+
+.maintenance__kicker {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--text-step--1);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Core's title is long in Spanish: hyphenated on a phone, from the html
+   element's lang. */
+.maintenance__title {
+  margin: 0;
+  font-size: var(--text-step-5);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  hyphens: auto;
+}
+
+.maintenance__message {
+  max-inline-size: 38.5rem;
+
+  & > * {
+    margin-block: 0 var(--spacing-club-s);
+  }
+
+  & a {
+    color: var(--color-club-action);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+  }
+}

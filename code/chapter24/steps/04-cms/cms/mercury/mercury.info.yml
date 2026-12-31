@@ -1,0 +1,24 @@
+name: Mercury
+type: theme
+"base theme": false
+libraries:
+  - mercury/global
+  - mercury/color-scheme-early
+  - mercury/print
+# The Image CAPTCHA's reload button, drawn in the club's colors and big
+# enough to tap (css/captcha.css).
+libraries-override:
+  image_captcha/image-captcha-refresh:
+    css:
+      theme:
+        css/image_captcha_refresh.css: css/captcha.css
+logo: logo-dark.svg
+description: "A scalable, modern Drupal CMS prototype theme, integrating cutting-edge front-end tools and a flexible, component-based design system."
+core_version_requirement: ^11.3
+generator: "starterkit_theme:11.1.1"
+regions:
+  content: Content
+  header: Header
+  footer: Footer
+dependencies:
+  - "cva:cva"

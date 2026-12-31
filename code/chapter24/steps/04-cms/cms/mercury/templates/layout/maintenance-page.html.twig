@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * The page Drupal shows while the site is in maintenance mode.
+ *
+ * Mercury has no template of its own for it, so core's was used: two h1
+ * elements (the site name and the title). Here, as on the core site, the
+ * site name is a link styled as the header's, and the title is the only h1.
+ * The message, with the club's address, comes from Maintenance mode's
+ * settings: page.content. The classes on the link are the branding block's,
+ * already in the built CSS; the rest is in css/maintenance.css.
+ */
+#}
+{{ attach_library('mercury/maintenance') }}
+<div class="layout-container">
+  <header class="container mx-auto px-4 pb-4 maintenance__header">
+    {% if site_name %}
+      <a href="{{ front_page }}" class="inline-flex items-center gap-3 font-sans text-xl font-bold text-foreground no-underline hover:text-primary" rel="home">
+        {% if logo %}
+          <div class="branding size-12 shrink-0">
+            <img class="h-full w-full" src="{{ logo }}" alt="" />
+          </div>
+        {% endif %}
+        <span>{{ site_name }}</span>
+      </a>
+    {% endif %}
+  </header>
+  <main role="main" class="container mx-auto px-4 maintenance">
+    <a id="main-content" tabindex="-1"></a>
+    <p class="maintenance__kicker">{{ 'Back soon'|t }}</p>
+    {% if title %}
+      <h1 class="maintenance__title">{{ title }}</h1>
+    {% endif %}
+    <div class="maintenance__message">
+      {{ page.content }}
+    </div>
+  </main>
+</div>
