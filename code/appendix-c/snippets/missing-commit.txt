@@ -1,0 +1,3 @@
+$ tools/setup.sh
+Book 1's repository (../developing-open-sourced-web-software-with-drupal) has no commit 1234abc, the one data/book1.yml asks for.
+If you're an author: has it been pushed? Otherwise, please report it.

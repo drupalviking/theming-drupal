@@ -379,7 +379,7 @@ Then **Review changes**, and publish.
 
 %% Author: on the test site, the page template was filled in by code/chapter15/site/03-cms.php (same result); the panel's labels and Figures 15.11 and 15.12 are from the real editor, but the drag-and-drop steps weren't walked by hand. %%
 
-One thing works differently from **Block layout**: a block in Canvas has no **Translate** tab. The page template's texts are translated with Canvas Translate, as the first book did for the footer in its Chapter 18, and the new license line needs the same. (On a site built with this book's `tools/setup.sh`, the whole footer is English on the Spanish pages: the first book's export can't bring Canvas Translate's translations along yet.)
+One thing works differently from **Block layout**: a block in Canvas has no **Translate** tab. The page template's texts are translated with Canvas Translate, as the first book did for the footer in its Chapter 18, and the new license line needs the same.
 
 ### Mercury's templates
 

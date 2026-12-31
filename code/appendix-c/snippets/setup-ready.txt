@@ -1,0 +1,5 @@
+$ tools/setup.sh
+== lens-and-trail-theme from Book 1's sites/core (359d37f)
+Ready: https://lens-and-trail-theme.ddev.site (admin / 12345; DDEV snapshot 'start' is Book 1's final state)
+== lens-and-trail-cms-theme from Book 1's sites/cms (359d37f)
+Ready: https://lens-and-trail-cms-theme.ddev.site (admin / 12345; DDEV snapshot 'start' is Book 1's final state)

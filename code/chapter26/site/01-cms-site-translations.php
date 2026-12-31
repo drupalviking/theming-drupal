@@ -34,14 +34,27 @@ $translate = function (string $name, array $values) use ($language_manager): voi
 // The page template (Canvas): the menu blocks' titles, which screen readers
 // hear as each nav's name, and the credit line in the footer. Canvas keeps a
 // page template's translation as a configuration override, by component.
-$translate('canvas.page_variant.theme_mercury', [
-  'component_tree' => [
-    '7b62b82a-e5e9-4f4b-876c-88a28caa6bbb' => ['inputs' => ['label' => 'Navegación principal']],
-    'd12f78a0-2cce-4d7d-a1f1-7aaf9ad92d80' => ['inputs' => ['label' => 'Pie de página']],
-    '222a381f-8709-4b55-97c8-006d39b96436' => ['inputs' => ['label' => 'Menú de cuenta de usuario']],
-    '7f107ebd-2179-4447-912d-1d25010da6dc' => ['inputs' => ['text' => ['value' => '<p>Fotos y textos: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>']]],
-  ],
-]);
+// The components are found by what they are, not by their UUIDs: Chapter
+// 15's script gives the credit line a new UUID on every site, and an
+// override for a UUID the template doesn't have breaks the Spanish pages
+// ("Component ID is required").
+$labels = [
+  'block.system_menu_block.main' => 'Navegación principal',
+  'block.system_menu_block.footer' => 'Pie de página',
+  'block.system_menu_block.account' => 'Menú de cuenta de usuario',
+];
+$overrides = [];
+$tree = \Drupal::configFactory()->get('canvas.page_variant.theme_mercury')->getOriginal('component_tree', FALSE);
+foreach ($tree as $uuid => $item) {
+  $inputs = is_string($item['inputs']) ? json_decode($item['inputs'], TRUE) : $item['inputs'];
+  if (isset($labels[$item['component_id']])) {
+    $overrides[$uuid] = ['inputs' => ['label' => $labels[$item['component_id']]]];
+  }
+  elseif ($item['component_id'] === 'sdc.mercury.text' && str_contains($inputs['text']['value'] ?? '', 'creativecommons.org/licenses/by-sa')) {
+    $overrides[$uuid] = ['inputs' => ['text' => ['value' => '<p>Fotos y textos: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>']]];
+  }
+}
+$translate('canvas.page_variant.theme_mercury', ['component_tree' => $overrides]);
 
 // The search page: its title, button, field and filters.
 $translate('views.view.search', [
