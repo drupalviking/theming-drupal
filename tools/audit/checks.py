@@ -66,7 +66,9 @@ FOCUS = """() => {
     if (!top || el.contains(top) || top.contains(el)) continue;
     for (let n = top; n && n !== document.body; n = n.parentElement) {
       const p = getComputedStyle(n).position;
-      if (p === 'fixed' || p === 'sticky') { covered++; break; }
+      // A fixed or sticky box that holds the focused element too (a link in
+      // a sticky header) isn't covering it.
+      if ((p === 'fixed' || p === 'sticky') && !n.contains(el)) { covered++; break; }
     }
   }
   return {name, label, ring, outline: s.outlineStyle + ' ' + s.outlineWidth, w: Math.round(r.width), h: Math.round(r.height),

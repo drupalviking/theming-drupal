@@ -62,6 +62,12 @@ def run(site, tag, dark, phone=False):
             if action == "lightbox":
                 page.click(".album__link >> nth=0")
                 page.wait_for_selector("dialog[open]")
+            # A clean result means nothing on a broken page: a Twig error in a
+            # block takes its links away, and their problems with them.
+            broken = page.evaluate(
+                "() => /Twig\\\\Error|SyntaxError occurred|The website encountered an unexpected error/.test(document.body.innerText)")
+            if broken:
+                print(f"{site} {name:10} {path:45} PAGE SHOWS AN ERROR: fix it before auditing")
             page.add_script_tag(path=str(AXE))
             outcome = page.evaluate(
                 "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS

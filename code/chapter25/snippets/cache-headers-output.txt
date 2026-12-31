@@ -1,0 +1,20 @@
+== /
+cache-control: max-age=900, public
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: MISS
+== /hikes
+cache-control: max-age=900, public
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: MISS
+== /galleries/pentlands-21-november
+cache-control: max-age=900, public
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: MISS
+== /no-such-page
+cache-control: max-age=900, public
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: UNCACHEABLE (404, sub-request: UNCACHEABLE (poor cacheability))
+== /contact
+cache-control: must-revalidate, no-cache, private
+x-drupal-cache: UNCACHEABLE (response policy)
+x-drupal-dynamic-cache: UNCACHEABLE (poor cacheability)
