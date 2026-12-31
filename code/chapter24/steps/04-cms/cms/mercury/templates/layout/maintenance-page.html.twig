@@ -5,13 +5,19 @@
  *
  * Mercury has no template of its own for it, so core's was used: two h1
  * elements (the site name and the title). Here, as on the core site, the
- * site name is a link styled as the header's, and the title is the only h1.
- * The message, with the club's address, comes from Maintenance mode's
- * settings: page.content. The classes on the link are the branding block's,
- * already in the built CSS; the rest is in css/maintenance.css.
+ * site name is a link styled as the header's, and the page is drawn as the
+ * 404 page is, with its classes: the photo beside the text, "Back soon" as
+ * the kicker, the title as the only h1, and the message from Maintenance
+ * mode's settings (page.content). The classes on the site name's link are
+ * the branding block's, already in the built CSS.
+ *
+ * The photo is a file in the theme, not a media item: this page has no
+ * fields, and while the site is being updated, the less it asks of Drupal,
+ * the better.
  */
 #}
 {{ attach_library('mercury/maintenance') }}
+{% set photos = base_path ~ directory ~ '/images/maintenance/' %}
 <div class="layout-container">
   <header class="container mx-auto px-4 pb-4 maintenance__header">
     {% if site_name %}
@@ -27,12 +33,34 @@
   </header>
   <main role="main" class="container mx-auto px-4 maintenance">
     <a id="main-content" tabindex="-1"></a>
-    <p class="maintenance__kicker">{{ 'Back soon'|t }}</p>
-    {% if title %}
-      <h1 class="maintenance__title">{{ title }}</h1>
-    {% endif %}
-    <div class="maintenance__message">
-      {{ page.content }}
+    <div class="error-page">
+      <div class="error-page__text">
+        <p class="error-page__kicker">{{ 'Back soon'|t }}</p>
+        {% if title %}
+          <h1 class="error-page__title">{{ title }}</h1>
+        {% endif %}
+        <div class="error-page__body">
+          {{ page.content }}
+        </div>
+      </div>
+      <div class="error-page__photo">
+        {# Mercury's Photo takes the image as a slot, without a block to
+           fill in, so the img is set first and passed in. #}
+        {% set image %}
+          <img src="{{ photos }}pentland-hills-winter-960.avif"
+            srcset="{{ photos }}pentland-hills-winter-480.avif 480w, {{ photos }}pentland-hills-winter-960.avif 960w"
+            sizes="(min-width: 80rem) 37rem, (min-width: 40rem) calc(50vw - 3rem), calc(100vw - 2rem)"
+            width="960" height="640"
+            alt="{{ 'A stream running through a snowy valley in the Pentland Hills'|t }}">
+        {% endset %}
+        {{ include('mercury:photo', {
+          image: image,
+          photographer: 'Bops92',
+          license: 'CC BY-SA 4.0',
+          source: 'https://commons.wikimedia.org/wiki/File:Pentland_hills_winter.jpg',
+          credit: 'below',
+        }, with_context = false) }}
+      </div>
     </div>
   </main>
 </div>

@@ -3,8 +3,9 @@
  * The 404 page: the photo beside the text when there's room, as on the core
  * site's Photo story; on a phone, the photo on top.
  */
+/* The query below measures the nearest container around the page, not the
+   page itself: on a node's page, the container in Mercury's page layout. */
 .error-page {
-  container-type: inline-size;
   display: grid;
   gap: var(--spacing-club-s);
   padding-block: var(--spacing-club-xl);

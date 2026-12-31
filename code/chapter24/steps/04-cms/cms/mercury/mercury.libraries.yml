@@ -142,3 +142,5 @@ maintenance:
   css:
     component:
       css/maintenance.css: {}
+  dependencies:
+    - mercury/error-page

@@ -1,6 +1,6 @@
 # Error and Maintenance Pages
 
-Every site has pages nobody plans a visit to. Someone follows an old link to a hike that was renamed, and gets a page that says it isn't there. A visitor clicks a link a member shared, to a page only some members may see. The club's site is being updated on a Saturday morning, just as people look up where to meet. And once in a long while, something on the server breaks, and Drupal can't answer at all.
+Every site has pages nobody plans a visit to. Someone follows an old link to a hike that was renamed, and gets a page that says it isn't there. A visitor clicks a link a member shared, to a page only some members may see. The club's site is being updated on a Saturday morning, at the very moment people look up where to meet. And once in a long while, something on the server breaks, and Drupal can't answer at all.
 
 Those pages get a fraction of the visits the front page gets, but they come at the worst moment: the visitor is already lost, locked out or kept waiting. A page that says what happened, in the club's voice and the club's colors, with a way back to the hikes, keeps them with us. A bare "Page not found" in the middle of an otherwise designed site makes them wonder whether they're on the right site at all.
 
@@ -26,14 +26,14 @@ The **403** is the 404's twin, with Alan O'Dowd's photo of the path up Carnethy 
 ![The same wireframe for a logged-in member: the text says their account isn't one of those the page is open to, and the links are Upcoming hikes, Write to us and Home](images/24-403-wireframe-member.png)
 *Figure 24.2: The 403 page for a member who's logged in.*
 
-The **maintenance page** is quieter: the club's name at the top, then "Back soon" as the kicker, the title, and the message with the club's address, in one column. There's no menu, because none of its links would work while the site is closed.
+The **maintenance page** is laid out like the 404: a photo beside the text, here Bops92's burn in the Pentland Hills in winter, with "Back soon" as the kicker, the title, and the message with the club's address. Over it is only the club's name. There's no menu, because none of its links would work while the site is closed.
 
-![The maintenance wireframe: the logo and Lens and Trail at the top, a line under them, then Back soon, Site under maintenance, a short message and the club's email address](images/24-maintenance-wireframe.png)
+![The maintenance wireframe: the logo and Lens and Trail at the top, then a photo of a stream in a snowy valley on the left with its credit, and Back soon, Site under maintenance, a short message and the club's email address on the right](images/24-maintenance-wireframe.png)
 *Figure 24.3: The maintenance page.*
 
-The **error page for when Drupal can't answer** looks like the maintenance page, with "Something went wrong on our side" and a link home. It has to work without Drupal, so it can only use what a plain HTML file can: no menu, no language switcher, no theme switch.
+The **error page for when Drupal can't answer** looks like the maintenance page, with the same photo, "Something went wrong on our side" and a link home. It has to work without Drupal, so it can only use what a plain HTML file can: no menu, no language switcher, no theme switch.
 
-![The error page wireframe: the club's name, the kicker Error 500, the heading Something went wrong on our side, a text, and the links Home and the club's email address](images/24-error-500-wireframe.png)
+![The error page wireframe: the club's name, the same winter photo on the left, and on the right the kicker Error 500, the heading Something went wrong on our side, a text, and the links Home and the club's email address](images/24-error-500-wireframe.png)
 *Figure 24.4: The page for when Drupal can't answer.*
 
 The phone and dark versions are in `design/wireframes/` with the others.
@@ -169,7 +169,7 @@ On the node's own page, there's no exception, so no kicker: `/node/29` is a page
 
 ### Telling the cache
 
-The template's third line is for Drupal's render cache, and it's easy to miss what goes wrong without it. The chapter on Twig in depth showed how a template adds to its element's **cache metadata**, which travels up the render array. This template needs two things there.
+The template's third line is for Drupal's render cache, and what goes wrong without it is quick to miss. The chapter on Twig in depth showed how a template adds to its element's **cache metadata**, which travels up the render array. This template needs two things there.
 
 **A cache context, `user.roles:authenticated`.** The 403 page looks different for visitors and members. Drupal caches the rendered node, and without being told, it would cache whichever version it rendered first and show it to everyone. The context tells it to keep one version for visitors and one for members.
 
@@ -287,25 +287,41 @@ The site script for that is `code/chapter24/site/02-maintenance-message.php`. Th
 
 <!-- include: code/chapter24/steps/02-maintenance/core/lens_trail/templates/layout/maintenance-page.html.twig as=templates/layout/maintenance-page.html.twig -->
 
-The site's name is a link to the front page, styled as in the header, with the logo's `alt` empty because the name is next to it. The title is the only `h1`. The kicker, "Back soon", is a string in the theme, through `t()`; it's the same on every site that uses this theme, so it belongs there, unlike the error pages' words.
+The site's name is a link to the front page, styled as in the header, with the logo's `alt` empty because the name is next to it. Under it, the page is the error pages' Photo story, with the same `kicker` and `heading_level: 1`: a component works in a bare page as it does anywhere else, and Drupal adds its CSS to the page as usual. The title is the only `h1`. The kicker, "Back soon", is a string in the theme, through `t()`; it's the same on every site that uses this theme, so it belongs there, unlike the error pages' words. The message from the settings is the story's text.
 
-The CSS is short, with one property worth a look:
+### A photo without a media item
+
+The photo is the interesting part. Everywhere else on the site, a photo is a media item: the editor picks it, Drupal resizes it with an image style, and its credit comes from its fields. The maintenance page has no fields to pick it with, and it's shown while the site is being updated, which is the worst moment to depend on the database or on Drupal making new image derivatives. So this photo is a file in the theme, in `images/maintenance/`, next to a `README.md` with its credit and source. We made the two sizes once, with the site's own Story image styles, the same 3:2 crops the 404 page's photo gets, and copied them into the theme.
+
+The template writes the `img` itself, inside the Photo component's `image` block: `src` and `srcset` from the theme's folder (`base_path ~ directory` is the theme's path, from any template), and the same `sizes` as the 404 page's responsive image style, so the browser picks the same size it would there. The alt text goes through `t()`, so Spanish visitors get the media item's Spanish alt text, from the interface translation. The credit is the Photo component's own, with the photographer, the license and a link to the source, typed into the template, since there are no fields to take them from. Both components get what they need through `with`: Twig's `only` hides everything else, including the folder, so `photos` is handed down from one `embed` to the next.
+
+The page's own CSS is short, with one property worth a look:
 
 <!-- include: code/chapter24/steps/02-maintenance/core/lens_trail/css/components/maintenance.css as=css/components/maintenance.css -->
 
 In Spanish, Drupal's title is "Sitio desconectado en mantenimiento", and at the title's size on a phone, "mantenimiento" is wider than the screen. `hyphens: auto` lets the browser break it with a hyphen, using the rules of the page's language, which it reads from the `lang` attribute on the `html` element. Drupal sets that to the page's language, so the same CSS hyphenates English as English and Spanish as Spanish. `hyphens` has been [Baseline](https://web.dev/baseline) newly available since September 2023 and widely available since March 2026.
 
-![The new maintenance page: the club's header with its line under it, Back soon, Site under maintenance, and the club's message in one column](images/24-maintenance.png)
+![The new maintenance page: the club's header with its line under it, the winter photo on the left with its credit, and Back soon, Site under maintenance and the club's message on the right](images/24-maintenance.png)
 *Figure 24.18: The maintenance page.*
 
-![The Spanish maintenance page on a phone: Volvemos pronto, and the title broken as manteni- nimiento over two lines](images/24-maintenance-phone.png)
+![The Spanish maintenance page on a phone: the photo with Foto: Bops92 under it, Volvemos pronto, and the title hyphenated as desco- nectado and manteni- miento](images/24-maintenance-phone.png)
 *Figure 24.19: In Spanish, on a phone, with the long word hyphenated.*
 
 ### On the Drupal CMS site
 
-Mercury has no maintenance template, so core's, with the same two `h1` elements, was in use. The Drupal CMS site gets the same template as the core site, with Mercury's markup for the site's name: the branding block's classes, which are already in the built Tailwind CSS, so nothing needs building. The rest is in `css/maintenance.css`, with the same `hyphens: auto`. Both are in `code/chapter24/steps/04-cms/cms/mercury/`.
+Mercury has no maintenance template, so core's, with the same two `h1` elements, was in use. The Drupal CMS site gets a template of its own, built the same way, with three differences:
 
-![The Drupal CMS maintenance page: the logo and Lens and Trail, Back soon, Site under maintenance, the message and the club's address](images/24-cms-maintenance.png)
+- The site's name uses Mercury's markup: the branding block's classes, which are already in the built Tailwind CSS, so nothing needs building.
+- The page is drawn with the 404 page's classes, `error-page__text`, `error-page__title` and the rest, and the maintenance library lists the error page's library as a dependency, so the same CSS lays out both.
+- Mercury's Photo component prints its `image` slot without a block around it, so `embed` has nothing to fill in. The template makes the `img` first, with `{% set image %}` … `{% endset %}`, and passes it to the component as `image`.
+
+<!-- include: code/chapter24/steps/04-cms/cms/mercury/templates/layout/maintenance-page.html.twig as=templates/layout/maintenance-page.html.twig -->
+
+One line in its CSS needed a second look. The error page's CSS puts the photo beside the text with a container query, and a container query measures the nearest container around the element, never the element itself. On the 404 page, that's a container in Mercury's page layout. A bare page has no page layout, so the photo sat on top at every width until `main` became the container:
+
+<!-- include: code/chapter24/steps/04-cms/cms/mercury/css/maintenance.css as=css/maintenance.css -->
+
+![The Drupal CMS maintenance page: the logo and Lens and Trail, the winter photo on the left with its credit, and Back soon, Site under maintenance, the message and the club's address on the right](images/24-cms-maintenance.png)
 *Figure 24.20: The maintenance page on the Drupal CMS site.*
 
 > **When the database is down.** If Drupal can't reach its database, it can't load the theme's settings, the site's name or the message, and it doesn't try to draw a themed page. What the visitor gets depends on the site's error setting, which Drupal then reads from `settings.php`: on DDEV, the error itself, in plain text, because DDEV's `settings.ddev.php` sets errors to verbose; on a live site, where it should be **None**, "The website encountered an unexpected error. Try again later." The `maintenance-page--offline.html.twig` suggestion is for installs and updates, when Drupal knows it's offline. For a database that's gone, the static page in the next section is the better answer. (When you try this, stop only one site at a time. DDEV gives every project's database the name `db` on a network they share, so with its own database stopped, the core site found the Drupal CMS site's database, and broke it.)
@@ -314,7 +330,7 @@ Mercury has no maintenance template, so core's, with the same two `h1` elements,
 
 Everything so far was drawn by Drupal. When PHP isn't running, or takes too long, there's no Drupal to draw anything, and the web server answers on its own, with its own page. On DDEV, that's nginx's: a white page that says "502 Bad Gateway" and "nginx". The fix is a page that doesn't need Drupal: a static HTML file, which the web server sends for those errors.
 
-The file lives in the theme, in a `static` folder, so it's in version control with the design it copies. It has its CSS inside it and uses only the theme's fonts and logo, which the web server can send without PHP. No Drupal means no Twig, no libraries and no interface translation, so the Spanish text is on the same page, under the English, marked with `lang="es"` so a screen reader reads it in Spanish:
+The file lives in the theme, in a `static` folder, so it's in version control with the design it copies. It has its CSS inside it and uses only the theme's fonts, logo and the maintenance page's photo, which the web server can send without PHP. The photo is the reason it's a file in the theme and not a media item: here, there's no Drupal to ask for one. The layout is the 404's, with a media query instead of a container query, because the page itself is the only container there is. No Drupal means no Twig, no libraries and no interface translation, so the Spanish text is on the same page, under the English, marked with `lang="es"` so a screen reader reads it in Spanish:
 
 <details><summary>The complete file: static/error.html</summary>
 
@@ -330,7 +346,7 @@ To make nginx send it, DDEV lets a project add to its nginx configuration: any `
 
 Copy it into the core site's `.ddev/nginx/` and restart the project; `code/chapter24/site/03-error-page.sh` does both. To see the page, stop PHP for a moment, `ddev exec sudo killall php-fpm`, load any page, and `ddev restart` afterwards:
 
-![The static error page: the club's logo and name, Error 500, Something went wrong on our side, a text, the links Home and the club's address, and the same in Spanish under it](images/24-error-500.png)
+![The static error page: the club's logo and name, the winter photo on the left, and on the right Error 500, Something went wrong on our side, a text, the links Home and the club's address, and the same in Spanish under it](images/24-error-500.png)
 *Figure 24.21: The static page, for when Drupal can't answer.*
 
 ![The same page on a phone](images/24-error-500-phone.png)
@@ -369,6 +385,7 @@ The pages in this chapter were checked as every page is:
 - **Language:** the Spanish error pages have `lang="es"` from Drupal, and the static page's Spanish section has its own `lang`.
 - **Contrast:** the kicker uses the muted color, which meets AA on the background in both modes, as on the news items.
 - **The arrows** after the links are hidden from screen readers.
+- **The photos** have alt text, in both languages on the maintenance page, and their credit as a `figcaption`.
 
 ## Summary
 
@@ -380,7 +397,7 @@ You can now:
 - add a prop to a component without breaking the pages it's already on;
 - read the error's status code in a preprocess function, and show a kicker only when the page is shown for an error;
 - add a cache context for content that depends on who's looking, and know when `max-age: 0` is the only honest answer;
-- give the maintenance page a template with one `h1`, a message from the settings, and hyphenation for long words in any language;
+- give the maintenance page a template with one `h1`, a message from the settings, a component, a photo from the theme's files, and hyphenation for long words in any language;
 - clear the page cache when maintenance mode starts, and know why;
 - make a static error page for when Drupal can't answer, serve it from DDEV's nginx, and know why interception stays off;
 - tell a 401, a Fast 404 and a Redirect 404 from the pages this chapter built.

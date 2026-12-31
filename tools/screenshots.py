@@ -313,7 +313,7 @@ SHOTS = {
         # With the site in maintenance mode: before (step 01) and after (step 02).
         ("maintenance-before", "24-maintenance-before", "core", "/", 1280, 720, False),
         ("maintenance", "24-maintenance", "core", "/", 1280, 720, False),
-        ("maintenance", "24-maintenance-phone", "core", "/es", 360, 640, False),
+        ("maintenance", "24-maintenance-phone", "core", "/es", 360, 1000, False),
         ("maintenance", "24-maintenance-settings", "core", "/admin/config/development/maintenance", 1280, 800, True),
         # The static page at its own address: what nginx sends for a 502.
         ("static", "24-error-500", "core", "/themes/custom/lens_trail/static/error.html", 1280, 800, False),

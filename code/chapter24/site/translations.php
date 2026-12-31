@@ -15,6 +15,9 @@ $strings = [
   'Error @code' => 'Error @code',
   // The kicker over the maintenance page's title.
   'Back soon' => 'Volvemos pronto',
+  // The photo's alt text on the maintenance page, as on the photo's media
+  // item.
+  'A stream running through a snowy valley in the Pentland Hills' => 'Un arroyo que atraviesa un valle nevado en las Pentland Hills',
 ];
 foreach ($strings as $source => $translation) {
   $string = $storage->findString(['source' => $source, 'context' => '']) ?? $storage->createString(['source' => $source, 'context' => ''])->save();

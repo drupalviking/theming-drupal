@@ -1,43 +1,24 @@
 /**
  * @file
- * The maintenance page: the club's name, then one column of text, as in the
- * Maintenance wireframes. The kicker is styled as the Photo story's.
+ * The maintenance page: the club's name, then a Photo story, as in the
+ * Maintenance wireframes. The Photo story's own CSS does the layout; this
+ * is what the page adds to it.
  */
 @layer components {
   .maintenance {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-s);
     padding-block: var(--space-xl);
-  }
-
-  .maintenance__kicker {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: var(--font-size-step--1);
-    font-weight: var(--font-weight-bold);
   }
 
   /* Core's title is long in Spanish ("Sitio desconectado en
      mantenimiento"), and its last word is wider than a phone at this size.
      The browser hyphenates it in the page's language, from the html
      element's lang. */
-  .maintenance__title {
-    margin: 0;
+  .maintenance .photo-story__heading {
     hyphens: auto;
   }
 
-  /* As wide as the text beside the photo on the 404 page: half the page,
-     less half the gap. */
-  .maintenance__message {
-    max-inline-size: calc((var(--size-content) - var(--space-xl)) / 2);
-
-    & > :first-child {
-      margin-block-start: 0;
-    }
-
-    & a {
-      font-weight: var(--font-weight-semibold);
-    }
+  /* The message is the site's HTML: its link is the page's one action. */
+  .maintenance .photo-story__body a {
+    font-weight: var(--font-weight-semibold);
   }
 }
