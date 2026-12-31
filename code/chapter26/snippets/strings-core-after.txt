@@ -1,0 +1,91 @@
+== front: /es (13 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Kim Traynor
+   text        CC BY-SA 4.0
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        Bops92
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Drupal
+== hike: /es/excursiones/vuelta-invernal-al-embalse-de-glencorse (9 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        9.0 km
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Drupal
+== hikes: /es/hikes (7 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== album: /es/albumes/pentlands-21-de-noviembre (15 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Turnhouse Hill
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        Bops92
+   text        lucia
+   text        Lovely light on the Turnhouse photo! Which lens was that?
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Drupal
+== news: /es/news (7 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== contact: /es/contact (10 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        CAPTCHA
+   text        Reload Captcha
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+   title       Generate new CAPTCHA image
+== search: /es/search?keywords=hill (15 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        Pentland Hills
+   text        -Carnethy Hill
+   text        -Turnhouse Hill
+   text        East Lothian
+   text        -North Berwick Law
+   text        -Arthur's Seat
+   text        -Calton Hill
+   text        -Portobello
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal
+== login: /es/user/login (7 the same as in English)
+   text        Lens & Trail
+   text        English
+   text        Español
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        CC BY-SA 4.0
+   text        Drupal

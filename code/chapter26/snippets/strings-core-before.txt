@@ -1,0 +1,167 @@
+== front: /es (21 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Kim Traynor
+   text        CC BY-SA 4.0
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        Bops92
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   aria-label  More from the club
+== hike: /es/excursiones/vuelta-invernal-al-embalse-de-glencorse (17 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        9.0 km
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   aria-label  More from the club
+== hikes: /es/hikes (17 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Difficulty
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        CC BY-SA 4.0
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   aria-label  More from the club
+   value       Apply
+== album: /es/albumes/pentlands-21-de-noviembre (26 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Turnhouse Hill
+   text        Jim Barton
+   text        CC BY-SA 2.0
+   text        Alan O'Dowd
+   text        Jaroslaw Musialkowski
+   text        CC BY-SA 4.0
+   text        Bops92
+   text        lucia
+   text        Lovely light on the Turnhouse photo! Which lens was that?
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        User account menu
+   text        Drupal
+   text        Previous photo
+   text        Next photo
+   aria-label  Search the club
+   aria-label  More from the club
+   aria-label  Photo viewer
+== news: /es/news (15 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        CC BY-SA 4.0
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   aria-label  More from the club
+== contact: /es/contact (20 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Your email address
+   text        CAPTCHA
+   text        Reload Captcha
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        CC BY-SA 4.0
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   title       Generate new CAPTCHA image
+   aria-label  More from the club
+   value       Send message
+== search: /es/search?keywords=hill (28 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Error page
+   text        Gallery
+   text        Hike
+   text        News
+   text        Basic page
+   text        Pentland Hills
+   text        -Carnethy Hill
+   text        -Turnhouse Hill
+   text        East Lothian
+   text        -North Berwick Law
+   text        -Arthur's Seat
+   text        -Calton Hill
+   text        -Portobello
+   text        Type a word or two to search the club's hikes, albums and pages.
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        CC BY-SA 4.0
+   text        User account menu
+   text        Drupal
+   aria-label  More from the club
+== login: /es/user/login (15 the same as in English)
+   text        Lens & Trail
+   text        Main navigation
+   text        English
+   text        Español
+   text        Color scheme
+   text        Join the club
+   text        hello@lens-and-trail.ddev.site
+   text        Flickr
+   text        Footer
+   text        Write to us
+   text        CC BY-SA 4.0
+   text        User account menu
+   text        Drupal
+   aria-label  Search the club
+   aria-label  More from the club

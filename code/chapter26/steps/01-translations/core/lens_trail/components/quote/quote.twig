@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * The Quote: a few words from a member, with who said them.
+ *
+ * Props: text, name, about.
+ * A figure holds the quote and its caption together. The blockquote is the
+ * quote; the caption says who said it. The name isn't a cite element: in
+ * HTML, cite is for the title of a work, not for a person.
+ */
+#}
+<figure{{ attributes.addClass('quote') }}>
+  <blockquote class="quote__text">
+    <p>{{ text }}</p>
+  </blockquote>
+  <figcaption class="quote__by">
+    <span class="quote__name">{{ name }}</span>{% if about %}, {{ about }}{% endif %}
+  </figcaption>
+</figure>

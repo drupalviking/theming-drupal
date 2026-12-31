@@ -270,3 +270,29 @@ What makes the browser skip them is `unicode-range` in `@font-face`. Each font n
 The main files get a `unicode-range` too, the list from `scripts/fonts.sh`. Without one, a rule covers every character, and the browser could try the main file for ł before it tried the second rule.
 
 We tested it on the core site with a test page using the club's fonts. With English text, the browser downloaded the two main files and nothing else; with "Wędrówki po Tatrach" and "Zdjęcia z gór, łąk i jezior" on the page, it downloaded the two `-ext` files as well, and `document.fonts.check()` said the font had ł. Preload only the main files: a preloaded `-ext` file would be downloaded on every page again, which is what this was for. Google Fonts serves its fonts the same way, cut into ranges like these, so a page only gets the parts its language needs.
+
+## Chapter 26, exercise 5: German
+
+Most of it is already right. The theme's strings come from translation files, so German needs a `translations/de.po` next to `es.po`, but no change to the CSS or the templates for that. The layout uses logical properties, which German doesn't need but doesn't mind either. That leaves the two things the exercise named: quotation marks and long words.
+
+The quotation marks need nothing. The browser's default is `quotes: auto`, which picks the marks from the element's language, and for German Chromium already gives „…“, with ‚…‘ inside them, which is German style. Spanish needed its own line in the chapter because Chromium gives Spanish the English “…”. Check it before you add a rule: a rule that repeats the default is one more line to keep in step.
+
+The long words need a line. German writes compound words as one word: a photography club's evening is a *Fotografiegemeinschaftsabend*. The theme's `overflow-wrap: anywhere` keeps such a word on the screen, but it breaks it wherever the line ends, with no hyphen, which German readers find hard to read:
+
+![A German title broken between letters, with no hyphens](images/26-german-anywhere.png)
+*Figure B.2: overflow-wrap: anywhere keeps the long German word on a phone's screen, but breaks it in the wrong places.*
+
+`hyphens: auto` breaks words at their syllables, from the browser's own dictionary for the language, and adds the hyphen. It needs `lang="de"` on the page or the element, which Drupal gives every German page. We put it in `:lang(de)` rather than on every page: English titles on the club's sites are short enough, and an English page full of hyphens looks fussy.
+
+<!-- include: code/chapter26/snippets/german/base.css as=css/base.css -->
+
+`hyphenate-limit-chars: 10 4 4` hyphenates only words of 10 letters or more, with at least 4 letters on each side of the hyphen, so "Wandern" stays whole. It became Baseline newly available in {{ number:hyphenate_limit_chars_newly }}; a browser that doesn't know it hyphenates with its own limits, which is fine. `hyphens` itself has been widely available since {{ number:hyphens_widely }}. `overflow-wrap: anywhere` stays: it still catches what the dictionary can't break, such as a long web address.
+
+![The same German title hyphenated at its syllables](images/26-german-hyphens.png)
+*Figure B.3: With hyphens: auto, the word breaks at its syllables, with a hyphen.*
+
+The dictionary knows syllables, not the words a compound is made of, so it broke *Fotografiege-meinschafts-abend* where a German writer would rather break after *Fotografie*. Where it matters, in a title the club uses often, the editor can put a soft hyphen (`&shy;`) in the text where the word may break, and the browser prefers it.
+
+You can test all of this without German translations, because the CSS only needs the `lang` attribute. Open a page, set `lang="de"` on the title in the browser's developer tools, give it a long German word, and narrow the window to a phone's width. We did the same with a script, `tools/oneoff_german_figures.py`, which took the two figures above from the Photo evening news item on the core site.
+
+The fonts are the last check. The chapter's font check found 7 of German's 8 letters with marks in the club's fonts: ä, ö, ü, their capitals, and ß are there, and the capital sharp s, ẞ, isn't. German rarely uses it (it appears in words written all in capitals), and the browser draws it from a system font when it does, so we'd leave the fonts as they are.
