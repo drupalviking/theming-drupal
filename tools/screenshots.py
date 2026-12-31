@@ -350,25 +350,20 @@ SHOTS = {
         ("cms", "25-cms-switcher", "cms", "/es", 1280, 80, False),
         ("cms", "25-cms-footer-phone", "cms", "/", 412, 700, False, "footer"),
     ],
-    # Provisional until the manuscript settles the figures. The states, in
+    # The states, in
     # tools/replay.sh's order: audit (the sites as Chapter 25 left them);
     # translated (step 01, locale:update, the Spanish site scripts);
     # rtl-before (02-arabic.php on step 01); rtl (step 02); pseudo-before
     # (03-pseudo.php on step 02); pseudo and quotes (step 03).
     "26": [
         ("audit", "26-cms-front-es-before", "cms", "/es", 1280, 800, False, "section:has([data-component-id='mercury:hike-card'])"),
-        ("audit", "26-core-hike-es-before", "core", "/es/node/14", 1280, 1000, False),
         ("translated", "26-cms-front-es", "cms", "/es", 1280, 800, False, "section:has([data-component-id='mercury:hike-card'])"),
-        ("translated", "26-core-hike-es", "core", "/es/node/14", 1280, 1000, False),
         ("rtl-before", "26-core-hike-ar-before", "core", "/ar/node/14", 1280, 1000, False),
-        ("rtl-before", "26-cms-hike-ar-before", "cms", "/ar/node/20", 1280, 1000, False),
         ("rtl", "26-core-hike-ar", "core", "/ar/node/14", 1280, 1000, False),
         ("rtl", "26-core-hike-ar-phone", "core", "/ar/node/14", 360, 740, False),
         ("rtl", "26-cms-hike-ar", "cms", "/ar/node/20", 1280, 1000, False),
         ("rtl", "26-cms-front-ar", "cms", "/ar", 1280, 800, False),
-        ("pseudo-before", "26-core-hike-pseudo-before-phone", "core", "/qps-ploc/node/14", 360, 740, False),
         ("pseudo-before", "26-cms-front-pseudo-before-phone", "cms", "/qps-ploc", 360, 740, False, "main a[href='/about']"),
-        ("pseudo", "26-core-hike-pseudo-phone", "core", "/qps-ploc/node/14", 360, 740, False),
         ("pseudo", "26-cms-front-pseudo-phone", "cms", "/qps-ploc", 360, 740, False, "main a[href='/about']"),
         ("quotes", "26-core-quote-es", "core", "/es/node/24", 1280, 500, False, "blockquote"),
     ],
