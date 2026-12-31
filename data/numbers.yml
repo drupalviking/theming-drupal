@@ -127,3 +127,28 @@ numbers:
     value: 'June 2026'
     label: 'The CSS scripting media feature, Baseline widely available (since 2026-06-07; newly available December 2023, Chrome and Edge 120, Firefox 113, Safari 17). Chapter 25.'
     source: https://web-platform-dx.github.io/web-features-explorer/features/scripting/
+
+  dir_pseudo_widely:
+    value: 'June 2026'
+    label: 'The CSS :dir() pseudo-class, Baseline widely available (2026-06-07; newly available 2023-12-07, Chrome and Edge 120, Firefox 49, Safari 16.4; web-features 3.51.0, checked 2026-12-31). Chapter 26.'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/dir-pseudo/
+
+  hyphens_widely:
+    value: 'March 2026'
+    label: 'CSS hyphens: auto, Baseline widely available (2026-03-18; newly available 2023-09-18, Chrome and Edge 88, Firefox 43, Safari 17; which languages each browser hyphenates still differs; web-features 3.51.0, checked 2026-12-31). Chapter 26.'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/hyphens/
+
+  hyphenate_limit_chars_newly:
+    value: 'December 2026'
+    label: 'CSS hyphenate-limit-chars, Baseline newly available (2026-12-14; web-features 3.51.0, checked 2026-12-31). Chapter 26 and Appendix B (German hyphenation).'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/hyphenate-limit-chars/
+
+  logical_properties_widely:
+    value: 'March 2024'
+    label: 'CSS logical properties, Baseline widely available (2024-03-20; newly available 2021-09-20, Chrome and Edge 89, Firefox 66, Safari 15; web-features 3.51.0, checked 2026-12-31). Chapter 26.'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/logical-properties/
+
+  quotes_widely:
+    value: 'October 2023'
+    label: 'The CSS quotes property with quotes: auto, Baseline widely available (2023-10-26; newly available 2021-04-26, Chrome and Edge 87, Firefox 70, Safari 14.1; web-features 3.51.0, checked 2026-12-31). Chapter 26.'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/quotes/
