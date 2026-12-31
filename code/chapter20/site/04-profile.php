@@ -11,8 +11,10 @@
  * Not Member for: that extra field is deprecated in Drupal 11.5 and goes in
  * Drupal 13 (https://www.drupal.org/node/3611943).
  *
- * Run with: ddev drush php:script <this file>, from the site's folder.
- * Runs on both test sites.
+ * Run with: ddev drush php:script <this file>, from the core site's folder.
+ * Core only, as the chapter: the Album square style is the core site's
+ * (Chapter 14). Run on the Drupal CMS site, it left the member pages there
+ * with a style that doesn't exist, a 500 (found in Chapter 25).
  */
 
 $display = \Drupal::entityTypeManager()->getStorage('entity_view_display')->load('user.user.default');

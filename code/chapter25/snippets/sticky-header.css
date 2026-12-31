@@ -1,0 +1,13 @@
+/* Not on the club's sites: their headers scroll away with the page. If yours
+   stays at the top, keep the focus out from under it (WCAG 2.2's Focus not
+   obscured): the browser scrolls a focused element, or a #link's target, so
+   that it's at least this far from the top. */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+html {
+  scroll-padding-block-start: 6rem;
+}

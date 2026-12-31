@@ -108,3 +108,22 @@ numbers:
     value: '11.5.1'
     label: Drupal core on the Drupal CMS test site (Drupal CMS 2.3 is still on Drupal 11; checked 2026-12-26). Chapter 6's opening.
     source: https://www.drupal.org/project/drupal/releases
+
+  lighthouse_version:
+    value: '13.9.1'
+    label: "Lighthouse, the version Chapter 25's audit used (tools/audit/package.json; Chrome's DevTools carry their own)"
+    source: https://www.npmjs.com/package/lighthouse
+    fetch:
+      npm: lighthouse
+
+  axe_core_version:
+    value: '4.14.1'
+    label: "axe-core, the version Chapter 25's audit used (tools/audit/package.json; the axe DevTools extension carries its own)"
+    source: https://www.npmjs.com/package/axe-core
+    fetch:
+      npm: axe-core
+
+  scripting_media_widely:
+    value: 'June 2026'
+    label: 'The CSS scripting media feature, Baseline widely available (since 2026-06-07; newly available December 2023, Chrome and Edge 120, Firefox 113, Safari 17). Chapter 25.'
+    source: https://web-platform-dx.github.io/web-features-explorer/features/scripting/

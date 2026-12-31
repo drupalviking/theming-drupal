@@ -235,7 +235,7 @@ Both fonts are under the **SIL Open Font License** (OFL), which lets anyone use,
 
 We **host the fonts ourselves**: the files are part of the theme, and the visitor's browser downloads them from the club's own site. The alternative, linking to a font service like Google Fonts, is convenient, but every page view then tells another company the visitor's address. A German court ruled in 2022 that doing so without consent broke the GDPR, and since then self-hosting has been the safe default in Europe. It's also faster (no extra connection to another server) and it keeps working if the service changes.
 
-The files under `design/fonts/` are the original TrueType (`.ttf`) files. When we generate the themes we'll convert them to **WOFF2**, a compressed format made for the web, and in the performance chapter we'll make them smaller still by keeping only the characters the club needs (**subsetting**).
+The files under `design/fonts/` are the original TrueType (`.ttf`) files. When we generate the themes we'll convert them to **WOFF2**, a compressed format made for the web, and in the chapter on libraries we'll make them smaller still by keeping only the characters the club needs (**subsetting**).
 
 > **Try it:** Drop `design/fonts/bricolage-grotesque/BricolageGrotesque[opsz,wdth,wght].ttf` onto [Wakamai Fondue](https://wakamaifondue.com) (it runs in your browser; the file isn't uploaded anywhere). It shows the font's axes with sliders, every character it has, and the CSS to use it. Find ñ and ¿, and slide the optical size axis from 12 to 96.
 

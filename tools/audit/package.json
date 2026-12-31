@@ -1,0 +1,12 @@
+{
+  "name": "theming-drupal-audit",
+  "private": true,
+  "description": "The authors' audit tools for Chapter 25 (axe-core and Lighthouse). Not for readers, not part of any theme.",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.9.1"
+  }
+}

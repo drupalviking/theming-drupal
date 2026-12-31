@@ -1,0 +1,12 @@
+name: The whole page
+description: As on the error pages, with a kicker and the page's h1. (The error pages list their links in the text; a demo has to fill in every prop, so this one has a link.)
+props:
+  heading: You're a little off the trail
+  heading_level: 1
+  kicker: Error 404
+  link_url: '#'
+  link_text: Upcoming hikes
+  photo_position: left
+slots:
+  photo: '<figure class="photo photo--credit-below"><img src="/themes/custom/lens_trail/components/photo-story/demo/default-photo.svg" width="1280" height="720" alt=""><figcaption class="photo__caption"><span class="photo__credit">Photo: Jim Barton · <span class="photo__license">CC BY-SA 2.0</span></span></figcaption></figure>'
+  text: '<p>We couldn''t find that page. It may have moved, or the link may be wrong. These are good places to start again.</p>'

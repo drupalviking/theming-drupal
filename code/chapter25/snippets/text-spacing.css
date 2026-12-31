@@ -1,0 +1,12 @@
+/* WCAG 1.4.12, Text spacing: the page must still work when a reader's own
+   style sheet sets these. Paste into a new style rule in DevTools (Elements,
+   Styles, the + button), or use one of the text spacing bookmarklets. */
+* {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+p {
+  margin-block-end: 2em !important;
+}

@@ -829,3 +829,118 @@ Each story is saved without a new revision, on purpose. A news item points at a 
 We tested it on the core site at the end of the chapter, after setting the story's position to the right: after the script, the story's photo is still on the right in English and Spanish, the field and its storage are gone, a second run changes nothing, and the Photo story's form has a **Behavior** tab with the two positions.
 
 Is it better than the field? For editors, a little: the Content tab is about content, and the look is on a tab of its own. For the site, it's a trade. A field can be listed by a view, translated, and given a different widget; a behavior setting is a value stored inside the paragraph that only its plugin knows about, and it needs a module. For one setting on one type, the field is fine. For a site with many paragraph types that share settings, such as a background color or a width, behaviors are how Paragraphs keeps them out of every type's fields.
+
+## Chapter 25, exercise 5: Polish letters in fonts of their own
+
+Polish uses nine letters with marks that English and Spanish don't: ą, ć, ę, ł, ń, ó, ś, ź and ż, and their capitals. ó is already in the fonts, because Spanish has it too. The rest are in the Unicode block called **Latin Extended-A**, `U+0100` to `U+017F`, which also has the letters of Czech, Hungarian, Turkish and more.
+
+The quick answer is to add that block to the list in the chapter on libraries' `scripts/fonts.sh`. That works, and every visitor pays for it, on every page. The better answer keeps the club's files as they are and makes a second, small file for each font, with only Latin Extended-A. A second script, run after the first, with the same fontTools:
+
+`scripts/fonts-extended.sh` ([source](../code/chapter25/snippets/polish-fonts/fonts-extended.sh))
+
+```bash
+#!/usr/bin/env bash
+# Chapter 25, exercise 5: the letters Polish needs, in files of their own.
+# Run after Chapter 8's scripts/fonts.sh, with the same fontTools:
+#
+#   PATH=.fonts-venv/bin:$PATH scripts/fonts-extended.sh
+set -euo pipefail
+
+# Latin Extended-A: ą ć ę ł ń ś ź ż and their capitals, and the letters of
+# Czech, Hungarian, Turkish and more. 0131 and 0152-0153 (ı, Œ, œ) are already
+# in the main files, so they're left out here.
+CHARACTERS="U+0100-0130,U+0132-0151,U+0154-017F"
+
+make_woff2() {
+  pyftsubset "$1" --unicodes="$CHARACTERS" --layout-features='*' --flavor=woff2 --output-file="$2"
+}
+
+cd design/fonts
+
+fonttools varLib.instancer "bricolage-grotesque/BricolageGrotesque[opsz,wdth,wght].ttf" \
+  opsz=36 wdth=100 -q -o bricolage-grotesque/instanced.ttf
+make_woff2 bricolage-grotesque/instanced.ttf bricolage-grotesque/bricolage-grotesque-ext.woff2
+rm bricolage-grotesque/instanced.ttf
+
+make_woff2 "atkinson-hyperlegible-next/AtkinsonHyperlegibleNext[wght].ttf" \
+  atkinson-hyperlegible-next/atkinson-hyperlegible-next-ext.woff2
+make_woff2 "atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic[wght].ttf" \
+  atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic-ext.woff2
+```
+
+It leaves out `U+0131` (ı) and `U+0152` to `U+0153` (Œ and œ), which the main files already have, so no letter is in both. The three files are 11 KB for Bricolage Grotesque and 15 KB for each of Atkinson Hyperlegible Next's two, about 41 KB in all: more than half the size of the main files again, which is why they shouldn't go to everyone.
+
+What makes the browser skip them is `unicode-range` in `@font-face`. Each font now has two rules with the same name, style and weights, one per file, and each says which characters its file has. The browser looks at the characters a page actually uses and downloads only the files whose range covers one of them:
+
+`css/fonts.css` ([source](../code/chapter25/snippets/polish-fonts/fonts.css))
+
+```css
+/*
+ * The club's two fonts, both under the SIL Open Font License (see the OFL.txt
+ * next to each font), made smaller by scripts/fonts.sh: Latin characters only,
+ * and one variable axis, the weight.
+ *
+ * Chapter 25, exercise 5: each font in two files. unicode-range tells the
+ * browser which characters a file has, so it downloads the -ext file only
+ * when a page uses one of them. The ranges are the lists in scripts/fonts.sh
+ * and scripts/fonts-extended.sh.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque/bricolage-grotesque.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2192, U+2212, U+25B2, U+25BC;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque/bricolage-grotesque-ext.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2192, U+2212, U+25B2, U+25BC;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-ext.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2192, U+2212, U+25B2, U+25BC;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic-ext.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+}
+```
+
+The main files get a `unicode-range` too, the list from `scripts/fonts.sh`. Without one, a rule covers every character, and the browser could try the main file for ł before it tried the second rule.
+
+We tested it on the core site with a test page using the club's fonts. With English text, the browser downloaded the two main files and nothing else; with "Wędrówki po Tatrach" and "Zdjęcia z gór, łąk i jezior" on the page, it downloaded the two `-ext` files as well, and `document.fonts.check()` said the font had ł. Preload only the main files: a preloaded `-ext` file would be downloaded on every page again, which is what this was for. Google Fonts serves its fonts the same way, cut into ranges like these, so a page only gets the parts its language needs.
