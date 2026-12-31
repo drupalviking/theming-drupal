@@ -113,15 +113,19 @@ How the book would make "come back in three years" work, when it does use npm:
 - An upgrade routine: `npm outdated`, read the changelogs for majors (Tailwind 3 → 4 changed configuration from `tailwind.config.js` to CSS `@theme`, to check), upgrade one tool at a time, rebuild, compare screenshots.
 - Record versions in `data/numbers.yml` so the book flags when they move.
 
-## 9. Error and maintenance pages (for Chapter 19)
+## 9. Error and maintenance pages (for Chapter 24)
 
-Read from Drupal 12.0.0-beta2's code on the core test site (2026-11-07), still to try on the site:
+Read from Drupal 12.0.1's code and tried on both test sites (2026-12-31, with Twig debugging on). This replaces the guesses of 2026-11-07.
 
-- **403 and 404**: `CustomPageExceptionHtmlSubscriber` serves the pages set in Basic site settings (`system.site:page.403`, `page.404`); without them, `DefaultExceptionHtmlSubscriber` renders core's own page through the theme. The theme can target them with a page template suggestion (`page--system--404.html.twig`, to check with Twig debugging).
-- **401**: `DefaultExceptionHtmlSubscriber::on401()` exists, but for an HTML page an anonymous visitor without access usually gets a 403, not a 401; a 401 comes from HTTP authentication (basic_auth). To check what the reader can actually trigger.
-- **500**: `FinalExceptionSubscriber` writes "The website encountered an unexpected error. Try again later." without the theme; `includes/errors.inc` has the same text. So the theme can't style a real 500. What a site can do instead: a static error page from the web server (nginx/Apache `ErrorDocument`, and DDEV's), and the maintenance theme where Drupal uses it.
-- **Maintenance mode and the database-offline page**: `maintenance-page.html.twig` (core's Starterkit has one, in `templates/layout/`), and `$settings['maintenance_theme']` in `settings.php` to choose the theme that renders it (`drupal_maintenance_theme()` in `includes/bootstrap.inc`).
-- Fast 404 (`$config['system.performance']['fast_404']` in `settings.php`): a plain HTML 404 for missing files, which no theme reaches either.
+- **403 and 404**: `CustomPageExceptionHtmlSubscriber` serves the paths set in Basic site settings (`system.site:page.403`, `page.404`); without them, `DefaultExceptionHtmlSubscriber` makes a subrequest to `/system/404` (or 403, 401, 4xx) and renders core's page through the theme, with the right status code. **Page suggestions** (`SystemThemeHooks::themeSuggestionsPage()`): `page--404`, `page--4xx`, then the visitor's own path (`page--no-such-page`), then `page`. There is **no** `page--system--404` (the earlier guess was wrong). The same on 403 (`page--403`, `page--4xx`, `page--admin`) and 401.
+- **Core's Response status condition** (`system/src/Plugin/Condition/ResponseStatus.php`): block visibility by status code (200, 403, 404), so blocks can be shown only on error pages without a template.
+- **The sites now**: core has no 403/404 page set (h1 "Page not found", our `page.html.twig`); Drupal CMS sets **403 to `/user/login`** and no 404 (h1 "Page not found" through the copied Mercury `page.html.twig`). Both have **Redirect** and **Redirect 404** enabled (logs 404s so editors can add redirects; `suppress_404: true` on CMS).
+- **The design**: Chapter 4's `404-wide.png` and `404-phone.png` ("Error 404", "You're a little off the trail", three links, the Calton Hill photo, media 10 on the core site). No 403 or maintenance design yet.
+- **401**: `DefaultExceptionHtmlSubscriber::on401()` exists; an HTML visitor without access gets a 403. A 401 comes from HTTP authentication (`basic_auth`, not enabled on either site).
+- **Maintenance mode** (tried: 503): the core site uses `lens_trail`'s `maintenance-page.html.twig`, Starterkit's copy, untouched: **two `h1`** (site name and title), the logo's alt is "Home", our CSS loads. The CMS site has no `maintenance-page` template in Mercury, so core's `system` template renders it, also two `h1`, with Mercury's CSS. Suggestion `maintenance_page__offline` when `MAINTENANCE_MODE` is defined or the database is unreachable at that point. `$settings['maintenance_theme']` is commented out in `settings.php` (the default theme is used).
+- **Database down** (tried, core site): a plain-text 500, `The website encountered an unexpected error. Try again later.`, no theme, no CSS. DDEV's `settings.ddev.php` sets `error_level` to verbose, and without a database Drupal reads it from settings, so the DDEV page shows the exception; a production site hides it by default (`_drupal_get_error_level()`).
+- **500**: `FinalExceptionSubscriber` writes the same text without the theme. A styled 500 can only come from the web server: DDEV's nginx has `fastcgi_intercept_errors off` and no `error_page`; turning interception on for 500/502/504 (not 503, which is maintenance mode's code) with a static HTML file would show it. 502/504 (PHP down or too slow) never reach Drupal at all.
+- **Fast 404** (`system.performance:fast_404`, enabled on core): missing files like `.png` get a one-line HTML page, `404 Not Found`, without Drupal's theme.
 
 ## Open questions
 

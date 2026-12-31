@@ -1,0 +1,8 @@
+<!-- THEME HOOK: 'page' -->
+<!--
+FILE NAME SUGGESTIONS:
+   ▪️ page--403.html.twig
+   ▪️ page--4xx.html.twig
+   ▪️ page--admin.html.twig
+   ✅ page.html.twig
+-->

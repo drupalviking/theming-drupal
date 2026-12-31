@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  The page the web server shows when Drupal can't answer at all: a PHP error
+  that stops Drupal (500), PHP not running (502) or too slow (504). No Drupal,
+  no PHP, so no Twig, no libraries and no translation: one file, its CSS
+  inside it, the values copied by hand from css/tokens.css. The fonts, the
+  logo and the photo (the maintenance page's) are static files the web
+  server can still send.
+
+  Keep it in step with tokens.css when the design changes.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Something went wrong | Lens &amp; Trail</title>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/themes/custom/lens_trail/fonts/bricolage-grotesque/bricolage-grotesque.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Atkinson Hyperlegible Next";
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/themes/custom/lens_trail/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next.woff2") format("woff2");
+    }
+
+    /* The tokens this page uses. No theme switch here (it needs the
+       theme's JavaScript), so the visitor's system setting decides. */
+    :root {
+      color-scheme: light dark;
+      --color-background: light-dark(#fbf6f0, #161310);
+      --color-text: light-dark(#2c2824, #f0eae4);
+      --color-muted: light-dark(#5b5753, #a39d98);
+      --color-action: light-dark(#1f6f5c, #75ab9b);
+      --font-family-heading: "Bricolage Grotesque", sans-serif;
+      --font-family-body: "Atkinson Hyperlegible Next", sans-serif;
+      --font-size-step--1: clamp(0.886rem, 0.880rem + 0.025vw, 0.900rem);
+      --font-size-step-0: clamp(1.062rem, 1.038rem + 0.109vw, 1.125rem);
+      --font-size-step-1: clamp(1.275rem, 1.224rem + 0.228vw, 1.406rem);
+      --font-size-step-3: clamp(1.836rem, 1.695rem + 0.628vw, 2.197rem);
+      --font-size-step-5: clamp(2.644rem, 2.335rem + 1.373vw, 3.433rem);
+      --space-3xs: 0.25rem;
+      --space-2xs: 0.5rem;
+      --space-xs: 0.75rem;
+      --space-s: 1rem;
+      --space-l: 2rem;
+      --space-xl: 3rem;
+      --radius-medium: 0.5rem;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--space-s) var(--space-l) var(--space-xl);
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family-body);
+      font-size: var(--font-size-step-0);
+      line-height: 1.5;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--color-text);
+      font-family: var(--font-family-heading);
+      font-size: var(--font-size-step-1);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* The 404 page's layout: the photo on top on a phone, beside the text
+       from 40rem (the theme's medium breakpoint), with the page as wide as
+       the theme's content. A media query, not a container query: here the
+       page is the container. */
+    main {
+      display: grid;
+      gap: var(--space-l);
+      max-inline-size: 80rem;
+      margin-inline: auto;
+      padding-block-start: var(--space-xl);
+    }
+
+    @media (width >= 40rem) {
+      main {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--space-xl);
+      }
+    }
+
+    /* First on the screen, though it comes after the text in the HTML. */
+    figure {
+      order: -1;
+      display: grid;
+      gap: var(--space-3xs);
+      margin: 0;
+    }
+
+    figure img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-radius: var(--radius-medium);
+    }
+
+    figcaption {
+      color: var(--color-muted);
+      font-size: var(--font-size-step--1);
+    }
+
+    figcaption a {
+      font-weight: 400;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: var(--font-size-step--1);
+      font-weight: 700;
+    }
+
+    h1,
+    h2 {
+      margin: var(--space-s) 0;
+      font-family: var(--font-family-heading);
+      font-weight: 600;
+      line-height: 1.2;
+      hyphens: auto;
+    }
+
+    h1 {
+      font-size: var(--font-size-step-5);
+    }
+
+    h2 {
+      font-size: var(--font-size-step-3);
+    }
+
+    ul {
+      display: grid;
+      gap: var(--space-2xs);
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: var(--color-action);
+      font-weight: 600;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--color-text);
+      outline-offset: 0.125rem;
+    }
+
+    .es {
+      margin-block-start: var(--space-xl);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" rel="home"><img src="/themes/custom/lens_trail/logo.svg" alt="" width="48" height="48"> Lens &amp; Trail</a>
+  </header>
+  <main>
+    <div class="text">
+      <!-- nginx fills in the code, with Server Side Includes (error-page.conf):
+           502 or 504 from the query string, 500 for anything else. It
+           compares, and never prints what's in the address. -->
+      <p class="kicker">Error <!--# if expr="$args = 502" -->502<!--# elif expr="$args = 504" -->504<!--# else -->500<!--# endif --></p>
+      <h1>Something went wrong on our side</h1>
+      <p>The site ran into a problem it couldn't get past. Try again in a few minutes, and if it keeps happening, write to us.</p>
+      <ul>
+        <li><a href="/">Home<span aria-hidden="true"> →</span></a></li>
+        <li><a href="mailto:hello@lens-and-trail.ddev.site">hello@lens-and-trail.ddev.site</a></li>
+      </ul>
+      <section class="es" lang="es">
+        <h2>Algo ha fallado por nuestra parte</h2>
+        <p>La web ha tenido un problema que no ha podido resolver. Vuelve a intentarlo en unos minutos y, si sigue pasando, escríbenos.</p>
+        <ul>
+          <li><a href="/es">Inicio<span aria-hidden="true"> →</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <!-- The maintenance page's photo, from the theme's files: the web server
+         sends it without PHP. -->
+    <figure>
+      <img src="/themes/custom/lens_trail/images/maintenance/pentland-hills-winter-960.avif"
+        srcset="/themes/custom/lens_trail/images/maintenance/pentland-hills-winter-480.avif 480w, /themes/custom/lens_trail/images/maintenance/pentland-hills-winter-960.avif 960w"
+        sizes="(width >= 80rem) 37rem, (width >= 40rem) calc(50vw - 3.5rem), calc(100vw - 4rem)"
+        width="960" height="640"
+        alt="A stream running through a snowy valley in the Pentland Hills">
+      <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Pentland_hills_winter.jpg">Bops92</a> · CC BY-SA 4.0</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

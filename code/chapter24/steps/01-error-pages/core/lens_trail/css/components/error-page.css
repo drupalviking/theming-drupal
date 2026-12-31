@@ -1,0 +1,18 @@
+/**
+ * @file
+ * The 404 and 403 pages: a Photo story with the page's h1, and a list of
+ * places to go next under the text.
+ */
+@layer components {
+  .error-page__links {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    padding: 0;
+    list-style: none;
+
+    & a {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+}

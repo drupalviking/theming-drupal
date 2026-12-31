@@ -2,7 +2,7 @@
 # Put every chapter's steps and site building on freshly built test sites, in
 # the book's order, with a DDEV snapshot at the end of each chapter.
 #
-# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 23 (the default)
+# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 24 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
 #
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
@@ -28,7 +28,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-23}))
+TO=$((10#${2:-24}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -218,5 +218,22 @@ if chapter 23; then
   php core 23 02-preview.php; shot 23 preview
   step 23 02
   snap ch23
+fi
+if chapter 24; then
+  # maintenance <core|cms> <0|1>: maintenance mode on or off.
+  maintenance() {
+    local dir=$CORE; [[ $1 == cms ]] && dir=$CMS
+    (cd "$dir" && ddev drush state:set system.maintenance_mode "$2" -q && ddev drush cr -q)
+  }
+  step 24 01; php core 24 01-error-pages.php; php both 24 translations.php
+  shot 24 pages dark
+  maintenance core 1; shot 24 maintenance-before; maintenance core 0
+  step 24 02; php core 24 02-maintenance-message.php
+  maintenance core 1; shot 24 maintenance; maintenance core 0
+  # The nginx file is a file, not the database: a restored snapshot keeps it.
+  step 24 03; sh_script core 24 03-error-page.sh; shot 24 static
+  step 24 04; php cms 24 04-cms-error-page.php; shot 24 cms
+  maintenance cms 1; shot 24 cms-maintenance; maintenance cms 0
+  snap ch24
 fi
 echo "Done: chapters $FROM to $TO."

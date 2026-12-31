@@ -1,0 +1,2 @@
+$ curl https://lens-and-trail-theme.ddev.site:8443/no-such-photo.jpg
+<!DOCTYPE html><html><head><title>404 Not Found</title></head><body><h1>Not Found</h1><p>The requested URL "https://lens-and-trail-theme.ddev.site:8443/no-such-photo.jpg" was not found on this server.</p></body></html>

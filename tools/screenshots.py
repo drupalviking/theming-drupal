@@ -301,6 +301,30 @@ SHOTS = {
         ("parts", "23-news-form-summary", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
         ("preview", "23-news-form-preview", "core", "/node/24/edit", 1280, 900, True, "#edit-field-parts-wrapper"),
     ],
+    "24": [
+        ("pages", "24-404", "core", "/no-such-page", 1280, 760, False),
+        ("pages", "24-404-phone", "core", "/no-such-page", 360, 1100, False),
+        ("dark", "24-404-es-dark", "core", "/es/no-such-page", 1280, 760, False),
+        ("pages", "24-403", "core", "/admin", 1280, 760, False),
+        ("pages", "24-403-member", "core", "/admin", 1280, 760, "ailsa"),
+        ("pages", "24-styleguide-photo-story-page", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Aphoto-story/page", 1280, 700, True),
+        ("pages", "24-error-page-fields", "core", "/admin/structure/types/manage/error_page/fields", 1280, 700, True),
+        ("pages", "24-site-settings", "core", "/admin/config/system/site-information", 1280, 900, True, "#edit-error-page"),
+        # With the site in maintenance mode: before (step 01) and after (step 02).
+        ("maintenance-before", "24-maintenance-before", "core", "/", 1280, 720, False),
+        ("maintenance", "24-maintenance", "core", "/", 1280, 720, False),
+        ("maintenance", "24-maintenance-phone", "core", "/es", 360, 1000, False),
+        ("maintenance", "24-maintenance-settings", "core", "/admin/config/development/maintenance", 1280, 800, True),
+        # The static page at its own address, as nginx sends it for a 502.
+        ("static", "24-error-500", "core", "/themes/custom/lens_trail/static/error.html?502", 1280, 800, False),
+        ("static", "24-error-500-phone", "core", "/themes/custom/lens_trail/static/error.html?502", 360, 900, False),
+        # The Drupal CMS site on step 04 (after 04-cms-error-page.php), and
+        # "cms-maintenance" with that site in maintenance mode.
+        ("cms", "24-cms-404", "cms", "/no-such-page", 1280, 900, False),
+        ("cms", "24-cms-404-phone", "cms", "/es/no-such-page", 360, 1200, False),
+        ("cms", "24-cms-403-member", "cms", "/admin", 1280, 600, "ailsa"),
+        ("cms-maintenance", "24-cms-maintenance", "cms", "/", 1280, 720, False),
+    ],
 }
 
 

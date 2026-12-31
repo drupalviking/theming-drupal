@@ -214,7 +214,11 @@ Split from Chapter 20 (the author, 2026-11-29), so readers of the core site alon
 - Book 1's backlog item: "Build your own Canvas component".
 - What editors can break, and how the schema stops them.
 
-### 23. Error and Maintenance Pages
+### 23. Paragraphs: Page Parts Made of Fields
+
+Added 2026-12-26 (the author: a chapter of its own, so Chapter 22 stays as it is). Core only. A Quote component, paragraph types Text, Photo story and Quote on News, the parts' templates, previews for editors, the heading level from the parent, and a comparison of Layout Builder, Canvas and Paragraphs. Drafted and reviewed (PR #26).
+
+### 24. Error and Maintenance Pages
 
 From `research/choosing-an-approach.md`, section 9; to try on the sites.
 
@@ -227,7 +231,7 @@ From `research/choosing-an-approach.md`, section 9; to try on the sites.
 
 ## Part 3: Finishing
 
-### 24. Accessibility and Performance
+### 25. Accessibility and Performance
 
 The final pass over both finished themes (accessibility has been checked in every chapter).
 
@@ -235,13 +239,13 @@ The final pass over both finished themes (accessibility has been checked in ever
 - Performance: Core Web Vitals, fonts, images, CSS and JS size, aggregation, the render cache and cache metadata in templates (from Chapter 11), BigPipe.
 - Fixing what we find, with "Revisiting the design" where needed.
 
-### 25. Multilingual Theming
+### 26. Multilingual Theming
 
 - English and Spanish (Book 1's Chapter 18): longer strings, the language switcher (Chapter 15), `lang` and `dir` attributes, translated strings in Twig and JS (`Drupal.t()`).
 - Right-to-left readiness with logical properties (Chapter 8), tested with a right-to-left language turned on for a moment.
 - Fonts that cover the languages.
 
-### 26. Keeping a Theme Up to Date
+### 27. Keeping a Theme Up to Date
 
 - Core changes that reach themes (template changes, deprecations, Twig versions); reading change records.
 - What our overrides cost at upgrade time: going through every template and hook the theme overrides, and why the club's theme has few (Chapter 10).

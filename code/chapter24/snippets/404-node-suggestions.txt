@@ -1,0 +1,11 @@
+<!-- THEME HOOK: 'node' -->
+<!--
+FILE NAME SUGGESTIONS:
+   ▪️ node--29--full.html.twig
+   ▪️ node--29.html.twig
+   ✅ node--error-page--full.html.twig
+   ▪️ node--error-page.html.twig
+   ▪️ node--full.html.twig
+   ▪️ node.html.twig
+-->
+<!-- BEGIN OUTPUT from 'themes/custom/lens_trail/templates/content/node--error-page--full.html.twig' -->

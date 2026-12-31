@@ -1,0 +1,8 @@
+<!-- THEME HOOK: 'page' -->
+<!--
+FILE NAME SUGGESTIONS:
+   ▪️ page--404.html.twig
+   ▪️ page--4xx.html.twig
+   ▪️ page--no-such-page.html.twig
+   ✅ page.html.twig
+-->
