@@ -1,0 +1,30 @@
+$ diff -rq generated-on-beta2/lens_trail generated-on-12.0.1/lens_trail
+Files generated-on-beta2/lens_trail/lens_trail.info.yml and generated-on-12.0.1/lens_trail/lens_trail.info.yml differ
+Files generated-on-beta2/lens_trail/lens_trail.libraries.yml and generated-on-12.0.1/lens_trail/lens_trail.libraries.yml differ
+Files generated-on-beta2/lens_trail/templates/content-edit/filter-tips.html.twig and generated-on-12.0.1/lens_trail/templates/content-edit/filter-tips.html.twig differ
+
+$ diff -u generated-on-beta2/lens_trail/lens_trail.libraries.yml generated-on-12.0.1/lens_trail/lens_trail.libraries.yml
+--- generated-on-beta2/lens_trail/lens_trail.libraries.yml
++++ generated-on-12.0.1/lens_trail/lens_trail.libraries.yml
+@@ -4,107 +4,78 @@
+     css: true
+   css:
+     component:
+-      css/components/action-links.css:
+-        weight: -10
+-      css/components/breadcrumb.css:
+-        weight: -10
+-      css/components/button.css:
+-        weight: -10
+-      css/components/container-inline.css:
+-        weight: -10
+-      css/components/details.css:
+-        weight: -10
+-      css/components/exposed-filters.css:
+-        weight: -10
+-      css/components/field.css:
+-        weight: -10
+-      css/components/form.css:
+-        weight: -10
+-      css/components/icons.css:
+-        weight: -10

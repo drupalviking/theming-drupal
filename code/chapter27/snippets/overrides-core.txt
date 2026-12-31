@@ -1,0 +1,75 @@
+$ python3 tools/audit/overrides.py ../lens-and-trail-theme/web/themes/custom/lens_trail
+drupal/core: 12.0.0-beta2 -> 12.0.1
+
+unchanged                  templates/block/block--block-content--type--club-info.html.twig  (from block.html.twig)
+unchanged                  templates/block/block--block-content--type--hero-slide.html.twig  (from block.html.twig)
+unchanged                  templates/block/block--block-content--type--photo-story.html.twig  (from block.html.twig)
+unchanged                  templates/block/block--language-block.html.twig
+unchanged                  templates/block/block--system-branding-block.html.twig
+unchanged                  templates/block/block--views-block--search-block-1.html.twig  (from block.html.twig)
+unchanged                  templates/content/comment.html.twig
+unchanged                  templates/content/node--error-page--full.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--gallery--card.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--gallery--full.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--gallery--hero.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--hike--card-list.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--hike--card.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--hike--full.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--hike--hero.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--hike--teaser.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--news--card.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--news--full.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--news--teaser.html.twig  (from node.html.twig)
+unchanged                  templates/content/node--teaser.html.twig  (from node.html.twig)
+unchanged                  templates/content-edit/file-managed-file.html.twig
+unchanged, untouched copy  templates/content-edit/filter-guidelines.html.twig
+unchanged, untouched copy  templates/content-edit/image-widget.html.twig
+unchanged, untouched copy  templates/content-edit/text-format-wrapper.html.twig
+unchanged, untouched copy  templates/dataset/table.html.twig
+unchanged                  templates/field/field--block-content--club-info.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--fact.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--menu-link-content--field-panel-lists.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--node--field-parts--news.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--node--field-photos--gallery.html.twig  (from field.html.twig)
+unchanged, untouched copy  templates/form/datetime-form.html.twig
+unchanged, untouched copy  templates/form/datetime-wrapper.html.twig
+unchanged, untouched copy  templates/form/details.html.twig
+unchanged, untouched copy  templates/form/fieldset.html.twig
+unchanged                  templates/form/form-element.html.twig
+unchanged, untouched copy  templates/form/radios.html.twig
+unchanged, untouched copy  templates/form/textarea.html.twig
+unchanged, untouched copy  templates/layout/html.html.twig
+unchanged                  templates/layout/layout--stack.html.twig  (from layout.html.twig)
+unchanged                  templates/layout/maintenance-page.html.twig
+unchanged                  templates/layout/page.html.twig
+unchanged                  templates/layout/region--hero.html.twig  (from region.html.twig)
+unchanged, untouched copy  templates/layout/region.html.twig
+unchanged                  templates/media/media--image--album.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--banner.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--hero-later.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--hero.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--menu-panel.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--story.html.twig  (from media.html.twig)
+unchanged                  templates/misc/progress-bar.html.twig
+unchanged, untouched copy  templates/misc/status-messages.html.twig
+unchanged                  templates/navigation/breadcrumb.html.twig
+unchanged                  templates/navigation/links--language-block.html.twig  (from links.html.twig)
+unchanged                  templates/navigation/menu--extras--main.html.twig  (from menu.html.twig)
+unchanged                  templates/navigation/menu-local-tasks.html.twig
+not core's                 templates/paragraphs/paragraph--photo-story.html.twig
+not core's                 templates/paragraphs/paragraph--quote.html.twig
+not core's                 templates/styleguide/styleguide-section--colors.html.twig
+not core's                 templates/styleguide/styleguide-section--text.html.twig
+unchanged                  templates/taxonomy/taxonomy-term.html.twig
+unchanged                  templates/user/user--full.html.twig  (from user.html.twig)
+unchanged                  templates/views/views-exposed-form.html.twig
+unchanged                  templates/views/views-mini-pager.html.twig
+unchanged                  templates/views/views-view-fields--albums--block-1.html.twig  (from views-view-fields.html.twig)
+unchanged                  templates/views/views-view-summary--hikes.html.twig  (from views-view-summary.html.twig)
+unchanged, untouched copy  templates/views/views-view-table.html.twig
+unchanged                  templates/views/views-view-unformatted--photo-themes.html.twig  (from views-view-unformatted.html.twig)
+unchanged                  templates/views/views-view.html.twig
+
+   4  not core's
+  50  unchanged
+  14  unchanged, untouched copy

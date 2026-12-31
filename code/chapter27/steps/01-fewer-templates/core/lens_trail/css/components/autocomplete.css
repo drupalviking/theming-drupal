@@ -1,0 +1,74 @@
+/**
+ * @file
+ * The suggestions under the search field, from Search API Autocomplete.
+ *
+ * Replaces the module's own search_api_autocomplete.css (libraries-override
+ * in lens_trail.info.yml): its colors are fixed (#333 text, a blue
+ * highlight), and in dark mode the list would be dark text on a dark page.
+ * The list is jQuery UI's menu, added at the end of the page by core's
+ * autocomplete: ul.ui-autocomplete with an li and an a for each suggestion.
+ *
+ * Not in a cascade layer, unlike the rest of the theme: core's jQuery UI
+ * menu.css, which comes with the list, isn't in one either, and CSS outside
+ * the layers always wins over CSS inside them. To change what it sets
+ * (padding, margins), our rules have to be outside the layers too, where
+ * the more specific selector wins as usual.
+ */
+.ui-autocomplete.search-api-autocomplete-search {
+  z-index: 20;
+  max-inline-size: min(36rem, calc(100vw - 2 * var(--space-s)));
+  margin: 0;
+  padding: var(--space-3xs) 0;
+  list-style: none;
+  border: var(--border-thin) solid var(--color-muted);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  /* jQuery UI's theme sets Arial on its widgets. */
+  font: inherit;
+
+  & .ui-menu-item-wrapper {
+    display: block;
+    padding: var(--space-2xs) var(--space-xs);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* The suggestion the arrow keys or the pointer are on. */
+  & .ui-menu-item-wrapper.ui-state-active {
+    margin: 0;
+    border: 0;
+    background-color: var(--color-tint);
+    color: var(--color-on-tint);
+  }
+}
+
+.search-api-autocomplete-suggestion {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+
+  & .autocomplete-suggestion-user-input {
+    font-weight: var(--font-weight-regular);
+  }
+
+  & .autocomplete-suggestion-suggestion-suffix {
+    font-weight: var(--font-weight-bold);
+  }
+
+  & .autocomplete-suggestion-results-count {
+    color: var(--color-muted);
+    font-size: var(--font-size-step--1);
+  }
+}
+
+/* jQuery UI's note to screen readers ("3 results are available"). */
+.ui-helper-hidden-accessible {
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  inline-size: 1px;
+  block-size: 1px;
+  word-wrap: normal;
+}
