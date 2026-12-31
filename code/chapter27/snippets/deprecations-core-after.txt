@@ -1,0 +1,2 @@
+$ ddev drush php:script book2-site/deprecations.php
+0 different notices for lens_trail.

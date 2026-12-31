@@ -42,7 +42,9 @@ PAGES = [
     ("news", "/news"),
     ("news-item", "/node/{news}"),
     ("contact", "/contact"),
-    ("search", "/search?keywords=hill"),
+    # Three results: a word with many ties in relevance comes back in another
+    # order after a cache rebuild, which isn't a change in the theme.
+    ("search", "/search?keywords=glencorse"),
     ("login", "/user/login"),
     ("not-found", "/no-such-page"),
 ]

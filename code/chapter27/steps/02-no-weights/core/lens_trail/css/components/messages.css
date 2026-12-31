@@ -1,0 +1,81 @@
+/**
+ * @file
+ * Status messages: "Your comment has been posted", "1 error has been found".
+ *
+ * One box per type of message, by the classes in status-messages.html.twig:
+ * a stripe and an icon in the type's color, and the text in the page's own
+ * color, so it's as easy to read as the rest of the page. The type is said
+ * three ways: the color, the icon, and a heading for screen readers.
+ */
+@layer components {
+  [data-drupal-messages] {
+    margin-block: var(--space-s);
+  }
+
+  .messages {
+    --messages-color: var(--color-action);
+    --messages-icon: url(../../images/icons/check.svg);
+
+    position: relative;
+    margin-block: var(--space-xs);
+    padding-block: var(--space-s);
+    padding-inline: calc(var(--space-m) + 1.25rem + var(--space-xs)) var(--space-m);
+    border: var(--border-thin) solid var(--color-border);
+    border-inline-start: 0.375rem solid var(--messages-color);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+
+    /* The icon, in the space the padding leaves before the text. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: var(--space-m);
+      inset-block-start: calc(var(--space-s) + 0.15em);
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      background-color: var(--messages-color);
+      mask: var(--messages-icon) no-repeat center / contain;
+    }
+
+    & a {
+      color: inherit;
+    }
+  }
+
+  .messages--warning {
+    --messages-color: var(--color-accent);
+    --messages-icon: url(../../images/icons/warning.svg);
+  }
+
+  .messages--error {
+    --messages-color: var(--color-error);
+    --messages-icon: url(../../images/icons/error.svg);
+  }
+
+  .messages__list {
+    margin: 0;
+    padding-inline-start: var(--space-m);
+  }
+
+  /* Inline Form Errors' summary lists the fields as "Username, Password":
+     a list without bullets, on one line. */
+  .messages .item-list__comma-list {
+    display: inline;
+    margin: 0;
+    padding: 0;
+
+    & li {
+      display: inline;
+
+      &:not(:last-child)::after {
+        content: ", ";
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .messages::before {
+      background-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+$ ddev drush upgrade-status:analyze mercury
+ [notice] Processing /var/www/html/web/themes/custom/mercury.
+# Upgrade Status results for Drupal 12
+
+For Lens & Trail, made on Thu, 31 Dec 2026 - 18:12. Analysis tools: Upgrade Status 5.1.0, PHPStan 2.4.1, phpstan-drupal 2.5.0, phpstan-deprecation-rules 2.0.7.
+
+Errors are the problems to fix now. Warnings are in the other categories, except "After Drupal 12".
+
+## Mercury (mercury)
+
+Custom project. Analyzed Thu, 31 Dec 2026 - 18:12. 1 error found. 3 warnings found.
+
+### Fix now manually
+
+drupal-rector does not fix these yet. Fix these manually.
+
+- web/themes/custom/mercury/config/schema/mercury.schema.yml
+  - Line 9: The options of the Choice constraint in this config schema are not a named array. Deprecated in drupal:11.4.0 and is removed from drupal:12.0.0. Name each option, for example Choice: {choices: [a, b]} instead of Choice: [a, b]. See https://www.drupal.org/node/3554746.
+
+### Update requirements
+
+Requirements and dependencies in info files, composer.json files and recipes that do not work with Drupal 12. Update these once the code is compatible.
+
+- web/themes/custom/mercury/mercury.info.yml
+  - Line 27: This extension depends on the cva module, which is deprecated. See https://www.drupal.org/node/3581193.
+  - Line 17: Value of core_version_requirement: ^11.3 is not compatible with the next major version of Drupal core. See https://drupal.org/node/3070687.
+- web/themes/custom/mercury/composer.json
+  - Line 9: The drupal/cva package is required, and it provides the cva module, which is deprecated. See https://www.drupal.org/node/3581193.

@@ -1,0 +1,11 @@
+$ ddev drush upgrade-status:analyze mercury
+ [notice] Processing /var/www/html/web/themes/custom/mercury.
+# Upgrade Status results for Drupal 12
+
+For Lens & Trail, made on Thu, 31 Dec 2026 - 18:18. Analysis tools: Upgrade Status 5.1.0, PHPStan 2.4.1, phpstan-drupal 2.5.0, phpstan-deprecation-rules 2.0.7.
+
+Errors are the problems to fix now. Warnings are in the other categories, except "After Drupal 12".
+
+## Mercury (mercury)
+
+Custom project. Analyzed Thu, 31 Dec 2026 - 18:18. No known issues found.

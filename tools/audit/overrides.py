@@ -71,13 +71,24 @@ def release(package, version):
 
 
 def read(path):
-    return path.read_text(encoding="utf-8") if path and path.exists() else None
+    """The file's text, or its bytes for an image or a font."""
+    if not path or not path.exists():
+        return None
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
 
 
 def same(a, b):
     """The same file, apart from whitespace at the ends of lines."""
+    if a is None or b is None:
+        return False
+    if isinstance(a, bytes) or isinstance(b, bytes):
+        return a == b
     strip = lambda text: [line.rstrip() for line in text.strip().splitlines()]
-    return a is not None and b is not None and strip(a) == strip(b)
+    return strip(a) == strip(b)
 
 
 def diff(old, new, label):
@@ -170,6 +181,8 @@ def compare_package(theme, old_root, new_root, show_diff):
             status = "removed upstream"
         elif same(before, now):
             continue
+        elif same(read(ours_path), now):
+            status = "already up to date"
         elif same(read(ours_path), before):
             status = "changed upstream, ours untouched: take the new file"
         else:
@@ -200,7 +213,7 @@ def report(theme, rows, show_diff):
             if source in shown:
                 continue
             shown.add(source)
-            if texts and texts[0] and texts[1] and not same(*texts):
+            if texts and isinstance(texts[0], str) and isinstance(texts[1], str) and not same(*texts):
                 print()
                 print(diff(texts[0], texts[1], source), end="")
 
