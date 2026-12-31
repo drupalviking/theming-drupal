@@ -14,8 +14,8 @@
  * (qps is in the range ISO 639 keeps for private use). It gets:
  * - every interface text (the theme's, core's and the modules'),
  * - the same configuration Spanish has (block titles, menus, views),
- * - the same content Spanish has (nodes, menu links, terms, custom blocks,
- *   and on Drupal CMS the Canvas pages' inputs).
+ * - the same content Spanish has (nodes and their paragraphs, menu links,
+ *   terms, custom blocks, and on Drupal CMS the Canvas pages' inputs).
  *
  * Run with: ddev drush php:script <this file>, from the site's folder.
  * Remove it with 03-remove-pseudo.php.
@@ -152,9 +152,11 @@ foreach ($config_factory->listAll() as $name) {
 
 // Content: whatever has a Spanish translation, its text fields from English.
 // Not media: its texts are alt texts, which don't change the layout.
-$types = ['node', 'menu_link_content', 'taxonomy_term', 'block_content', 'canvas_page'];
+// Paragraphs (core's News parts) after the nodes: each part has its own
+// translation, since the field that holds them isn't translatable.
+$types = ['node', 'paragraph', 'menu_link_content', 'taxonomy_term', 'block_content', 'canvas_page'];
 foreach ($types as $type) {
-  // Drupal CMS has no custom blocks; core has no Canvas pages.
+  // Drupal CMS has no custom blocks or paragraphs; core has no Canvas pages.
   if (!\Drupal::entityTypeManager()->hasDefinition($type)) {
     continue;
   }

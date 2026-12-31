@@ -24,15 +24,17 @@ PAGES = [
     ("hikes", "/hikes"),
     ("album", "/node/{album}"),
     ("news", "/news"),
+    ("news item", "/node/{news}"),
     ("contact", "/contact"),
     ("search", "/search?keywords=hill"),
     ("login", "/user/login"),
 ]
 
-# Node ids of the Glencorse Reservoir hike and the Pentlands album.
+# Node ids of the Glencorse Reservoir hike, the Pentlands album and the
+# Photo evening news item (on core, with its parts: the Quote).
 NODES = {
-    "core": {"hike": 14, "album": 11},
-    "cms": {"hike": 20, "album": 7},
+    "core": {"hike": 14, "album": 11, "news": 24},
+    "cms": {"hike": 20, "album": 7, "news": 25},
 }
 
 FIND = """() => {

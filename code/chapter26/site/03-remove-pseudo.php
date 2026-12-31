@@ -12,8 +12,8 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\SynchronizableInterface;
 use Drupal\language\Entity\ConfigurableLanguage;
 
-foreach (['node', 'menu_link_content', 'taxonomy_term', 'block_content', 'canvas_page'] as $type) {
-  // Drupal CMS has no custom blocks; core has no Canvas pages.
+foreach (['node', 'paragraph', 'menu_link_content', 'taxonomy_term', 'block_content', 'canvas_page'] as $type) {
+  // Drupal CMS has no custom blocks or paragraphs; core has no Canvas pages.
   if (!\Drupal::entityTypeManager()->hasDefinition($type)) {
     continue;
   }
