@@ -69,7 +69,7 @@ def main():
     total = 0
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for width, height, size in [(412, 823, "phone"), (1280, 900, "wide")]:
+        for width, height, size in [(360, 740, "phone"), (1280, 900, "wide")]:
             page = browser.new_page(ignore_https_errors=True, viewport={"width": width, "height": height})
             for name, path in PAGES:
                 page.goto(base + path.format(**NODES[args.site]), wait_until="networkidle")

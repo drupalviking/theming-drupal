@@ -15,7 +15,10 @@
 <div{{ attributes.addClass('fact') }}>
   <dt{{ title_attributes.addClass('fact__label', label_hidden ? 'visually-hidden') }}>{{ label }}</dt>
   {% for item in items %}
-    <dd{{ item.attributes.addClass('fact__value') }}>{{ item.content }}</dd>
+    {# bdi: the value takes its direction from its own first letter, so
+       "9.0 km", untranslated in an Arabic page, doesn't turn into
+       "km 9.0", while the dd stays aligned as the page is. #}
+    <dd{{ item.attributes.addClass('fact__value') }}><bdi>{{ item.content }}</bdi></dd>
   {% endfor %}
   {% if extra %}
     <dd class="fact__extra">{{ extra }}</dd>

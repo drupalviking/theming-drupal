@@ -2,7 +2,7 @@
 # Put every chapter's steps and site building on freshly built test sites, in
 # the book's order, with a DDEV snapshot at the end of each chapter.
 #
-# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 25 (the default)
+# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 26 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
 #
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
@@ -28,7 +28,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-25}))
+TO=$((10#${2:-26}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -245,5 +245,25 @@ if chapter 25; then
   step 25 02; php cms 25 02-cms-headings.php; shot 25 cms
   step 25 03; sh_script core 25 03-page-max-age.sh
   snap ch25
+fi
+if chapter 26; then
+  # The themes' Spanish (translations/es.po) comes in through locale:check
+  # and locale:update. Arabic and the pseudo-language are only for the
+  # chapter: both are removed before the snapshot.
+  locale() {
+    for dir in "$CORE" "$CMS"; do
+      (cd "$dir" && ddev drush locale:check -q && ddev drush locale:update -q)
+    done
+  }
+  shot 26 audit
+  step 26 01; locale
+  php core 26 01-site-translations.php; php cms 26 01-cms-site-translations.php
+  shot 26 translated
+  php both 26 02-arabic.php; shot 26 rtl-before
+  step 26 02; cr; shot 26 rtl
+  php both 26 03-pseudo.php; shot 26 pseudo-before
+  step 26 03; cr; shot 26 pseudo quotes
+  php both 26 03-remove-pseudo.php; php both 26 02-remove-arabic.php
+  snap ch26
 fi
 echo "Done: chapters $FROM to $TO."

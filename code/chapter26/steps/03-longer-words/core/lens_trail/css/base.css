@@ -25,8 +25,10 @@
     line-height: 1.5;
     /* A word too long for its box breaks rather than spill out of it. Only
        then: a word that fits is never broken. German and Finnish have such
-       words, and so does a narrow column. */
-    overflow-wrap: break-word;
+       words, and so does a narrow column. anywhere, not break-word: with
+       break-word, a card in a flex or grid row still grows to fit its
+       longest word, and the page scrolls sideways on a 360px phone. */
+    overflow-wrap: anywhere;
   }
 
   h1,
