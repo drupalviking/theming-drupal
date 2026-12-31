@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * An Error page: the site's 404 page (Basic site settings). The same content
+ * type as on the core site, drawn here with the theme's own classes, as a
+ * news item is: the photo beside the text, the page's h1 among them.
+ *
+ * - status_code: 404 when Drupal shows this page for an error, empty on the
+ *   node's own page (ThemeHooks::preprocessNode()).
+ * - max-age 0: the 404 page and the node's own page have the same path, and
+ *   no cache context can see the difference.
+ * - The 403 page on this site is the login page (Drupal CMS's setting), so
+ *   the texts for members aren't used here; the template still picks them,
+ *   as on the core site, should the site change its mind.
+ */
+#}
+{{ attach_library('mercury/error-page') }}
+{% set for_members = logged_in and node.field_members_text is not empty %}
+{% set links = for_members ? node.field_members_links : node.field_links %}
+{{ {'#cache': {contexts: ['user.roles:authenticated'], 'max-age': 0}} }}
+<article{{ attributes.addClass('error-page') }}>
+  <div class="error-page__text">
+    {% if status_code %}
+      <p class="error-page__kicker">{{ 'Error @code'|t({'@code': status_code}) }}</p>
+    {% endif %}
+    {{ title_prefix }}
+    <h1{{ title_attributes.addClass('error-page__title') }}>{{ label }}</h1>
+    {{ title_suffix }}
+    <div class="error-page__body">
+      {{ for_members ? content.field_members_text : content.field_content }}
+    </div>
+    {% if links is not empty %}
+      <ul class="error-page__links">
+        {% for item in links %}
+          <li><a href="{{ item.getUrl().toString() }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+  <div class="error-page__photo">
+    {{ content.field_photo }}
+  </div>
+</article>

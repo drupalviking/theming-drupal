@@ -1,0 +1,9 @@
+$ ddev exec -d /var/www/html/web/themes/custom/mercury npm outdated
+Package                       Current   Wanted  Latest  Location                                   Depended by
+@tailwindcss/cli               4.1.18    4.3.5   4.3.5  node_modules/@tailwindcss/cli              mercury
+@zackad/prettier-plugin-twig   0.16.2   0.16.3  0.18.1  node_modules/@zackad/prettier-plugin-twig  mercury
+esbuild                        0.28.0   0.28.2  0.28.2  node_modules/esbuild                       mercury
+motion                        12.40.0  12.43.0  15.1.0  node_modules/motion                        mercury
+prettier                        3.7.4   3.10.3  3.10.3  node_modules/prettier                      mercury
+prettier-plugin-tailwindcss     0.7.2    0.7.4   0.8.1  node_modules/prettier-plugin-tailwindcss   mercury
+tailwindcss                    4.1.18    4.3.5   4.3.5  node_modules/tailwindcss                   mercury

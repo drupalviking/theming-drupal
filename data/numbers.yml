@@ -157,3 +157,39 @@ numbers:
     value: 'September 2024'
     label: 'CSS overflow-wrap: anywhere, Baseline widely available (2024-09-14; newly available 2022-03-14, Safari 15.4 last; web-features 3.51.0, checked 2026-12-31). Chapter 26.'
     source: https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap
+
+  drupal_12_1_planned:
+    value: 'June 2027'
+    label: 'Drupal 12.1.0, planned release (the week of 2027-06-14, with 11.6.0; checked 2026-12-31). Chapter 27.'
+    source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+
+  drupal_12_0_security_end:
+    value: '18 August 2027'
+    label: 'Last day of security support for Drupal 12.0.x and 11.5.x (checked 2026-12-31). Chapter 27.'
+    source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+
+  drupal_11_end_of_life:
+    value: 'December 2028'
+    label: 'Drupal 11, end of life ("early December 2028"; checked 2026-12-31). Chapter 27.'
+    source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+
+  drupal_10_end_of_life:
+    value: '11 December 2026'
+    label: 'Drupal 10, end of life (checked 2026-12-31). Chapter 27.'
+    source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+
+  upgrade_status_version:
+    value: '5.1.0'
+    label: 'Upgrade Status, the version Chapter 27 uses (released 2026-12-02, works with ^10.4 || ^11 || ^12; checked 2026-12-31)'
+    source: https://www.drupal.org/project/upgrade_status
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/upgrade_status.json
+      path: packages.drupal/upgrade_status.*.version
+      stable: true
+
+  motion_version:
+    value: '15.1.0'
+    label: 'motion (the animation library Mercury bundles), newest version; the Mercury track stays on 12.43 (Chapter 27)'
+    source: https://www.npmjs.com/package/motion
+    fetch:
+      npm: motion

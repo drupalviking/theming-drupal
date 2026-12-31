@@ -1,0 +1,25 @@
+$ python3 tools/audit/visual-diff.py core compare before without-region
+album-phone          242636 pixels differ (27.06%), height 2491 -> 2730
+album-wide           252264 pixels differ (12.05%), height 1636 -> 1762
+contact-phone        111376 pixels differ (12.13%), height 2550 -> 2790
+contact-wide         130266 pixels differ (5.51%), height 1846 -> 1971
+front-es-phone       871589 pixels differ (53.07%), height 4562 -> 4834
+front-es-wide        981283 pixels differ (28.68%), height 2673 -> 2799
+front-phone          879357 pixels differ (53.73%), height 4546 -> 4786
+front-wide           966430 pixels differ (28.53%), height 2646 -> 2772
+hike-phone           475531 pixels differ (40.09%), height 3295 -> 3535
+hike-wide            606194 pixels differ (20.62%), height 2297 -> 2423
+hikes-phone          411855 pixels differ (38.62%), height 2962 -> 3202
+hikes-wide           322292 pixels differ (13.32%), height 1891 -> 2017
+login-phone          66358 pixels differ (10.60%), height 1739 -> 1978
+login-wide           91075 pixels differ (6.08%), height 1171 -> 1297
+news-item-phone      362656 pixels differ (37.20%), height 2708 -> 2948
+news-item-wide       488364 pixels differ (20.01%), height 1907 -> 2032
+news-phone           496840 pixels differ (36.68%), height 3763 -> 4003
+news-wide            327396 pixels differ (11.23%), height 2277 -> 2403
+not-found-phone      179470 pixels differ (31.65%), height 1575 -> 1815
+not-found-wide       235517 pixels differ (16.28%), height 1130 -> 1256
+search-phone         70094 pixels differ (10.69%), height 1821 -> 2023
+search-wide          21883 pixels differ (1.54%), height 1108 -> 1202
+
+22 of 22 differ; images in tools/audit/.cache/visual/core/diff-before-without-region

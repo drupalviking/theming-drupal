@@ -1,0 +1,403 @@
+$ python3 tools/audit/overrides.py ../lens-and-trail-theme/web/themes/custom/lens_trail --from 11.3.0 --diff
+drupal/core: 11.3.0 -> 12.0.1
+
+core changed it            templates/block/block--block-content--type--club-info.html.twig  (from block.html.twig)
+core changed it            templates/block/block--block-content--type--hero-slide.html.twig  (from block.html.twig)
+core changed it            templates/block/block--block-content--type--photo-story.html.twig  (from block.html.twig)
+core changed it            templates/block/block--language-block.html.twig
+core changed it            templates/block/block--system-branding-block.html.twig
+core changed it            templates/block/block--views-block--search-block-1.html.twig  (from block.html.twig)
+unchanged                  templates/content/comment.html.twig
+core changed it            templates/content/node--error-page--full.html.twig  (from node.html.twig)
+core changed it            templates/content/node--gallery--card.html.twig  (from node.html.twig)
+core changed it            templates/content/node--gallery--full.html.twig  (from node.html.twig)
+core changed it            templates/content/node--gallery--hero.html.twig  (from node.html.twig)
+core changed it            templates/content/node--hike--card-list.html.twig  (from node.html.twig)
+core changed it            templates/content/node--hike--card.html.twig  (from node.html.twig)
+core changed it            templates/content/node--hike--full.html.twig  (from node.html.twig)
+core changed it            templates/content/node--hike--hero.html.twig  (from node.html.twig)
+core changed it            templates/content/node--hike--teaser.html.twig  (from node.html.twig)
+core changed it            templates/content/node--news--card.html.twig  (from node.html.twig)
+core changed it            templates/content/node--news--full.html.twig  (from node.html.twig)
+core changed it            templates/content/node--news--teaser.html.twig  (from node.html.twig)
+core changed it            templates/content/node--teaser.html.twig  (from node.html.twig)
+unchanged                  templates/content-edit/file-managed-file.html.twig
+unchanged, untouched copy  templates/content-edit/filter-guidelines.html.twig
+unchanged, untouched copy  templates/content-edit/image-widget.html.twig
+unchanged, untouched copy  templates/content-edit/text-format-wrapper.html.twig
+unchanged, untouched copy  templates/dataset/table.html.twig
+unchanged                  templates/field/field--block-content--club-info.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--fact.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--menu-link-content--field-panel-lists.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--node--field-parts--news.html.twig  (from field.html.twig)
+unchanged                  templates/field/field--node--field-photos--gallery.html.twig  (from field.html.twig)
+unchanged, untouched copy  templates/form/datetime-form.html.twig
+unchanged, untouched copy  templates/form/datetime-wrapper.html.twig
+core changed it            templates/form/details.html.twig
+core changed it            templates/form/fieldset.html.twig
+core changed it            templates/form/form-element.html.twig
+core changed it            templates/form/radios.html.twig
+core changed it            templates/form/textarea.html.twig
+unchanged, untouched copy  templates/layout/html.html.twig
+unchanged                  templates/layout/layout--stack.html.twig  (from layout.html.twig)
+core changed it            templates/layout/maintenance-page.html.twig
+core changed it            templates/layout/page.html.twig
+unchanged                  templates/layout/region--hero.html.twig  (from region.html.twig)
+unchanged, untouched copy  templates/layout/region.html.twig
+unchanged                  templates/media/media--image--album.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--banner.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--hero-later.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--hero.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--menu-panel.html.twig  (from media.html.twig)
+unchanged                  templates/media/media--image--story.html.twig  (from media.html.twig)
+unchanged                  templates/misc/progress-bar.html.twig
+core changed it            templates/misc/status-messages.html.twig
+core changed it            templates/navigation/breadcrumb.html.twig
+core changed it            templates/navigation/links--language-block.html.twig  (from links.html.twig)
+unchanged                  templates/navigation/menu--extras--main.html.twig  (from menu.html.twig)
+unchanged                  templates/navigation/menu-local-tasks.html.twig
+not core's                 templates/paragraphs/paragraph--photo-story.html.twig
+not core's                 templates/paragraphs/paragraph--quote.html.twig
+not core's                 templates/styleguide/styleguide-section--colors.html.twig
+not core's                 templates/styleguide/styleguide-section--text.html.twig
+unchanged                  templates/taxonomy/taxonomy-term.html.twig
+unchanged                  templates/user/user--full.html.twig  (from user.html.twig)
+core changed it            templates/views/views-exposed-form.html.twig
+core changed it            templates/views/views-mini-pager.html.twig
+core changed it            templates/views/views-view-fields--albums--block-1.html.twig  (from views-view-fields.html.twig)
+core changed it            templates/views/views-view-summary--hikes.html.twig  (from views-view-summary.html.twig)
+core changed it            templates/views/views-view-table.html.twig
+core changed it            templates/views/views-view-unformatted--photo-themes.html.twig  (from views-view-unformatted.html.twig)
+core changed it            templates/views/views-view.html.twig
+
+  36  core changed it
+   4  not core's
+  20  unchanged
+   8  unchanged, untouched copy
+
+--- block.html.twig (before)
++++ block.html.twig (now)
+@@ -24,5 +24,5 @@
+  *   displayed after the main title tag that appears in the template.
+  *
+- * @see template_preprocess_block()
++ * @see \Drupal\block\Hook\BlockHooks::preprocessBlock()
+  */
+ #}
+
+--- block--system-branding-block.html.twig (before)
++++ block--system-branding-block.html.twig (now)
+@@ -1,3 +1,3 @@
+-{% extends "block.html.twig" %}
++{% extends 'block.html.twig' %}
+ {#
+ /**
+
+--- node.html.twig (before)
++++ node.html.twig (now)
+@@ -38,5 +38,5 @@
+  *     full: "node--view-mode-full".
+  *   The following are controlled through the node publishing options.
+- *   - node--promoted: Appears on nodes promoted to the front page.
++ *   - node--promoted: Appears on promoted nodes.
+  *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+  *     teaser listings.
+@@ -54,5 +54,4 @@
+  *   displayed after the main title tag that appears in the template.
+  * - view_mode: View mode; for example, "teaser" or "full".
+- * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+  *
+  * @see \Drupal\node\Hook\NodeThemeHooks::preprocessNode()
+@@ -74,5 +73,5 @@
+ 
+   {{ title_prefix }}
+-  {% if label and view_mode != "full" %}
++  {% if label and view_mode != 'full' %}
+     <h2{{ title_attributes }}>
+       <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+@@ -86,5 +85,4 @@
+       <div{{ author_attributes.addClass('node__submitted') }}>
+         {% trans %}Submitted by {{ author_name }} on {{ date }}{% endtrans %}
+-        {{ metadata }}
+       </div>
+     </footer>
+
+--- details.html.twig (before)
++++ details.html.twig (now)
+@@ -13,5 +13,5 @@
+  * - value: (optional) The value of the element, may not be set.
+  *
+- * @see\Drupal\Core\Form\FormPreprocess::preprocessDetails()
++ * @see \Drupal\Core\Form\FormPreprocess::preprocessDetails()
+  */
+ #}
+
+--- fieldset.html.twig (before)
++++ fieldset.html.twig (now)
+@@ -24,5 +24,5 @@
+  * - suffix: The content to add after the <fieldset> children.
+  *
+- * @see\Drupal\Core\Form\FormPreprocess::preprocessFieldset()
++ * @see \Drupal\Core\Form\FormPreprocess::preprocessFieldset()
+  */
+ #}
+
+--- form-element.html.twig (before)
++++ form-element.html.twig (now)
+@@ -42,5 +42,5 @@
+  * - title_display: Title display setting.
+  *
+- * @see\Drupal\Core\Form\FormPreprocess::preprocessFormElement()
++ * @see \Drupal\Core\Form\FormPreprocess::preprocessFormElement()
+  */
+ #}
+
+--- radios.html.twig (before)
++++ radios.html.twig (now)
+@@ -8,5 +8,5 @@
+  * - children: The rendered radios.
+  *
+- * @see\Drupal\Core\Form\FormPreprocess::preprocessRadios()
++ * @see \Drupal\Core\Form\FormPreprocess::preprocessRadios()
+  */
+ #}
+
+--- textarea.html.twig (before)
++++ textarea.html.twig (now)
+@@ -11,5 +11,5 @@
+  * - value: The textarea content.
+  *
+- * @see\Drupal\Core\Form\FormPreprocess::preprocessTextarea()
++ * @see \Drupal\Core\Form\FormPreprocess::preprocessTextarea()
+  */
+ #}
+
+--- maintenance-page.html.twig (before)
++++ maintenance-page.html.twig (now)
+@@ -12,5 +12,5 @@
+ <div class="layout-container">
+ 
+-  <header role="banner">
++  <header>
+     {% if logo %}
+       <a href="{{ front_page }}" title="{{ 'Home'|t }}" rel="home">
+@@ -35,5 +35,5 @@
+   </header>
+ 
+-  <main role="main">
++  <main>
+     {% if title %}
+       <h1>{{ title }}</h1>
+@@ -46,5 +46,5 @@
+ 
+   {% if page.sidebar_first %}
+-    <aside class="layout-sidebar-first" role="complementary">
++    <aside class="layout-sidebar-first">
+       {{ page.sidebar_first }}
+     </aside>{# /.layout-sidebar-first #}
+@@ -52,5 +52,5 @@
+ 
+   {% if page.sidebar_second %}
+-    <aside class="layout-sidebar-second" role="complementary">
++    <aside class="layout-sidebar-second" >
+       {{ page.sidebar_second }}
+     </aside>{# /.layout-sidebar-second #}
+@@ -58,5 +58,5 @@
+ 
+   {% if page.footer %}
+-    <footer role="contentinfo">
++    <footer>
+       {{ page.footer }}
+     </footer>
+
+--- page.html.twig (before)
++++ page.html.twig (now)
+@@ -45,5 +45,5 @@
+ <div class="layout-container">
+ 
+-  <header role="banner">
++  <header>
+     {{ page.header }}
+   </header>
+@@ -58,5 +58,5 @@
+   {{ page.help }}
+ 
+-  <main role="main">
++  <main>
+     <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+ 
+@@ -66,5 +66,5 @@
+ 
+     {% if page.sidebar_first %}
+-      <aside class="layout-sidebar-first" role="complementary">
++      <aside class="layout-sidebar-first">
+         {{ page.sidebar_first }}
+       </aside>
+@@ -72,5 +72,5 @@
+ 
+     {% if page.sidebar_second %}
+-      <aside class="layout-sidebar-second" role="complementary">
++      <aside class="layout-sidebar-second" >
+         {{ page.sidebar_second }}
+       </aside>
+@@ -80,5 +80,5 @@
+ 
+   {% if page.footer %}
+-    <footer role="contentinfo">
++    <footer>
+       {{ page.footer }}
+     </footer>
+
+--- status-messages.html.twig (before)
++++ status-messages.html.twig (now)
+@@ -10,6 +10,11 @@
+  * for info.
+  *
+- * Add an ARIA label to the contentinfo area so that assistive technology
+- * user agents will better describe this landmark.
++ * Each message block exposes an ARIA live region role so assistive technology
++ * user agents announce it appropriately: "alert" for errors and warnings
++ * (assertive) and "status" for other message types (polite). This matches the
++ * role assignment used by Drupal.theme.message() for messages added by
++ * JavaScript. The "contentinfo" landmark role is reserved for the page footer
++ * and is intentionally not used here, which avoids duplicate landmark and
++ * non-unique landmark accessibility violations.
+  *
+  * Available variables:
+@@ -29,22 +34,16 @@
+     ]
+   %}
+-  <div role="contentinfo" aria-label="{{ status_headings[type] }}"{{ attributes.addClass(classes)|without('role', 'aria-label') }}>
+-    {% if type == 'error' %}
+-      <div role="alert">
++  <div role="{{ type in ['error', 'warning'] ? 'alert' : 'status' }}" aria-label="{{ status_headings[type] }}"{{ attributes.addClass(classes)|without('role', 'aria-label') }}>
++    {% if status_headings[type] %}
++      <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+     {% endif %}
+-      {% if status_headings[type] %}
+-        <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+-      {% endif %}
+-      {% if messages|length > 1 %}
+-        <ul class="messages__list">
+-          {% for message in messages %}
+-            <li class="messages__item">{{ message }}</li>
+-          {% endfor %}
+-        </ul>
+-      {% else %}
+-        {{ messages|first }}
+-      {% endif %}
+-    {% if type == 'error' %}
+-      </div>
++    {% if messages|length > 1 %}
++      <ul class="messages__list">
++        {% for message in messages %}
++          <li class="messages__item">{{ message }}</li>
++        {% endfor %}
++      </ul>
++    {% else %}
++      {{ messages|first }}
+     {% endif %}
+   </div>
+
+--- breadcrumb.html.twig (before)
++++ breadcrumb.html.twig (now)
+@@ -9,5 +9,5 @@
+ #}
+ {% if breadcrumb %}
+-  <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
++  <nav class="breadcrumb" aria-labelledby="system-breadcrumb">
+     <h2 id="system-breadcrumb" class="visually-hidden">{{ 'Breadcrumb'|t }}</h2>
+     <ol>
+
+--- links.html.twig (before)
++++ links.html.twig (now)
+@@ -9,5 +9,6 @@
+  *   Each link will have the following elements:
+  *   - link: (optional) A render array that returns a link. See
+- *     template_preprocess_links() for details how it is generated.
++ *     \Drupal\Core\Theme\ThemePreprocess::preprocessLinks() for details how it
++ *     is generated.
+  *   - text: The link text.
+  *   - attributes: HTML attributes for the list item element.
+
+--- views-exposed-form.html.twig (before)
++++ views-exposed-form.html.twig (now)
+@@ -7,5 +7,5 @@
+  * - form: A render element representing the form.
+  *
+- * @see template_preprocess_views_exposed_form()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsExposedForm()
+  */
+ #}
+
+--- views-mini-pager.html.twig (before)
++++ views-mini-pager.html.twig (now)
+@@ -9,9 +9,9 @@
+  * - items: List of pager items.
+  *
+- * @see template_preprocess_views_mini_pager()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsMiniPager()
+  */
+ #}
+ {% if items.previous or items.next %}
+-  <nav class="pager" role="navigation" aria-labelledby="{{ heading_id }}">
++  <nav class="pager" aria-labelledby="{{ heading_id }}">
+     <{{ pagination_heading_level }} id="{{ heading_id }}" class="pager__heading visually-hidden">{{ 'Pagination'|t }}</{{ pagination_heading_level }}>
+     <ul class="pager__items js-pager__items">
+
+--- views-view-fields.html.twig (before)
++++ views-view-fields.html.twig (now)
+@@ -27,5 +27,5 @@
+  * - row: The raw result from the query, with all data it fetched.
+  *
+- * @see template_preprocess_views_view_fields()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsViewFields()
+  *
+  * @ingroup themeable
+
+--- views-view-summary.html.twig (before)
++++ views-view-summary.html.twig (now)
+@@ -16,5 +16,5 @@
+  *   - count: A flag indicating whether the count should be displayed.
+  *
+- * @see template_preprocess_views_view_summary()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsViewSummary()
+  */
+ #}
+
+--- views-view-table.html.twig (before)
++++ views-view-table.html.twig (now)
+@@ -29,5 +29,5 @@
+  * - summary_element: A render array with table summary information (if any).
+  *
+- * @see template_preprocess_views_view_table()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsViewTable()
+  */
+ #}
+@@ -94,5 +94,5 @@
+             {%
+               set column_classes = [
+-                'views-field'
++                'views-field',
+               ]
+             %}
+
+--- views-view-unformatted.html.twig (before)
++++ views-view-unformatted.html.twig (now)
+@@ -13,5 +13,5 @@
+  *   used on rows.
+  *
+- * @see template_preprocess_views_view_unformatted()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsViewUnformatted()
+  */
+ #}
+
+--- views-view.html.twig (before)
++++ views-view.html.twig (now)
+@@ -28,5 +28,5 @@
+  *   JavaScript.
+  *
+- * @see template_preprocess_views_view()
++ * @see \Drupal\views\Hook\ViewsThemeHooks::preprocessViewsView()
+  */
+ #}

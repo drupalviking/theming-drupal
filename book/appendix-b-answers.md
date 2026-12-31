@@ -994,3 +994,67 @@ The dictionary knows syllables, not the words a compound is made of, so it broke
 You can test all of this without German translations, because the CSS only needs the `lang` attribute. Open a page, set `lang="de"` on the title in the browser's developer tools, give it a long German word, and narrow the window to a phone's width. We did the same with a script, `tools/oneoff_german_figures.py`, which took the two figures above from the Photo evening news item on the core site.
 
 The fonts are the last check. The chapter's font check found 7 of German's 8 letters with marks in the club's fonts: ä, ö, ü, their capitals, and ß are there, and the capital sharp s, ẞ, isn't. German rarely uses it (it appears in words written all in capitals), and the browser draws it from a system font when it does, so we'd leave the fonts as they are.
+
+## Chapter 27, exercise 5: a scheduled check for changed originals
+
+The routine at the end of the chapter starts with "run `overrides.py`", and a routine nobody is reminded of doesn't get run. A scheduled job in the site's repository is the reminder: once a week it compares the originals of our copied files with the newest releases, and it fails when one of them has changed since we last went through them.
+
+The job doesn't need a Drupal site, which is what makes it cheap. `overrides.py` downloads the releases it compares from Packagist and drupal.org itself, and it only reads the theme's own files. It uses nothing but Python's standard library, so there's nothing to install either. We gave it two options for this exercise:
+
+- `--to latest` compares with the newest stable release of the project, whatever it is, instead of a version you name. Alpha, beta and release candidate versions are left out: we want to hear about a release the site can use.
+- `--fail-on-change` makes the script exit with status 1 when any original changed, was removed, or is new upstream. Without it, the script always exits with 0, because it's a report, not a test. A scheduled job counts any other status as a failure.
+
+`--from` is the release we last went through, not the one the theme was made from. Here is the job for GitHub Actions, as `.github/workflows/theme-updates.yml`:
+
+`.github/workflows/theme-updates.yml` ([source](../code/chapter27/snippets/ci/theme-updates.yml))
+
+```yaml
+# .github/workflows/theme-updates.yml in the site's repository: Appendix B's
+# answer to Chapter 27's last exercise. Every Monday, compare the originals
+# of the files our themes copied, as they were when we last went through
+# them, with the newest releases, and fail when one of them has changed.
+# The job needs no Drupal site: overrides.py downloads the releases itself.
+name: Theme updates
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  # A button to run it by hand, under Actions.
+  workflow_dispatch:
+
+env:
+  # The releases we last went through. Change them when you have read the
+  # changes and taken what the themes need.
+  CORE_CHECKED: "12.0.1"
+  MERCURY_CHECKED: "1.0.6"
+
+jobs:
+  originals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Core's templates under lens_trail
+        run: >
+          python3 scripts/overrides.py web/themes/custom/lens_trail
+          --from "$CORE_CHECKED" --to latest --diff --fail-on-change
+      - name: Mercury's files under our copy
+        # Our Mercury runs on the Drupal CMS site, in its own repository:
+        # this step goes in that repository's copy of the workflow.
+        if: hashFiles('web/themes/custom/mercury/mercury.info.yml') != ''
+        run: >
+          python3 scripts/overrides.py web/themes/custom/mercury
+          --package drupal/mercury --from "$MERCURY_CHECKED" --to latest --diff --fail-on-change
+```
+
+Copy `tools/audit/overrides.py` from the book's repository into the site's repository as `scripts/overrides.py`: the job runs the copy, so a change in the book's repository can't change what the job does. The two versions we checked are at the top, in `env`, where the next person will look for them. When the job fails, read the diff it printed (that's what `--diff` is for), go through the changes as the chapter did, take what the theme needs, and then change the version in `env` to the release you went through. The next week's run is green again, until the next release changes something.
+
+The Mercury step only runs where Mercury is: `hashFiles()` returns an empty string when the file isn't there. The two sites are separate repositories, so each gets its own copy of the file, and the step that has nothing to check is skipped.
+
+Your site's repository may live on GitLab, or on a server of your own. The job is the same there, only the file is different: in GitLab, a `.gitlab-ci.yml` job with a `python:3.12` image, the same two commands under `script`, and a rule for scheduled pipelines, set up under **Build** › **Pipeline schedules**.
+
+Why not run the screenshot comparison in the same job? `visual-diff.py` needs a running site with the club's content, and building one in a job means a database, the files and a web server on every run. It's possible, and big projects do it, but for a club's site it's more to maintain than it saves. The visual diff stays in the routine, run by hand on the test site when the weekly job has told you there's something to update.
+
+We tested both commands on the core site's theme and on our Mercury: with the versions above, both found nothing and exited with 0. With `CORE_CHECKED` set to 11.3.0, the core command listed the changed templates with their diffs, and exited with 1. GitHub emails a failed scheduled run to the person who last changed its schedule, so make that change yourself.

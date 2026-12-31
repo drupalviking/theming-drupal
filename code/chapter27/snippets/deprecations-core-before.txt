@@ -1,0 +1,3 @@
+$ ddev drush php:script book2-site/deprecations.php
+ 14  Setting a custom weight for CSS files is deprecated in drupal:11.5.0 and is removed in drupal:13.0.0. Use library dependencies or before/after declarations instead. See https://www.drupal.org/node/3467489
+1 different notices for lens_trail.

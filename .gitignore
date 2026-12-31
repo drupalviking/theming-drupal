@@ -13,3 +13,6 @@ node_modules/
 
 # Built slide decks (tools/slides.py, to come).
 slides/build/
+
+# Core and theme releases downloaded by tools/audit/overrides.py.
+tools/audit/.cache/

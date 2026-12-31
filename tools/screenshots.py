@@ -367,6 +367,14 @@ SHOTS = {
         ("pseudo", "26-cms-front-pseudo-phone", "cms", "/qps-ploc", 360, 740, False, "main a[href='/about']"),
         ("quotes", "26-core-quote-es", "core", "/es/node/24", 1280, 500, False, "blockquote"),
     ],
+    # upgrade: Upgrade Status installed and the themes analyzed, as Chapter
+    # 26 left the sites; mercury: after step 03 and CVA uninstalled.
+    "27": [
+        ("upgrade", "27-upgrade-status-cms", "cms", "/admin/reports/upgrade-status", 1280, 720, True),
+        ("upgrade", "27-upgrade-status-mercury-before", "cms", "/admin/reports/upgrade-status/project/mercury", 1280, 900, True),
+        ("upgrade", "27-upgrade-status-core", "core", "/admin/reports/upgrade-status/project/lens_trail", 1280, 600, True),
+        ("mercury", "27-upgrade-status-mercury-after", "cms", "/admin/reports/upgrade-status/project/mercury", 1280, 280, True),
+    ],
 }
 
 

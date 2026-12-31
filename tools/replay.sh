@@ -28,7 +28,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-26}))
+TO=$((10#${2:-27}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -112,6 +112,8 @@ if chapter 06; then
   # Before Chapter 6, the site has Drupal CMS's own Mercury. A copy of ours
   # left on disk by an earlier replay would take its place.
   rm -rf "$CMS/web/themes/custom/mercury"; (cd "$CMS" && ddev drush cr -q)
+  # The chapter pins Node.js in DDEV (nodejs_version in .ddev/config.yaml).
+  (cd "$CMS" && ddev config --nodejs-version=26 && ddev restart)
   shot 06 before; step 06 01; step 06 02; step 06 03; shot 06 after dark; snap ch06; fi
 if chapter 07; then
   shot 07 before; step 07 01; shot 07 regions demonstrate
@@ -266,4 +268,15 @@ if chapter 26; then
   php both 26 03-remove-pseudo.php; php both 26 02-remove-arabic.php
   snap ch26
 fi
+if chapter 27; then
+  # Upgrade Status on both sites, with a first look at each theme.
+  sh_script both 27 01-upgrade-status.sh
+  shot 27 upgrade
+  step 27 01; step 27 02
+  # Mercury 1.0.6 merged into our copy, then CVA uninstalled by hand.
+  step 27 03; sh_script cms 27 03-uninstall-cva.sh
+  shot 27 mercury
+  # The npm packages, within their ranges (the built files are in the step).
+  step 27 04
+  snap ch27; fi
 echo "Done: chapters $FROM to $TO."

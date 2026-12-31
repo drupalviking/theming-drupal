@@ -1,0 +1,38 @@
+$ python3 tools/audit/overrides.py ../lens-and-trail-cms-theme/web/themes/custom/mercury --package drupal/mercury --from 1.0.5 --to 1.0.6
+drupal/mercury: 1.0.5 -> 1.0.6
+
+changed upstream, ours untouched: take the new file  CUSTOMIZING.md
+changed upstream, ours untouched: take the new file  components/badge/badge.twig
+changed upstream, ours untouched: take the new file  components/button/button.twig
+changed upstream, ours changed too: merge by hand    components/card/card.twig
+changed upstream, ours untouched: take the new file  components/card-icon/card-icon.twig
+changed upstream, ours untouched: take the new file  components/card-logo/card-logo.twig
+changed upstream, ours untouched: take the new file  components/card-pricing/card-pricing.component.yml
+changed upstream, ours untouched: take the new file  components/card-testimonial/card-testimonial.component.yml
+changed upstream, ours untouched: take the new file  components/grid/grid.component.yml
+changed upstream, ours untouched: take the new file  components/group/group.component.yml
+changed upstream, ours untouched: take the new file  components/group/group.twig
+changed upstream, ours changed too: merge by hand    components/heading/heading.twig
+changed upstream, ours untouched: take the new file  components/hero-blog/hero-blog.twig
+changed upstream, ours changed too: merge by hand    components/icon/icon.twig
+changed upstream, ours changed too: merge by hand    components/image/image.twig
+changed upstream, ours untouched: take the new file  components/section/section.component.yml
+changed upstream, ours changed too: merge by hand    components/video/video.twig
+changed upstream, ours untouched: take the new file  composer.json
+changed upstream, ours untouched: take the new file  config/schema/mercury.schema.yml
+changed upstream, ours untouched: take the new file  lib/component.js
+changed upstream, ours changed too: merge by hand    mercury.info.yml
+changed upstream, ours changed too: merge by hand    mercury.libraries.yml
+changed upstream, ours untouched: take the new file  mercury.starterkit.yml
+changed upstream, ours untouched: take the new file  package.json
+changed upstream, ours changed too: merge by hand    src/Hook/ThemeHooks.php
+changed upstream, ours changed too: merge by hand    src/main.css
+changed upstream, ours changed too: merge by hand    src/theme.css
+changed upstream, ours changed too: merge by hand    templates/block/block--system-branding-block.html.twig
+changed upstream, ours changed too: merge by hand    templates/layout/page.html.twig
+changed upstream, ours untouched: take the new file  templates/navigation/menu--social.html.twig
+new upstream                                         mercury.post_update.php
+
+  12  changed upstream, ours changed too: merge by hand
+  18  changed upstream, ours untouched: take the new file
+   1  new upstream
