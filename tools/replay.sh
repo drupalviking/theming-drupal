@@ -191,7 +191,7 @@ if chapter 20; then
   (cd "$CMS" && ddev composer require 'drupal/contact:^1.0')
   step 20 02; php both 20 02-contact.php; php core 20 02-search.php
   step 20 03; php core 20 03-accounts.php
-  step 20 04; php both 20 04-profile.php; shot 20 elements dark errors messages club accounts profile
+  step 20 04; php core 20 04-profile.php; shot 20 elements dark errors messages club accounts profile
   # "before" shows the forms, Contact's too, in Chapter 19's theme.
   if [[ -n "${SHOTS:-}" ]]; then step 19 05; shot 20 before; step 20 04; fi
   snap ch20

@@ -274,7 +274,7 @@ What a member's page shows is the user's display, as for content, in **Configura
 - **Camera** with its label above, and **About me** with no label: it's the member's own words.
 - **Member for** disabled. Core's "Member for 3 weeks 2 days" is printed with an `<h4>` as a label, which skips heading levels, and it's deprecated in Drupal 11.5 and goes in Drupal 13 ([the change record](https://www.drupal.org/node/3611943) says to use the Created field instead; exercise 5 does).
 
-%% Author: code/chapter20/site/04-profile.php does this on both sites. %%
+%% Author: code/chapter20/site/04-profile.php does this on the core site. %%
 
 ### A template for the full view
 
