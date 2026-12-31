@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * The Story parts of a news item: its paragraphs, one after another.
+ *
+ * Only the parts themselves, without the field's wrappers. Each part is then
+ * a child of the news item's grid (news.css), and the grid's gap spaces the
+ * parts the same way it spaces the photo, the heading and the text. No part
+ * needs a margin of its own, so a part looks the same wherever it goes.
+ *
+ * For the variables, see core's field.html.twig.
+ */
+#}
+{% for item in items %}
+  {{ item.content }}
+{% endfor %}

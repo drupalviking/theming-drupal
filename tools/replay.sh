@@ -2,7 +2,7 @@
 # Put every chapter's steps and site building on freshly built test sites, in
 # the book's order, with a DDEV snapshot at the end of each chapter.
 #
-# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 21 (the default)
+# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 23 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
 #
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
@@ -28,7 +28,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-21}))
+TO=$((10#${2:-23}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -200,5 +200,23 @@ if chapter 21; then
   shot 21 before
   step 21 01; php cms 21 01-cms.php; shot 21 forms dark
   snap ch21
+fi
+if chapter 22; then
+  step 22 01
+  step 22 02; php core 22 02-about.php; php cms 22 02-cms-about.php; shot 22 about cms
+  # tools/oneoff_figures.py 22 here, and 22-03 after step 03 (Canvas editor figures).
+  step 22 03
+  step 22 04; shot 22 rename; php cms 22 04-cms-rename-prop.php
+  step 22 05
+  snap ch22
+fi
+if chapter 23; then
+  # Core only. Paragraphs comes through Composer: files, not the database, so
+  # a restored snapshot keeps it, and the script's second run changes nothing.
+  sh_script core 23 01-paragraphs.sh
+  step 23 01; php core 23 01-news-parts.php; shot 23 parts translation dark
+  php core 23 02-preview.php; shot 23 preview
+  step 23 02
+  snap ch23
 fi
 echo "Done: chapters $FROM to $TO."

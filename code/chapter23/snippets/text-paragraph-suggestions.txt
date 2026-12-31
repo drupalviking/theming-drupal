@@ -1,0 +1,10 @@
+<!-- THEME HOOK: 'paragraph' -->
+<!--
+FILE NAME SUGGESTIONS:
+   ▪️ paragraph--text--default.html.twig
+   ▪️ paragraph--text.html.twig
+   ▪️ paragraph--default.html.twig
+   ✅ paragraph.html.twig
+-->
+<!-- BEGIN OUTPUT from 'modules/contrib/paragraphs/templates/paragraph.html.twig' -->
+<div class="paragraph paragraph--type--text paragraph--view-mode--default">

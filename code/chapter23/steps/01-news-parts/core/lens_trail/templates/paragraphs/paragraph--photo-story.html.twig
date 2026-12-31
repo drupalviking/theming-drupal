@@ -1,0 +1,27 @@
+{% extends "paragraph.html.twig" %}
+{#
+/**
+ * @file
+ * A Photo story paragraph: one part of a news item.
+ *
+ * The same component as the Photo story block on the About page
+ * (block--block-content--type--photo-story.html.twig), so the template is
+ * nearly the same: the heading, the link and the photo's position are values,
+ * read from the paragraph; the text and the photo are rendered by their field
+ * formatters, the photo through the Story view mode of media.
+ * The heading is an h2: the parts are under the news item's h1.
+ *
+ * For the variables, see Paragraphs' paragraph.html.twig.
+ */
+#}
+{% block content %}
+  {{ include('lens_trail:photo-story', {
+    heading: paragraph.field_heading.value,
+    heading_level: 2,
+    link_url: paragraph.field_link.0 ? paragraph.field_link.0.getUrl().toString() : '',
+    link_text: paragraph.field_link.title ?? '',
+    photo_position: paragraph.field_photo_position.value ?: 'left',
+    photo: content.field_photo,
+    text: content.field_text,
+  }, with_context = false) }}
+{% endblock %}

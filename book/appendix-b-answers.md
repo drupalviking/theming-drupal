@@ -617,3 +617,215 @@ Run it as in the chapter. The link comes back, with "See the next hikes" on the 
 That last part is the point of the exercise. The link text is translated, and the link isn't, so a script that took the old value from the English page and wrote it into every translation would have been right for `link_url` and wrong here: the Spanish About would say "See the next hikes". The chapter's script reads the old value in each translation and writes it back in the same one, so it works for both kinds of prop. If you write your own, test it on a page in two languages, and check the second language, not only the first.
 
 We tested it on the Drupal CMS site, from the end of the chapter: About's first story has `label` and `url` in both languages afterwards, and no `link_text`.
+
+## Chapter 23, exercise 4: the photo's position as a behavior
+
+A **behavior** is a Paragraphs plugin that adds settings to a paragraph, on a **Behavior** tab of its own in the form, next to **Content**. The settings are stored on the paragraph, outside its fields. That fits the photo's position: it says how the part looks, not what it says.
+
+A plugin is PHP, found in a module's `src/Plugin/` folder, and a theme can't have plugins. So the answer needs a small module, `lens_trail_parts`, with one file besides its info file:
+
+`lens_trail_parts/lens_trail_parts.info.yml` ([source](../code/chapter23/snippets/photo-position-behavior/lens_trail_parts/lens_trail_parts.info.yml))
+
+```yaml
+name: 'Lens & Trail parts'
+type: module
+description: 'The Photo position of a Photo story paragraph, as a Paragraphs behavior. The answer to Chapter 23, exercise 3.'
+package: 'Lens & Trail'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - paragraphs:paragraphs
+```
+
+`lens_trail_parts/src/Plugin/paragraphs/Behavior/PhotoPosition.php` ([source](../code/chapter23/snippets/photo-position-behavior/lens_trail_parts/src/Plugin/paragraphs/Behavior/PhotoPosition.php))
+
+```php
+<?php
+
+namespace Drupal\lens_trail_parts\Plugin\paragraphs\Behavior;
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\paragraphs\Attribute\ParagraphsBehavior;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\paragraphs\Entity\ParagraphsType;
+use Drupal\paragraphs\ParagraphInterface;
+use Drupal\paragraphs\ParagraphsBehaviorBase;
+
+/**
+ * Where a Photo story's photo goes: on the left or the right of the text.
+ *
+ * A behavior, not a field: the position says how the part looks, not what
+ * it says. Editors find it on the part's Behavior tab, and it is the same in
+ * every language, as behavior settings aren't translated.
+ */
+#[ParagraphsBehavior(
+  id: 'lens_trail_photo_position',
+  label: new TranslatableMarkup('Photo position'),
+  description: new TranslatableMarkup('Where the photo goes when there is room for it beside the text.'),
+)]
+class PhotoPosition extends ParagraphsBehaviorBase {
+
+  /**
+   * The positions, as the Photo story component's photo_position prop has
+   * them.
+   */
+  protected function positions(): array {
+    return [
+      'left' => $this->t('Photo on the left'),
+      'right' => $this->t('Photo on the right'),
+    ];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function buildBehaviorForm(ParagraphInterface $paragraph, array &$form, FormStateInterface $form_state) {
+    $form['position'] = [
+      '#type' => 'radios',
+      '#title' => $this->t('Photo position'),
+      '#options' => $this->positions(),
+      '#default_value' => $paragraph->getBehaviorSetting($this->getPluginId(), 'position', 'left'),
+    ];
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   *
+   * The theme's paragraph--photo-story.html.twig does the rendering, so the
+   * build is left as it is.
+   */
+  public function view(array &$build, Paragraph $paragraph, EntityViewDisplayInterface $display, $view_mode) {}
+
+  /**
+   * {@inheritdoc}
+   *
+   * Hands the position to the paragraph's template as a variable.
+   */
+  public function preprocess(&$variables) {
+    $paragraph = $variables['paragraph'];
+    $variables['photo_position'] = $paragraph->getBehaviorSetting($this->getPluginId(), 'position', 'left');
+  }
+
+  /**
+   * {@inheritdoc}
+   *
+   * Shown in the form when closed parts show a summary. (The news item's
+   * form shows their preview instead, which has no behavior settings.)
+   */
+  public function settingsSummary(Paragraph $paragraph) {
+    $position = $paragraph->getBehaviorSetting($this->getPluginId(), 'position', 'left');
+    return [$this->positions()[$position] ?? $position];
+  }
+
+  /**
+   * {@inheritdoc}
+   *
+   * Only Photo stories have a photo to place.
+   */
+  public static function isApplicable(ParagraphsType $paragraphs_type) {
+    return $paragraphs_type->id() === 'photo_story';
+  }
+
+}
+```
+
+The `#[ParagraphsBehavior]` attribute is how Paragraphs finds it: attributes are how Drupal 12 finds plugins. `buildBehaviorForm()` is the form on the Behavior tab, and Paragraphs saves what it returns as the paragraph's settings for this plugin. `isApplicable()` keeps the behavior off every type but Photo story. And `preprocess()` is the bridge to the theme: Paragraphs calls it while preparing the paragraph's template, so the template gets a `photo_position` variable.
+
+The template then takes the variable instead of the field:
+
+```diff
+--- templates/paragraphs/paragraph--photo-story.html.twig (before)
++++ templates/paragraphs/paragraph--photo-story.html.twig (after)
+@@ -6,8 +6,8 @@
+  *
+  * The same component as the Photo story block on the About page
+  * (block--block-content--type--photo-story.html.twig), so the template is
+- * nearly the same: the heading, the link and the photo's position are values,
+- * read from the paragraph; the text and the photo are rendered by their field
++ * nearly the same: the heading and the link are values, read from the
++ * paragraph; the text and the photo are rendered by their field
+  * formatters, the photo through the Story view mode of media.
+  *
+  * The heading's level depends on where the story sits. In a news item, the
+@@ -22,6 +22,9 @@
+  * always up to date. A value from outside the parent, such as the route or
+  * the user, would need cache metadata of its own.
+  *
++ * The photo's position comes from the Photo position behavior (the
++ * lens_trail_parts module), as the variable photo_position.
++ *
+  * For the variables, see Paragraphs' paragraph.html.twig.
+  */
+ #}
+@@ -32,7 +35,7 @@
+     heading_level: parent and parent.getEntityTypeId() == 'paragraph' ? 3 : 2,
+     link_url: paragraph.field_link.0 ? paragraph.field_link.0.getUrl().toString() : '',
+     link_text: paragraph.field_link.title ?? '',
+-    photo_position: paragraph.field_photo_position.value ?: 'left',
++    photo_position: photo_position ?? 'left',
+     photo: content.field_photo,
+     text: content.field_text,
+   }, with_context = false) }}
+```
+
+The module goes in the site's `web/modules/custom/`, and `ddev drush pm:install lens_trail_parts` installs it. Then the stories that exist keep their positions, and the field goes:
+
+`move-photo-position.php` ([source](../code/chapter23/snippets/photo-position-behavior/move-photo-position.php))
+
+```php
+<?php
+
+/**
+ * @file
+ * The answer to Chapter 23, exercise 3: the Photo story's position moves
+ * from a field to the Photo position behavior.
+ *
+ * Run with: ddev drush php:script <this file>, from the core site's folder,
+ * with the lens_trail_parts module installed and this folder's
+ * paragraph--photo-story.html.twig in the theme.
+ * 1. The behavior is turned on for the Photo story type.
+ * 2. Each Photo story keeps its position: the field's value is copied into
+ *    the behavior's settings. Behavior settings aren't translated, and the
+ *    field wasn't either, so one value per story is enough.
+ * 3. The Photo position field is deleted from the type.
+ */
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\paragraphs\Entity\ParagraphsType;
+
+$plugin_id = 'lens_trail_photo_position';
+
+// 1. The behavior, on the Photo story type.
+$type = ParagraphsType::load('photo_story');
+$type->getBehaviorPlugin($plugin_id)->setConfiguration(['enabled' => TRUE]);
+$type->save();
+
+// 2. The positions, copied. Each story is saved in place, without a new
+// revision: the news items point at a revision of each story, and a new one
+// would leave them pointing at the old.
+$field = FieldConfig::loadByName('paragraph', 'photo_story', 'field_photo_position');
+if ($field) {
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  foreach ($storage->loadByProperties(['type' => 'photo_story']) as $story) {
+    $position = $story->get('field_photo_position')->value ?: 'left';
+    $story->setBehaviorSettings($plugin_id, ['position' => $position]);
+    $story->setNewRevision(FALSE);
+    $story->save();
+    echo "Story {$story->id()}: photo on the $position.\n";
+  }
+
+  // 3. The field goes. Its storage goes with it, as no other paragraph type
+  // uses it.
+  $field->delete();
+}
+
+echo "Done.\n";
+```
+
+Each story is saved without a new revision, on purpose. A news item points at a revision of each of its parts, and a new revision of a part, saved on its own, wouldn't be the one the news item shows. Saving in place changes the revision the news item already points at. Behavior settings aren't translatable, and the field wasn't either, so one value per story is right for both languages.
+
+We tested it on the core site at the end of the chapter, after setting the story's position to the right: after the script, the story's photo is still on the right in English and Spanish, the field and its storage are gone, a second run changes nothing, and the Photo story's form has a **Behavior** tab with the two positions.
+
+Is it better than the field? For editors, a little: the Content tab is about content, and the look is on a tab of its own. For the site, it's a trade. A field can be listed by a view, translated, and given a different widget; a behavior setting is a value stored inside the paragraph that only its plugin knows about, and it needs a module. For one setting on one type, the field is fine. For a site with many paragraph types that share settings, such as a background color or a width, behaviors are how Paragraphs keeps them out of every type's fields.

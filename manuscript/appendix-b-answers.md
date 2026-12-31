@@ -226,3 +226,29 @@ Run it as in the chapter. The link comes back, with "See the next hikes" on the 
 That last part is the point of the exercise. The link text is translated, and the link isn't, so a script that took the old value from the English page and wrote it into every translation would have been right for `link_url` and wrong here: the Spanish About would say "See the next hikes". The chapter's script reads the old value in each translation and writes it back in the same one, so it works for both kinds of prop. If you write your own, test it on a page in two languages, and check the second language, not only the first.
 
 We tested it on the Drupal CMS site, from the end of the chapter: About's first story has `label` and `url` in both languages afterwards, and no `link_text`.
+
+## Chapter 23, exercise 4: the photo's position as a behavior
+
+A **behavior** is a Paragraphs plugin that adds settings to a paragraph, on a **Behavior** tab of its own in the form, next to **Content**. The settings are stored on the paragraph, outside its fields. That fits the photo's position: it says how the part looks, not what it says.
+
+A plugin is PHP, found in a module's `src/Plugin/` folder, and a theme can't have plugins. So the answer needs a small module, `lens_trail_parts`, with one file besides its info file:
+
+<!-- include: code/chapter23/snippets/photo-position-behavior/lens_trail_parts/lens_trail_parts.info.yml as=lens_trail_parts/lens_trail_parts.info.yml -->
+
+<!-- include: code/chapter23/snippets/photo-position-behavior/lens_trail_parts/src/Plugin/paragraphs/Behavior/PhotoPosition.php as=lens_trail_parts/src/Plugin/paragraphs/Behavior/PhotoPosition.php -->
+
+The `#[ParagraphsBehavior]` attribute is how Paragraphs finds it: attributes are how Drupal 12 finds plugins. `buildBehaviorForm()` is the form on the Behavior tab, and Paragraphs saves what it returns as the paragraph's settings for this plugin. `isApplicable()` keeps the behavior off every type but Photo story. And `preprocess()` is the bridge to the theme: Paragraphs calls it while preparing the paragraph's template, so the template gets a `photo_position` variable.
+
+The template then takes the variable instead of the field:
+
+<!-- diff: code/chapter23/steps/02-heading-level/core/lens_trail/templates/paragraphs/paragraph--photo-story.html.twig code/chapter23/snippets/photo-position-behavior/paragraph--photo-story.html.twig as=templates/paragraphs/paragraph--photo-story.html.twig -->
+
+The module goes in the site's `web/modules/custom/`, and `ddev drush pm:install lens_trail_parts` installs it. Then the stories that exist keep their positions, and the field goes:
+
+<!-- include: code/chapter23/snippets/photo-position-behavior/move-photo-position.php as=move-photo-position.php -->
+
+Each story is saved without a new revision, on purpose. A news item points at a revision of each of its parts, and a new revision of a part, saved on its own, wouldn't be the one the news item shows. Saving in place changes the revision the news item already points at. Behavior settings aren't translatable, and the field wasn't either, so one value per story is right for both languages.
+
+We tested it on the core site at the end of the chapter, after setting the story's position to the right: after the script, the story's photo is still on the right in English and Spanish, the field and its storage are gone, a second run changes nothing, and the Photo story's form has a **Behavior** tab with the two positions.
+
+Is it better than the field? For editors, a little: the Content tab is about content, and the look is on a tab of its own. For the site, it's a trade. A field can be listed by a view, translated, and given a different widget; a behavior setting is a value stored inside the paragraph that only its plugin knows about, and it needs a module. For one setting on one type, the field is fine. For a site with many paragraph types that share settings, such as a background color or a width, behaviors are how Paragraphs keeps them out of every type's fields.

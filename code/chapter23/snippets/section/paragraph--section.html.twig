@@ -1,0 +1,19 @@
+{% extends "paragraph.html.twig" %}
+{#
+/**
+ * @file
+ * A Section paragraph: a heading, and parts of its own. Not on the club's
+ * site; the chapter's box on nesting shows it, and it tests the Photo
+ * story's heading level (section-test.php).
+ *
+ * The section is a section element with its heading as an h2, so the parts
+ * inside it start at h3. Each part inside is rendered by its own template,
+ * through the Story parts field's formatter.
+ */
+#}
+{% block paragraph %}
+  <section{{ attributes.addClass(classes) }}>
+    <h2 class="section__heading">{{ paragraph.field_heading.value }}</h2>
+    {{ content.field_parts }}
+  </section>
+{% endblock paragraph %}
