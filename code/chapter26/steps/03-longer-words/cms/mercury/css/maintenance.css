@@ -1,0 +1,37 @@
+/**
+ * @file
+ * The maintenance page: the club's name, then the photo beside the text,
+ * drawn with the 404 page's classes (css/error-page.css, a dependency of
+ * this library), as in the Maintenance wireframes and on the core site.
+ */
+.maintenance__header {
+  padding-block-start: var(--spacing-club-s);
+  border-block-end: 1px solid var(--border);
+}
+
+/* error-page.css puts the photo beside the text when its container is wide
+   enough. On the 404 page, Mercury's page layout has that container; this
+   bare page has no layout, so the main element is the container. */
+.maintenance {
+  container-type: inline-size;
+  padding-block: var(--spacing-club-xl);
+}
+
+/* Core's title is long in Spanish ("Sitio desconectado en mantenimiento"):
+   hyphenated on a phone, in the page's language, from the html element's
+   lang. */
+.maintenance .error-page__title {
+  hyphens: auto;
+}
+
+.maintenance .error-page__body {
+  & > * {
+    margin-block: 0 var(--spacing-club-s);
+  }
+
+  & a {
+    color: var(--color-club-action);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+  }
+}

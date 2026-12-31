@@ -5,9 +5,10 @@
  * Chapter 26: the site's own English left on the core site's Spanish pages.
  *
  * None of this is the theme's: block titles, a view's labels, content type
- * names and a menu link belong to the site, and the first book translates
- * them (its Chapter 18). These were missed. In the book, the reader
- * translates them on each one's Translate tab; this script does the same.
+ * names, a menu link and the mega menu view's language belong to the site,
+ * and the first book translates them (its Chapter 18). These were missed. In
+ * the book, the reader translates them on each one's Translate tab and sets
+ * the view's rendering language in its settings; this script does the same.
  *
  * Run with: ddev drush php:script <this file>, from the core site's folder.
  */
@@ -75,6 +76,18 @@ foreach (MenuLinkContent::loadMultiple() as $link) {
     $link->addTranslation('es', ['title' => 'Escríbenos'] + $link->toArray())->save();
   }
 }
+
+// The mega menu's Next hikes (the hikes view's block_2) printed the hikes'
+// English titles on every language's pages. The display has its own row
+// settings, and with them its own rendering language, which Views sets to
+// the row's language: English, since the view lists only the original of
+// each hike. The interface language is what the view's other displays use.
+$view = \Drupal\views\Entity\View::load('hikes');
+$display = &$view->getDisplay('block_2');
+$display['display_options']['rendering_language'] = '***LANGUAGE_language_interface***';
+$display['display_options']['defaults']['rendering_language'] = FALSE;
+unset($display);
+$view->save();
 
 drupal_flush_all_caches();
 echo "Done.\n";

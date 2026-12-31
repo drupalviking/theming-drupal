@@ -9,9 +9,10 @@
  * line are Canvas inputs (translated with Canvas Translate, Book 1's Chapter
  * 18), the search and hikes views' labels and the content type names are
  * configuration, two footer links are content, and Home's Next hikes cards
- * (Chapter 13) are inputs on the page that were never given Spanish. In the
- * book, the reader translates each on its Translate tab; this script does
- * the same.
+ * (Chapter 13) are inputs on the page that were never given Spanish; the
+ * mega menu's Next hikes view rendered in English. In the book, the reader
+ * translates each on its Translate tab and sets the view's rendering
+ * language; this script does the same.
  *
  * Run with: ddev drush php:script <this file>, from the Drupal CMS site's
  * folder.
@@ -128,6 +129,18 @@ foreach ($violations as $violation) {
 if (!count($violations)) {
   $page->save();
 }
+
+// The mega menu's Next hikes (the hikes view's block_2) printed the hikes'
+// English titles on every language's pages. The display has its own row
+// settings, and with them its own rendering language, which Views sets to
+// the row's language: English, since the view lists only the original of
+// each hike. The interface language is what the view's other displays use.
+$view = \Drupal\views\Entity\View::load('hikes');
+$display = &$view->getDisplay('block_2');
+$display['display_options']['rendering_language'] = '***LANGUAGE_language_interface***';
+$display['display_options']['defaults']['rendering_language'] = FALSE;
+unset($display);
+$view->save();
 
 drupal_flush_all_caches();
 echo "Done.\n";
