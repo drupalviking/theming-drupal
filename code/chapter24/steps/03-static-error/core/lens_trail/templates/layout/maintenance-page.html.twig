@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * The page Drupal shows while the site is in maintenance mode.
+ *
+ * Starterkit's copy had two h1 elements (the site name and the title) and a
+ * logo whose alt text said "Home". Here the site name is a link, as in the
+ * header, and the title is the page's only h1. The message, with the club's
+ * address, is the one in Maintenance mode's settings: page.content.
+ *
+ * No regions but content: Drupal doesn't place blocks on this page.
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessMaintenancePage()
+ */
+#}
+{{ attach_library('lens_trail/maintenance') }}
+<div class="layout-container">
+  <header class="site-header">
+    <div class="site-width site-header__inner">
+      {% if site_name %}
+        <div class="site-branding">
+          <a href="{{ front_page }}" rel="home" class="site-branding__link">
+            {% if logo %}
+              <img src="{{ logo }}" alt="" width="48" height="48" class="site-branding__logo">
+            {% endif %}
+            <span class="site-branding__name">{{ site_name }}</span>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="site-width maintenance">
+    <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+    <p class="maintenance__kicker">{{ 'Back soon'|t }}</p>
+    {% if title %}
+      <h1 class="maintenance__title">{{ title }}</h1>
+    {% endif %}
+    <div class="maintenance__message">
+      {{ page.content }}
+    </div>
+  </main>
+</div>
