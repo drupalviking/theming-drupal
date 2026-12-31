@@ -13,6 +13,10 @@ tools/use-step.sh, then run the tag).
 Shots tagged "print" are taken as the page prints (print media, 794 pixels
 wide: an A4 page at 96 dpi).
 
+A name can ask for a mode (Chapter 25): "-forced" emulates forced colors
+(Windows' contrast themes, on a dark scheme), "-nojs" turns JavaScript off,
+and "-spacing" adds WCAG 1.4.12's text spacing after the page has loaded.
+
 Logged-in shots log in as admin with a one-time link (drush user:login), or
 as the member named instead of True (such as "ailsa").
 
@@ -325,7 +329,36 @@ SHOTS = {
         ("cms", "24-cms-403-member", "cms", "/admin", 1280, 600, "ailsa"),
         ("cms-maintenance", "24-cms-maintenance", "cms", "/", 1280, 720, False),
     ],
+    # 25: "before" with both sites as Chapter 24 leaves them (snapshots ch24-core
+    # and ch24-cms, steps 24 03 and 24 04); "shift" on any step (it shows the
+    # header without and with JavaScript); "a11y" and "forced" on step 01,
+    # "cms" on step 02 after code/chapter25/site/02-cms-headings.php.
+    # Lighthouse's report figures aren't here: tools/audit/lighthouse.sh core
+    # before (sites at Chapter 24) and after (step 03, after
+    # code/chapter25/site/03-page-max-age.sh), then
+    # tools/audit/report_figure.py on lh-core-hike-before.report.html and
+    # lh-core-hike-after.report.html (25-lighthouse-before, -after).
+    "25": [
+        ("before", "25-lightbox-forced-before", "core", "/galleries/pentlands-21-november", 1280, 560, False, None, ".album__link"),
+        ("before", "25-cms-switcher-before", "cms", "/es", 1280, 80, False),
+        ("shift", "25-header-phone-nojs", "core", "/", 412, 420, False),
+        ("shift", "25-header-phone", "core", "/", 412, 420, False),
+        ("a11y", "25-reflow-320", "core", "/hikes/glencorse-reservoir-winter-loop", 320, 640, False),
+        ("a11y", "25-hike-spacing", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 900, False, ".hike__header"),
+        ("forced", "25-lightbox-forced", "core", "/galleries/pentlands-21-november", 1280, 560, False, None, ".album__link"),
+        ("forced", "25-hikes-forced", "core", "/hikes", 1280, 800, False),
+        ("cms", "25-cms-switcher", "cms", "/es", 1280, 80, False),
+        ("cms", "25-cms-footer-phone", "cms", "/", 412, 700, False, "footer"),
+    ],
 }
+
+
+# WCAG 1.4.12's text spacing, as the bookmarklets readers use apply it.
+TEXT_SPACING = """
+* { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important; }
+p { margin-block-end: 2em !important; }
+"""
 
 
 def login_url(site, name=None):
@@ -346,9 +379,12 @@ def main(chapter, tag=None):
             clicks = extra[1] if len(extra) > 1 else []
             if isinstance(clicks, str):
                 clicks = [clicks]
+            forced = "-forced" in name
             context = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
                                           viewport={"width": width, "height": height},
-                                          color_scheme="dark" if t == "dark" else "light")
+                                          color_scheme="dark" if t == "dark" or forced else "light",
+                                          forced_colors="active" if forced else "none",
+                                          java_script_enabled="-nojs" not in name)
             page = context.new_page()
             if t == "print" or name.endswith("-print"):
                 page.emulate_media(media="print")
@@ -357,6 +393,9 @@ def main(chapter, tag=None):
             page.goto(SITES[site][0] + path)
             page.wait_for_load_state("networkidle")
             page.evaluate("document.fonts.ready")
+            if "-spacing" in name:
+                page.add_style_tag(content=TEXT_SPACING)
+                page.wait_for_timeout(300)
             if scroll:
                 page.locator(scroll).first.evaluate("el => el.scrollIntoView()")
                 # Lazy images below the first screen load once they're in view.

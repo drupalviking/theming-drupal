@@ -2,7 +2,7 @@
 # Put every chapter's steps and site building on freshly built test sites, in
 # the book's order, with a DDEV snapshot at the end of each chapter.
 #
-# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 24 (the default)
+# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 25 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
 #
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
@@ -28,7 +28,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-24}))
+TO=$((10#${2:-25}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -235,5 +235,15 @@ if chapter 24; then
   step 24 04; php cms 24 04-cms-error-page.php; shot 24 cms
   maintenance cms 1; shot 24 cms-maintenance; maintenance cms 0
   snap ch24
+fi
+if chapter 25; then
+  # The audit's figures of the sites as Chapter 24 left them, then the fixes.
+  # Lighthouse's figures need Node: tools/audit/lighthouse.sh and
+  # tools/audit/report_figure.py (the notes in tools/screenshots.py).
+  shot 25 before shift
+  step 25 01; shot 25 a11y forced
+  step 25 02; php cms 25 02-cms-headings.php; shot 25 cms
+  step 25 03; sh_script core 25 03-page-max-age.sh
+  snap ch25
 fi
 echo "Done: chapters $FROM to $TO."

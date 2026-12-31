@@ -9,7 +9,8 @@
 #
 #   tools/audit/lighthouse.sh [core|cms|both] [tag]
 #
-# Writes tools/audit/reports/lh-<site>-<page>-<tag>-<run>.json (ignored by Git).
+# Writes tools/audit/reports/lh-<site>-<page>-<tag>-<run>.report.json and
+# .report.html (ignored by Git).
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -44,14 +45,19 @@ for site in "${sites[@]}"; do
     curl -sk -o /dev/null "$base$path"
     for run in 1 2 3; do
       out="reports/lh-$site-$name-$tag-$run.json"
-      node_modules/.bin/lighthouse "$base$path" --quiet --output=json --output-path="$out" \
+      # Two outputs: the JSON, and the HTML report readers see in DevTools
+      # (report-figure.py photographs it): <out>.report.json and .report.html.
+      node_modules/.bin/lighthouse "$base$path" --quiet --output=json --output=html --output-path="${out%.json}" \
         --chrome-flags="--headless=new --ignore-certificate-errors" >/dev/null
     done
     node -e '
       const [site, name, tag] = process.argv.slice(1);
-      const runs = [1, 2, 3].map(r => require(`./reports/lh-${site}-${name}-${tag}-${r}.json`));
-      runs.sort((a, b) => a.categories.performance.score - b.categories.performance.score);
-      const lh = runs[1], a = lh.audits;
+      const base = `./reports/lh-${site}-${name}-${tag}`;
+      const runs = [1, 2, 3].map(r => ({ r, lh: require(`${base}-${r}.report.json`) }));
+      runs.sort((x, y) => x.lh.categories.performance.score - y.lh.categories.performance.score);
+      // The median run, also as lh-<site>-<page>-<tag>.report.html.
+      require("fs").copyFileSync(`${base}-${runs[1].r}.report.html`, `${base}.report.html`);
+      const lh = runs[1].lh, a = lh.audits;
       const kb = n => Math.round(n / 1024);
       const find = (o) => o && typeof o === "object" ? (typeof o.snippet === "string" ? o.snippet : Object.values(o).map(find).find(Boolean)) : undefined;
       const lcp = (find(a["lcp-breakdown-insight"]?.details) ?? "").replace(/ (src|srcset|sizes|alt)="[^"]*"/g, "").slice(0, 60);
