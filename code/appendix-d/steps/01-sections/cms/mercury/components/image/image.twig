@@ -33,6 +33,12 @@
   })
 %}
 
+{#
+  Lens & Trail (Chapter 22): nothing at all without an image. A content
+  template can bind the image to a field that's empty on some pages, such as
+  a Basic page's featured image; canvas:image needs a src and would fail.
+#}
+{% if media.src is not empty %}
 <figure>
   <div class="{{ container_classes }}">
     {% block media %}
@@ -41,7 +47,7 @@
           {% include 'canvas:image' ignore missing with {
             src: media.src,
             alt: media.alt,
-            class: 'object-cover w-full h-full group-hover:scale-105 duration-300',
+            class: 'object-cover w-full h-full motion-safe:group-hover:scale-105 duration-300',
             width: media.width,
             height: media.height,
             loading: 'eager'
@@ -64,3 +70,4 @@
     </figcaption>
   {% endif %}
 </figure>
+{% endif %}

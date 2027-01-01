@@ -23,8 +23,8 @@
   --muted-foreground: var(--color-club-muted);
   --accent: var(--color-club-tint);
   --accent-foreground: var(--color-club-on-tint);
-  --destructive: oklch(0.6368 0.2078 25.3313);
-  --destructive-foreground: oklch(1 0 0);
+  --destructive: var(--color-club-error); /* Errors in forms and messages. */
+  --destructive-foreground: var(--color-club-on-action);
   --border: var(--color-club-border);
   --input: var(--color-club-border);
   --ring: var(--color-club-action); /* The focus ring on buttons and badges. */
@@ -60,6 +60,16 @@
 
 /* Mercury's Dark color scheme setting forces dark mode for everyone. */
 .dark {
+  color-scheme: dark;
+}
+
+/* The visitor's own choice, from the color scheme toggle. It beats the
+   setting: :root[data-color-scheme] is more specific than .dark. */
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
   color-scheme: dark;
 }
 

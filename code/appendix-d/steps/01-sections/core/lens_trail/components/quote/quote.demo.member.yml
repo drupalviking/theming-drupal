@@ -1,0 +1,6 @@
+name: A member
+description: As in a news item. The bar is the accent color, in light and dark mode.
+props:
+  text: I came for the photos and stayed for the people. Two years on, I know every bend of the Pentlands, and half the club's dogs by name.
+  name: Ailsa
+  about: a member since 2024

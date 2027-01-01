@@ -21,6 +21,9 @@ slots:
     title: Navigation menu
   links:
     title: CTAs
+  tools:
+    title: Next to the menu button
+    description: Stays in the Navbar's top row on a phone, next to the menu button, instead of going into the menu panel. Lens & Trail's own slot.
 
 libraryOverrides:
   js:

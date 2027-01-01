@@ -20,7 +20,8 @@ and "-spacing" adds WCAG 1.4.12's text spacing after the page has loaded.
 Logged-in shots log in as admin with a one-time link (drush user:login), or
 as the member named instead of True (such as "ailsa").
 
-The clicks can also fill in a form: "#edit-name=Lucía" fills the field,
+The clicks can also fill in a form: "#edit-name=Lucía" fills the field (or
+picks the option in a list),
 "type:#edit-keys=hil" types into it slowly (for autocomplete), and a click on
 a submit button waits for the next page. Forms are sent without the
 browser's own checks (novalidate), so the page shows Drupal's errors.
@@ -115,12 +116,21 @@ SHOTS = {
         ("cms", "13-cms-home", "cms", "/", 1280, 900, False, "[data-component-id='mercury:hike-card']"),
         ("cms", "13-cms-home-phone", "cms", "/", 360, 900, False, "[data-component-id='mercury:hike-card']"),
     ],
-    # Appendix D: tools/use-step.sh d 01. The demo form, the accessibility panel
-    # and the layout switcher need clicks, and were taken with a one-off script.
+    # Appendix D: tools/use-step.sh d 01 (the finished theme). "clicks" opens the
+    # layout switcher, the demo form's export and the accessibility panel.
     "d": [
         ("explorer", "appendix-d-explorer", "core", "/styleguide/explorer", 1280, 900, True),
-        ("sections", "appendix-d-colors", "core", "/styleguide/section/colors", 1280, 1780, True),
-        ("dark", "appendix-d-colors-dark", "core", "/styleguide/section/colors", 1280, 1780, True),
+        ("clicks", "appendix-d-layout", "core", "/styleguide/explorer", 1280, 800, True, None,
+         [".layout-switcher__trigger", "button:has-text('Lens & Trail')", "a:has-text('Photo beside')"]),
+        ("clicks", "appendix-d-demo-export", "core", "/styleguide/form/lens_trail%3Ahike-card", 1280, 900, True, None,
+         ["#edit-component-fields-title=Pentland Hills ridge", "#edit-component-fields-url=/hikes",
+          "#edit-component-fields-heading-level=3",
+          "#edit-component-slots-facts=<div class=\"hike-card__difficulty\">Hard</div>",
+          "#edit-submit", ":text('Export demo')"]),
+        ("clicks", "appendix-d-a11y", "core", "/styleguide/component/Lens%20%26%20Trail/lens_trail%3Ahike-card/no-photo", 1280, 900, True, None,
+         [".styleguide-a11y-evaluation__trigger"]),
+        ("sections", "appendix-d-colors", "core", "/styleguide/section/colors", 1280, 1880, True),
+        ("dark", "appendix-d-colors-dark", "core", "/styleguide/section/colors", 1280, 1880, True),
         ("sections", "appendix-d-text", "core", "/styleguide/section/text", 1280, 1300, True),
         ("dark", "appendix-d-text-dark", "core", "/styleguide/section/text", 1280, 1300, True),
         ("cms", "appendix-d-cms-demo", "cms", "/styleguide/component/Lens%20%26%20Trail/mercury%3Ahike-card/beside", 1280, 700, True),
@@ -435,7 +445,11 @@ def main(chapter, tag=None):
                     continue
                 if "=" in selector and not selector.startswith("["):
                     field, value = selector.split("=", 1)
-                    page.locator(field).first.fill(value)
+                    target = page.locator(field).first
+                    if target.evaluate("el => el.tagName") == "SELECT":
+                        target.select_option(value)
+                    else:
+                        target.fill(value)
                     continue
                 page.locator(selector).first.click()
                 page.wait_for_load_state("networkidle")

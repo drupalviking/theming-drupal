@@ -37,6 +37,7 @@
  * - page.hero: A full-width area at the top of the main content.
  * - page.sidebar: Items for the sidebar.
  * - page.footer: Items for the footer region.
+ * - page.footer_bottom: The small print, under the footer.
  * - page.breadcrumb: Items for the breadcrumb region.
  *
  * @see \Drupal\Core\Theme\ThemePreprocess::preprocessPage()
@@ -48,9 +49,14 @@
 <div class="layout-container">
 
   <header class="site-header">
-    {{ page.header }}
-    {{ page.primary_menu }}
-    {{ page.secondary_menu }}
+    <div class="site-width site-header__inner">
+      {{ page.header }}
+      {{ page.primary_menu }}
+      {# The color scheme toggle joins the secondary menu here. #}
+      <div class="site-header__tools">
+        {{ page.secondary_menu }}
+      </div>
+    </div>
   </header>
 
   <div class="site-width">
@@ -77,10 +83,14 @@
     </div>
   </main>
 
-  {% if page.footer %}
+  {# Only on paper (css/print.css shows it): which page this was. #}
+  <p class="site-width printed-from" hidden>{{ 'Printed from @url'|t({'@url': url('<current>')|render}) }}</p>
+
+  {% if page.footer or page.footer_bottom %}
     <footer class="site-footer">
       <div class="site-width">
         {{ page.footer }}
+        {{ page.footer_bottom }}
       </div>
     </footer>
   {% endif %}

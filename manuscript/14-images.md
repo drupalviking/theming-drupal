@@ -48,7 +48,7 @@ That's half of it. The browser now fetches the banner as soon as it reads the `<
 
 Where? A template would do it, but we'd copy the whole field template to add one attribute to an image inside it. The attribute belongs on the image's render array, before it's rendered, and that's what a preprocess function can reach:
 
-<!-- diff: code/appendix-d/steps/01-sections/core/lens_trail/src/Hook/LensTrailHooks.php code/chapter14/steps/01-loading/core/lens_trail/src/Hook/LensTrailHooks.php as=src/Hook/LensTrailHooks.php -->
+<!-- diff: code/chapter14/snippets/start/LensTrailHooks.php code/chapter14/steps/01-loading/core/lens_trail/src/Hook/LensTrailHooks.php as=src/Hook/LensTrailHooks.php -->
 
 `hook_preprocess_field` runs for every field Drupal renders, so the first lines leave out everything but the image field of a media item in the Banner view mode. Each item's `content` is the render array the formatter made. The **Responsive image** formatter takes the `<img>`'s attributes in `#attributes`. The plain **Image** formatter calls them `#item_attributes` instead, so if you ever switch the banner back, change that word too.
 

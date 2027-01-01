@@ -8,6 +8,7 @@ props:
   link_url: ''
   link_text: ''
   photo_position: right
+  kicker: ''
 slots:
   photo: '<figure class="photo photo--credit-below"><img src="/themes/custom/lens_trail/components/photo-story/demo/default-photo.svg" width="1280" height="720" alt=""><figcaption class="photo__caption"><span class="photo__credit">Photo: Jim Barton · <span class="photo__license">CC BY-SA 2.0</span></span></figcaption></figure>'
   text: '<p>Once a month we meet in a café to look at each other''s photos over a cup of tea. Now and then we go out at night, to photograph the city lights from Calton Hill.</p>'

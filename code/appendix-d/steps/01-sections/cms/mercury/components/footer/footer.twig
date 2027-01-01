@@ -10,7 +10,8 @@
   html_cva(base: ['flex w-full flex-col justify-between gap-6 py-8 md:grid md:grid-cols-2 md:gap-6 [&_li]:text-lg', 'border-t border-border'])
 %}
 
-{% set footer_first_col_variants = html_cva(base: ['flex', 'flex-col', 'gap-6', '[&_.branding]:h-8']) %}
+{# Lens & Trail: the logo keeps the size it has in the header (Mercury made it h-8). #}
+{% set footer_first_col_variants = html_cva(base: ['flex', 'flex-col', 'gap-6']) %}
 
 {% set footer_last_col_variants =
   html_cva(base: ['flex flex-col gap-2 md:mx-0 md:ms-auto md:w-xs lg:w-md', '[&_form]:flex [&_form]:flex-row [&_form]:gap-2 md:[&_form]:items-end'])
@@ -32,7 +33,7 @@
     variants: {
       align: {
         left: '',
-        right: ['md:flex md:justify-end']
+        right: ['flex flex-wrap items-baseline gap-x-6 md:justify-end']
       }
     }
   )

@@ -13,3 +13,4 @@ props:
     height: 320
   credit: 'Photo: Jim Barton · CC BY-SA 2.0'
   photo_position: right
+  credit_url: ''

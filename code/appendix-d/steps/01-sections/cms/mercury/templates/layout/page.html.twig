@@ -41,10 +41,10 @@
  * Additional:
  * - title: The page title.
  * - breadcrumb: The current breadcrumb trail.
- * - rendered_by_canvas: Whether the current page is a Canvas landing page, or a node
- *   rendered by a Canvas content template.
+ * - rendered_by_canvas: Whether the current page is a Canvas landing page, or an
+ *   entity rendered by a Canvas content template.
  *
- * @see \Drupal\byte_theme\Hook\ThemeHooks::preprocessPage()
+ * @see \Drupal\mercury\Hook\ThemeHooks::preprocessPage()
  * @see \Drupal\Core\Theme\ThemePreprocess::preprocessPage()
  * @see html.html.twig
  */
@@ -89,6 +89,10 @@
       </aside>
     {% endif %}
   </main>
+
+  {# Only on paper (css/print.css): where the page came from. Tailwind's
+     class, not the hidden attribute, which Tailwind hides with !important. #}
+  <p class="hidden container mx-auto px-4 printed-from">{{ 'Printed from @url'|t({'@url': url('<current>')|render}) }}</p>
 
   {% if page.footer %}
     <footer role="contentinfo">

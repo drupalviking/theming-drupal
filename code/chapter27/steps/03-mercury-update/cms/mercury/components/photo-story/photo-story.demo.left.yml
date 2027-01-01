@@ -12,3 +12,4 @@ props:
     height: 320
   credit: 'Photo: Alan O''Dowd · CC BY-SA 2.0'
   photo_position: left
+  credit_url: ''

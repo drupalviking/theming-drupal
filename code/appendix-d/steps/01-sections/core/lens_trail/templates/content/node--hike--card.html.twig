@@ -22,7 +22,7 @@
     {{ content.field_date|add_class('hike-card__date') }}
     {{ content.field_difficulty|add_class('hike-card__difficulty') }}
     {% if walking_time %}
-      <div class="hike-card__walking-time">{{ 'About @time on foot'|t({'@time': walking_time}) }}</div>
+      <div class="hike-card__walking-time">{{ walking_time }}</div>
     {% endif %}
     {{ content|without('field_date', 'field_difficulty', 'field_photo') }}
   {% endblock %}

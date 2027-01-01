@@ -8,9 +8,9 @@
   html_cva(
     variants: {
       align: {
-        left: 'text-left',
+        left: 'text-start',
         center: 'text-center',
-        right: 'text-right'
+        right: 'text-end'
       },
       textColor: {
         default: 'text-inherit',
@@ -32,7 +32,7 @@
         'heading-responsive-lg': 'text-md lg:text-lg'
       },
       hasUrl: {
-        yes: 'duration-300 hover:scale-105 hover:opacity-90',
+        yes: 'duration-300 hover:opacity-90 motion-safe:hover:scale-105',
         no: ''
       }
     },

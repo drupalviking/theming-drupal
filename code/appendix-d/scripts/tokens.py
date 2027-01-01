@@ -50,8 +50,8 @@ TAILWIND_NAMES = {
 # The renames in use: main() sets them to TAILWIND_NAMES for --tailwind.
 renames = {}
 # With --styleguide: the pairs of roles that have to be read, as in Chapter 3's
-# table, and the contrast each needs: 4.5:1 for text, 3:1 for things that
-# aren't text (WCAG 2.2 AA).
+# table, plus the error color from Chapter 20, and the contrast each needs:
+# 4.5:1 for text, 3:1 for things that aren't text (WCAG 2.2 AA).
 PAIRS = [
     ("text", "background", 4.5),
     ("muted", "surface", 4.5),
@@ -60,6 +60,7 @@ PAIRS = [
     ("accent", "surface", 3),
     ("accent-text", "background", 4.5),
     ("on-tint", "tint", 4.5),
+    ("error", "background", 4.5),
 ]
 
 

@@ -1,9 +1,19 @@
 /**
  * @file
  * Lets a visitor choose light, dark or the site's default.
+ *
+ * The choices are three radio buttons behind one button in the header: a
+ * disclosure. The button says whether they're shown with aria-expanded.
  */
 (function (Drupal, drupalSettings, once) {
   const storageKey = 'lensTrailColorScheme';
+
+  // Half a circle filled: the usual sign for light and dark.
+  const icon =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>' +
+    '</svg>';
 
   function storedChoice() {
     try {
@@ -36,7 +46,7 @@
     }
   }
 
-  function buildToggle(header) {
+  function buildChoices(id) {
     const options = {
       light: Drupal.t('Light', {}, { context: 'Color scheme' }),
       dark: Drupal.t('Dark', {}, { context: 'Color scheme' }),
@@ -45,7 +55,9 @@
     const current = storedChoice();
 
     const fieldset = document.createElement('fieldset');
-    fieldset.className = 'color-scheme-toggle';
+    fieldset.className = 'color-scheme-toggle__choices';
+    fieldset.id = id;
+    fieldset.hidden = true;
     const legend = document.createElement('legend');
     legend.textContent = Drupal.t('Color scheme');
     fieldset.append(legend);
@@ -64,13 +76,59 @@
       label.append(input, ` ${text}`);
       fieldset.append(label);
     });
+    return fieldset;
+  }
 
-    header.append(fieldset);
+  function buildToggle(tools) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'color-scheme-toggle';
+
+    const choices = buildChoices('color-scheme-choices');
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'color-scheme-toggle__button';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', choices.id);
+    // The icon says nothing to a screen reader; this text is the button's name.
+    button.innerHTML = `${icon}<span class="visually-hidden">${Drupal.t('Color scheme')}</span>`;
+
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', String(open));
+      choices.hidden = !open;
+    }
+
+    button.addEventListener('click', () => {
+      setOpen(choices.hidden);
+    });
+
+    // Escape closes the choices, and puts the focus back on the button.
+    wrapper.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !choices.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // So does a click anywhere else on the page, or tabbing out of them.
+    document.addEventListener('click', (event) => {
+      if (!wrapper.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+    wrapper.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !wrapper.contains(event.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+
+    wrapper.append(button, choices);
+    tools.append(wrapper);
   }
 
   Drupal.behaviors.lensTrailColorScheme = {
     attach(context) {
-      once('lens-trail-color-scheme', '.site-header', context).forEach(buildToggle);
+      once('lens-trail-color-scheme', '.site-header__tools', context).forEach(buildToggle);
     },
   };
 })(Drupal, drupalSettings, once);

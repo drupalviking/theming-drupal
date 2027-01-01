@@ -1,0 +1,24 @@
+/**
+ * @file
+ * The maintenance page: the club's name, then a Photo story, as in the
+ * Maintenance wireframes. The Photo story's own CSS does the layout; this
+ * is what the page adds to it.
+ */
+@layer components {
+  .maintenance {
+    padding-block: var(--space-xl);
+  }
+
+  /* Core's title is long in Spanish ("Sitio desconectado en
+     mantenimiento"), and its last word is wider than a phone at this size.
+     The browser hyphenates it in the page's language, from the html
+     element's lang. */
+  .maintenance .photo-story__heading {
+    hyphens: auto;
+  }
+
+  /* The message is the site's HTML: its link is the page's one action. */
+  .maintenance .photo-story__body a {
+    font-weight: var(--font-weight-semibold);
+  }
+}

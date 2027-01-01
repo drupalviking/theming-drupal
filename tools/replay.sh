@@ -130,8 +130,6 @@ if chapter 13; then
   step 13 03; sh_script both 13 styleguide.sh cms   # the cms run is Appendix D's
   shot 13 variants dark styleguide
   step 13 04; php cms 13 cms.php; shot 13 cms
-  # Appendix D's figures, on its own step, before Chapter 14 replaces it.
-  if [[ -n "${SHOTS:-}" ]]; then step d 01; shot d explorer sections dark cms; fi
   snap ch13
 fi
 if chapter 14; then
@@ -278,5 +276,9 @@ if chapter 27; then
   shot 27 mercury
   # The npm packages, within their ranges (the built files are in the step).
   step 27 04
-  snap ch27; fi
+  snap ch27
+  # Appendix D: the finished theme, plus the error row on the Colors page.
+  # Its figures only; the snapshots stay Chapter 27's.
+  if [[ -n "${SHOTS:-}" ]]; then step d 01; shot d explorer clicks sections dark cms; fi
+fi
 echo "Done: chapters $FROM to $TO."
