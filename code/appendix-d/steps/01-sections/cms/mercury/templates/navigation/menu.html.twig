@@ -53,8 +53,10 @@
           item.below ? 'menu__item--has-children'
         ] %}
 
+        {# min-h-6: each link at least 24px high, WCAG 2.2's smallest target
+           (Chapter 25). #}
         {% set link_classes = [
-          'flex flex-row gap-y-4 items-center',
+          'flex flex-row gap-y-4 items-center min-h-6',
           'hover:underline hover:underline-offset-2 hover:opacity-80 duration-150',
           '[&_svg]:me-1',
           'menu__link',

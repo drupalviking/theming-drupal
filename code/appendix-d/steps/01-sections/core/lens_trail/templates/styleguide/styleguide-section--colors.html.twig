@@ -28,9 +28,9 @@
           <div>{{ role.description }}</div>
         {% endif %}
         <dl class="styleguide-swatch__values">
-          <dt>{{ 'Light'|t }}</dt>
+          <dt>{{ 'Light'|t({}, {'context': 'Color scheme'}) }}</dt>
           <dd>{{ role.light.token }} {{ role.light.hex }}</dd>
-          <dt>{{ 'Dark'|t }}</dt>
+          <dt>{{ 'Dark'|t({}, {'context': 'Color scheme'}) }}</dt>
           <dd>{{ role.dark.token }} {{ role.dark.hex }}</dd>
         </dl>
       </li>
@@ -44,8 +44,8 @@
       <tr>
         <th scope="col">{{ 'Pair'|t }}</th>
         <th scope="col">{{ 'Sample'|t }}</th>
-        <th scope="col">{{ 'Light'|t }}</th>
-        <th scope="col">{{ 'Dark'|t }}</th>
+        <th scope="col">{{ 'Light'|t({}, {'context': 'Color scheme'}) }}</th>
+        <th scope="col">{{ 'Dark'|t({}, {'context': 'Color scheme'}) }}</th>
         <th scope="col">{{ 'Needs'|t }}</th>
       </tr>
     </thead>

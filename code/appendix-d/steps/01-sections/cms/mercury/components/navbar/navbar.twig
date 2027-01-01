@@ -63,7 +63,7 @@
     </div>
 
     <div
-      class="navbar--links col-span-1 col-start-1 row-span-1 row-start-3 ml-auto flex w-full flex-initial shrink-0 grow-0 flex-col justify-end gap-2 md:w-auto md:flex-row"
+      class="navbar--links col-span-1 col-start-1 row-span-1 row-start-3 ms-auto flex w-full flex-initial shrink-0 grow-0 flex-row flex-wrap items-center justify-end gap-4 px-4 md:w-auto md:px-0"
     >
       {% block links %}
         {{
@@ -93,6 +93,12 @@
         }}
       {% endblock %}
     </div>
+  </div>
+
+  {# Lens & Trail: a slot next to the menu button, outside the menu panel, so
+     what's in it (the search) stays in the top row on a phone. #}
+  <div class="navbar--tools ms-auto flex shrink-0 items-center gap-2 self-center ps-4">
+    {% block tools %}{% endblock %}
   </div>
 
   <div class="navbar--hamburger-container flex min-h-[44px] min-w-[44px] shrink-0 grow-0 items-center justify-center md:hidden">

@@ -20,31 +20,35 @@
  */
 #}
 {{ attach_library('mercury/messages') }}
-<div data-drupal-messages class="fixed bottom-4 z-50 flex flex-col gap-3 px-4 sm:right-4 sm:max-w-lg sm:p-0 md:max-w-xl xl:max-w-2xl">
+{#
+  The club: the messages stay where Drupal puts them, at the top of the
+  content, instead of floating over the page's bottom corner, where they
+  covered the form they were about. And in the club's colors, so they follow
+  dark mode: a stripe and an icon in the type's color on the card's color.
+#}
+<div data-drupal-messages class="mb-6 flex max-w-2xl flex-col gap-3">
   {% for type, messages in message_list %}
     {% if type == 'status' %}
-      {% set type_class = 'bg-green-100 text-green-900' %}
+      {% set type_class = 'border-primary [&_.message-header]:text-primary' %}
       {% set type_icon = 'check-circle' %}
-      {% set close_button_class = 'text-green-700 hover:text-green-900 hover:bg-green-200' %}
     {% elseif type == 'info' %}
-      {% set type_class = 'bg-blue-100 text-blue-900' %}
+      {% set type_class = 'border-primary [&_.message-header]:text-primary' %}
       {% set type_icon = 'info' %}
-      {% set close_button_class = 'text-blue-700 hover:text-blue-900 hover:bg-blue-200' %}
     {% elseif type == 'warning' %}
-      {% set type_class = 'bg-yellow-100 text-yellow-900' %}
+      {% set type_class = 'border-club-accent [&_.message-header]:text-club-accent-text' %}
       {% set type_icon = 'warning' %}
-      {% set close_button_class = 'text-yellow-700 hover:text-yellow-900 hover:bg-yellow-200' %}
     {% elseif type == 'error' %}
-      {% set type_class = 'bg-red-100 text-red-900' %}
+      {% set type_class = 'border-destructive [&_.message-header]:text-destructive' %}
       {% set type_icon = 'x-circle' %}
-      {% set close_button_class = 'text-red-700 hover:text-red-900 hover:bg-red-200' %}
     {% endif %}
     <div
-      class="message-item flex max-h-[calc(100vh-12rem)] flex-row items-start gap-2 overflow-y-auto rounded-md p-4 shadow-lg transition-all duration-300 ease-out {{
+      class="message-item flex max-h-[calc(100vh-12rem)] flex-row items-start gap-2 overflow-y-auto rounded-md border-s-4 bg-card p-4 text-foreground transition-all duration-300 ease-out {{
       type_class
       }}"
       data-message-item
-      role="contentinfo"
+      {# The club: contentinfo is the page's footer landmark, so screen readers
+         listed every message as a footer. Starterkit's roles instead. #}
+      role="{{ type in ['error', 'warning'] ? 'alert' : 'status' }}"
       aria-label="{{ status_headings[type] }}"
     >
       <div class="message-header flex shrink-0">
@@ -75,7 +79,7 @@
       </div>
       <button
         type="button"
-        class="shrink-0 cursor-pointer rounded p-1 transition-colors {{ close_button_class }}"
+        class="shrink-0 cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
         data-message-close
         aria-label="{{ 'Close message'|t }}"
       >

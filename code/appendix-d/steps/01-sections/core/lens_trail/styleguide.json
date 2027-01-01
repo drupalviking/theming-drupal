@@ -143,6 +143,19 @@
         "token": "color.sand.200",
         "hex": "#f0cdac"
       }
+    },
+    {
+      "name": "error",
+      "property": "--color-error",
+      "description": "Errors in forms and messages",
+      "light": {
+        "token": "color.red.700",
+        "hex": "#aa2a27"
+      },
+      "dark": {
+        "token": "color.red.400",
+        "hex": "#e47d72"
+      }
     }
   ],
   "pairs": [
@@ -194,6 +207,13 @@
       "needs": 4.5,
       "light": 8.3,
       "dark": 9.21
+    },
+    {
+      "text": "error",
+      "on": "background",
+      "needs": 4.5,
+      "light": 6.37,
+      "dark": 6.59
     }
   ],
   "type_scale": [

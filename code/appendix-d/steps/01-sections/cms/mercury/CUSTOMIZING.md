@@ -6,9 +6,15 @@
 
 To change the fonts or colors, copy the `src/theme.css` and `src/fonts.css` files to the web root, so that `theme.css` and `fonts.css` are sitting next to `index.php`. Commit them to your Git repository, and clear Drupal's cache. You can customize them however you like; changes you make to it will be reflected immediately on your site.
 
+If you change the fonts, make sure to update `templates/includes/preload.twig`, which preloads Mercury's Outfit and Inter files.
+
 ### Advanced customizations
 
-If you want to make deeper customizations (e.g., to components or JavaScript), you will need to convert Mercury to a custom theme with the same machine name. You can do this by running the following at the command line, from the Drupal project root (assuming `web` is the web root):
+If you want to make deeper customizations (e.g., to components or JavaScript), you will need to convert Mercury to a custom theme with the same machine name.
+
+**If you change the machine name, components provided by the site template will not work as expected and will need to be recreated using the new theme.**
+
+You can maintain the machine name by running the following at the command line, from the Drupal project root (assuming `web` is the web root):
 
 ```shell
 mkdir -p web/themes/custom

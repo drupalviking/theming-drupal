@@ -18,7 +18,10 @@
 
 {% set resolved_size = size_map[icon_size]|default(size_map['small']) %}
 
-<div class="min-w:{{ resolved_size }}">
+{# An icon that points a way turns round in a right-to-left language
+   (src/direction.css). Mercury 1.0.6 dropped the min-w: class, which
+   Tailwind never built. #}
+<div{% if icon matches '/-(left|right)$/' %} class="icon-directional"{% endif %}>
   {{
     icon(
       'phosphor',

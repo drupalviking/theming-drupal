@@ -6,6 +6,8 @@
  * Available variables:
  * - attributes: HTML attributes for the containing element.
  * - errors: (optional) Any errors for this form element, may not be set.
+ * - error_id: (optional) The id of the error message, which the field points
+ *   at with aria-describedby (lens_trail's preprocess_form_element hook).
  * - prefix: (optional) The form element prefix, may not be set.
  * - suffix: (optional) The form element suffix, may not be set.
  * - required: The required marker, or empty if the associated form element is
@@ -83,7 +85,7 @@
     {{ label }}
   {% endif %}
   {% if errors %}
-    <div class="form-item--error-message">
+    <div{{ create_attribute({id: error_id}).addClass('form-item--error-message') }}>
       <strong>{{ errors }}</strong>
     </div>
   {% endif %}

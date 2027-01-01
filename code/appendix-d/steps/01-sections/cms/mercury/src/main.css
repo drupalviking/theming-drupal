@@ -4,8 +4,16 @@
    Tailwind finds words in build/motion.js and adds classes nobody uses. */
 @source not "../build";
 
+/* Classes typed into a view's settings (Drupal CMS's Search view gives its
+   titles text-2xl) live in the database, where Tailwind can't look: name
+   them here, or they're never built. */
+@source inline("text-2xl");
+
 /* The club's design tokens, written by scripts/tokens.py. */
 @import "./tokens.css";
+@import "./forms.css";
+@import "./motion.css";
+@import "./direction.css";
 
 @import "../components/hero-blog/hero-blog.tailwind.css";
 @import "../components/navbar/navbar.tailwind.css";
@@ -106,6 +114,13 @@
 @layer base {
   body {
     @apply bg-background font-normal text-foreground antialiased;
+
+    /* A word too long for its box breaks rather than spill out of it. Only
+       then: a word that fits is never broken. German and Finnish have such
+       words, and so does a narrow column. anywhere, not break-word: with
+       break-word, a card in a flex or grid row still grows to fit its
+       longest word, and the page scrolls sideways on a 360px phone. */
+    overflow-wrap: anywhere;
   }
 
   p {
@@ -187,129 +202,6 @@
   }
 }
 
-@layer components {
-  .webform-submission-form {
-    .visually-hidden {
-      @apply sr-only;
-    }
-  }
-
-  .webform-submission-form,
-  .fieldset-wrapper,
-  *[id^="edit-page-"] {
-    @apply flex flex-col gap-8;
-  }
-
-  fieldset:not(.webform-type-fieldset) .fieldset-wrapper {
-    @apply gap-1;
-  }
-
-  label,
-  .fieldset-legend {
-    @apply mb-1 block text-sm font-semibold md:text-base;
-  }
-
-  .form-item:focus-within,
-  .fieldgroup:focus-within {
-    > label,
-    .fieldset-legend {
-      @apply text-accent;
-    }
-  }
-
-  .webform-element-description {
-    @apply mt-2 text-xs;
-  }
-
-  .form-required::after {
-    @apply ml-1 text-red-500;
-    content: "*";
-  }
-
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  input[type="url"],
-  input[type="number"],
-  input[type="password"],
-  input[type="search"],
-  input[type="date"],
-  input[type="time"],
-  textarea,
-  select {
-    @apply w-full border-0 border-b bg-transparent text-base outline-none;
-    /* @todo Add p-1.5 when this is fixed in Canvas: https://www.drupal.org/i/3572963. */
-    padding: calc(var(--spacing) * 1.5);
-  }
-
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  input[type="tel"]:focus,
-  input[type="url"]:focus,
-  input[type="number"]:focus,
-  input[type="password"]:focus,
-  input[type="search"]:focus,
-  input[type="date"]:focus,
-  input[type="time"]:focus,
-  textarea:focus,
-  select:focus {
-    @apply border-accent bg-muted/60 shadow-sm;
-  }
-
-  select:focus {
-    @apply text-accent;
-  }
-
-  input::placeholder,
-  textarea::placeholder,
-  select {
-    @apply text-muted-foreground;
-  }
-
-  .form-submit,
-  input.button {
-    @apply cursor-pointer rounded-lg bg-primary px-5 py-2 text-base text-primary-foreground;
-  }
-
-  .form-submit:hover,
-  input.button:hover {
-    @apply bg-primary/85;
-  }
-
-  .form-item--error input,
-  .form-item--error textarea,
-  .form-item--error select {
-    @apply border-red-500;
-  }
-
-  .form-item--error input:focus,
-  .form-item--error textarea:focus,
-  .form-item--error select:focus {
-    @apply border-red-500 shadow-sm;
-  }
-
-  .form-item--error-message {
-    @apply mt-1 mb-3 basis-full text-sm text-red-500;
-  }
-
-  .webform-options-display-one-column {
-    @apply flex flex-col gap-2;
-  }
-
-  .webform-type-checkbox.form-item,
-  .webform-type-radio.form-item {
-    @apply flex flex-wrap gap-2;
-
-    label {
-      @apply m-0 font-normal;
-    }
-  }
-
-  .progress-text {
-    @apply text-inherit!;
-  }
-}
-
 /* Override the moderation form block background */
 .entity-moderation-form {
   background: inherit;
@@ -341,8 +233,28 @@
   }
 
   /* Provide basic styles for views elements */
+  /* The club: the filters wrap, and line up at the bottom, so a button sits
+     beside the field rather than beside its label. On the search page, the
+     keywords take a row of their own and the facets go under them. */
   .views-exposed-form {
-    @apply flex items-center gap-2;
+    @apply flex flex-wrap items-end gap-x-8 gap-y-4;
+
+    > * {
+      @apply mb-0;
+    }
+
+    > .form-item-keywords {
+      @apply basis-full;
+    }
+  }
+
+  /* The club: the search results, with space between them. */
+  .view-search .views-row {
+    @apply border-b border-border py-4;
+
+    strong {
+      @apply font-semibold text-primary;
+    }
   }
 
   .view-header {

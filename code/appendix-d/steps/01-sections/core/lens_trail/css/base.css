@@ -23,6 +23,12 @@
     font-family: var(--font-family-body);
     font-size: var(--font-size-step-0);
     line-height: 1.5;
+    /* A word too long for its box breaks rather than spill out of it. Only
+       then: a word that fits is never broken. German and Finnish have such
+       words, and so does a narrow column. anywhere, not break-word: with
+       break-word, a card in a flex or grid row still grows to fit its
+       longest word, and the page scrolls sideways on a 360px phone. */
+    overflow-wrap: anywhere;
   }
 
   h1,
@@ -69,6 +75,39 @@
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+  }
+
+  /* Arrows that point onwards and back. In a right-to-left language, onwards
+     is to the left, so the two swap. They're custom properties on everything
+     with a dir attribute (the page, and core marks a node in another
+     language with one), so English inside an Arabic page keeps its own. */
+  :root,
+  [dir="ltr"] {
+    --arrow-forward: "→";
+    --arrow-back: "←";
+  }
+
+  [dir="rtl"] {
+    --arrow-forward: "←";
+    --arrow-back: "→";
+  }
+
+  /* Our two fonts have Latin letters only. For a page in Arabic, the browser
+     takes each letter they don't have from another font, and without a name
+     it takes whatever the system has. These are good ones: Noto Sans Arabic
+     on Android and Linux, Geeza Pro on Apple's systems, Segoe UI on Windows.
+     Latin letters still come from our fonts. */
+  :lang(ar) {
+    --font-family-heading: "Bricolage Grotesque", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+    --font-family-body: "Atkinson Hyperlegible Next", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+  }
+
+  /* Quotation marks (the Quote component's) follow the language, but the
+     browsers' choices differ: Chromium gives Spanish “…”, where Spanish
+     style prefers «…», with “…” for a quote inside a quote. :lang() says
+     so for every element in Spanish, whatever the page's language. */
+  :lang(es) {
+    quotes: "«" "»" "“" "”";
   }
 
   /* Forced colors removes backgrounds, so the footer needs a line instead. */

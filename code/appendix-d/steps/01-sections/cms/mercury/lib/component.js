@@ -26,6 +26,8 @@ export class ComponentType {
     this.ComponentInstanceClass = ComponentInstanceClass;
     this.id = id;
     this.selector = selector;
+    this.instances = [];
+    this.elements = [];
 
     if (typeof window[namespace] === "undefined") {
       window[namespace] = {};
@@ -63,11 +65,6 @@ export class ComponentType {
    * component.
    */
   initComponent(context = document) {
-    if (typeof this.instances === "undefined") {
-      this.instances = [];
-      this.elements = [];
-    }
-
     let newElements;
 
     if (typeof once === "function") {

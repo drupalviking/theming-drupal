@@ -4,7 +4,7 @@
     variants: {
       align: {
         center: 'items-center gap-6 text-center',
-        left: 'items-start gap-4 text-left'
+        left: 'items-start gap-4 text-start'
       },
       style: {
         default: 'bg-card',
@@ -28,7 +28,7 @@
 
 {% set footer =
   html_cva(
-    base: ['flex flex-row items-center gap-4 text-left text-base font-bold'],
+    base: ['flex flex-row items-center gap-4 text-start text-base font-bold'],
     variants: {
       align: {
         center: 'justify-center',

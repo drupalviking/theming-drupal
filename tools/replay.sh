@@ -4,6 +4,7 @@
 #
 # Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 26 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
+#        DEMOS=0 tools/replay.sh        without checking the styleguide's demos
 #
 # Start from sites made by tools/setup.sh (snapshot `start`), or, to pick up
 # from a chapter, restore the snapshots of the chapter before it first
@@ -71,6 +72,21 @@ snap() {
   echo "== snapshots $1-core, $1-cms"
   snapshot "$CORE" "$1-core"
   snapshot "$CMS" "$1-cms"
+  demos
+}
+
+# After every chapter, tools/check-demos.py opens every SDC Styleguide demo on
+# both sites and stops the replay if one is broken, so it shows up in the
+# chapter that broke it (Appendix D found five, broken by three chapters that
+# added a prop). The snapshot is taken first, so fix the step and replay from
+# there. DEMOS=0 skips the check.
+demos() {
+  [[ "${DEMOS:-1}" != 0 ]] || return 0
+  if ! "$PYTHON" -c "import playwright" 2>/dev/null; then
+    echo "== demos: no Playwright for $PYTHON, skipped"; return 0
+  fi
+  echo "== demos"
+  "$PYTHON" tools/check-demos.py
 }
 
 # With SHOTS=1, tools/screenshots.py takes each tag at the point in the
@@ -130,8 +146,6 @@ if chapter 13; then
   step 13 03; sh_script both 13 styleguide.sh cms   # the cms run is Appendix D's
   shot 13 variants dark styleguide
   step 13 04; php cms 13 cms.php; shot 13 cms
-  # Appendix D's figures, on its own step, before Chapter 14 replaces it.
-  if [[ -n "${SHOTS:-}" ]]; then step d 01; shot d explorer sections dark cms; fi
   snap ch13
 fi
 if chapter 14; then
@@ -278,5 +292,9 @@ if chapter 27; then
   shot 27 mercury
   # The npm packages, within their ranges (the built files are in the step).
   step 27 04
-  snap ch27; fi
+  snap ch27
+  # Appendix D: the finished theme, plus the error row on the Colors page.
+  # Its figures only; the snapshots stay Chapter 27's.
+  if [[ -n "${SHOTS:-}" ]]; then step d 01; demos; shot d explorer clicks sections dark cms; fi
+fi
 echo "Done: chapters $FROM to $TO."
