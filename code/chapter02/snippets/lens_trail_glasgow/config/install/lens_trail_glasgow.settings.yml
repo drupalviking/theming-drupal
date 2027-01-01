@@ -1,0 +1,8 @@
+# Theme settings aren't inherited: a subtheme starts with its own, and these
+# are them, the same as Lens & Trail's. After installing, they're changed on
+# the theme's settings page like any theme's.
+color_scheme: system
+favicon:
+  use_default: false
+  path: themes/custom/lens_trail/favicon.svg
+  mimetype: image/svg+xml

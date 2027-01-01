@@ -1,0 +1,92 @@
+Olivero, drupal/core:10.0.0 -> drupal/core:11.3.0
+                             unchanged  changed  added  removed
+CSS                                 25      137      6        6
+JavaScript                           2        9      0        0
+info, libraries, PHP                14       10      2        2
+other (images, fonts, ...)          24        0      3        0
+templates                           14       56      0        8
+all files                           79      212     11       16
+
+--- templates/content/node--teaser.html.twig (before)
++++ templates/content/node--teaser.html.twig (now)
+@@ -23,5 +23,4 @@
+  * - author_picture: The node author user entity, rendered using the "compact"
+  *   view mode.
+- * - metadata: Metadata for this node.
+  * - date: (optional) Themed creation date field.
+  * - author_name: (optional) Themed author name field.
+@@ -56,13 +55,6 @@
+  * - view_mode: View mode; for example, "teaser" or "full".
+  * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+- * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+- * - readmore: Flag for more state. Will be true if the teaser content of the
+- *   node cannot hold the main body content.
+- * - logged_in: Flag for authenticated user status. Will be true when the
+- *   current user is a logged-in member.
+- * - is_admin: Flag for admin user status. Will be true when the current user
+- *   is an administrator.
+  *
+- * @see template_preprocess_node()
++ * @see \Drupal\node\Hook\NodeThemeHooks::preprocessNode()
+  */
+ #}
+@@ -79,27 +71,44 @@
+ %}
+ 
+-<article{{ attributes.addClass(classes) }}>
+-  <header>
++
++{% embed "olivero:teaser" with {
++  attributes: attributes.addClass(classes),
++  author_attributes,
++  author_name,
++  content,
++  date,
++  display_submitted,
++  label,
++  metadata,
++  title_attributes,
++  title_prefix,
++  title_suffix,
++  read_more,
++  url,
++  } only %}
++  {% block prefix %}
+     {{ title_prefix }}
+     {{ title_suffix }}
++  {% endblock %}
++  {% block meta %}
+     {% if display_submitted %}
+       <div class="node__meta">
+         <span{{ author_attributes }}>
+-          {{ 'By'|t }} {% apply spaceless %}<span class="node__author">{{ author_name }}</span>{% endapply %}, {{ date }}
++          {{ 'By'|t }} <span class="node__author">{{- author_name -}}</span>, {{ date }}
+         </span>
+         {{ metadata }}
+       </div>
+     {% endif %}
+-    {% if label and not page %}
+-      <div class="node__top-wrapper">
+-        {{ content.field_image }}
+-        <h2{{ title_attributes.addClass('node__title') }}>
+-          <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+-        </h2>
+-      </div>
++  {% endblock %}
++  {% block image %}{{~ content.field_image ~}}{% endblock %}
++  {% block title %}
++    {% if label %}
++      <h2{{ title_attributes.addClass('node__title', 'teaser__title') }}>
++        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
++      </h2>
+     {% endif %}
+-  </header>
+-  <div{{ content_attributes.addClass('node__content') }}>
++  {% endblock %}
++  {% block content %}
+     {{ content|without('field_image', 'links') }}
+-  </div>
+-</article>
++  {% endblock %}
++{% endembed %}
+

@@ -1,0 +1,8 @@
+Olivero, drupal/core:11.3.0 -> drupal/olivero:2.0.0
+                             unchanged  changed  added  removed
+CSS                                160        6      0        2
+JavaScript                           8        3      7        0
+info, libraries, PHP                17        7      5        2
+other (images, fonts, ...)          25        1     10        1
+templates                           33       37      1        0
+all files                          243       54     23        5

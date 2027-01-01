@@ -1,0 +1,26 @@
+name: 'Lens & Trail Glasgow'
+type: theme
+description: 'The sister club in Glasgow: Lens & Trail with colors of its own.'
+core_version_requirement: ^12
+# Templates, components, libraries and theme settings come from Lens & Trail.
+'base theme': lens_trail
+# Its own logo file would go next to this file. Until the club has one,
+# Lens & Trail's: the path is relative to this theme's folder.
+logo: ../lens_trail/logo.svg
+libraries:
+  - lens_trail_glasgow/tokens
+# Regions aren't inherited: without this list, the theme would get Drupal's
+# default regions, and the blocks in Hero, Sidebar and Footer bottom would
+# have nowhere to go. The same list as Lens & Trail's.
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  hero: Hero
+  content: Content
+  sidebar: Sidebar
+  footer: Footer
+  footer_bottom: 'Footer bottom'

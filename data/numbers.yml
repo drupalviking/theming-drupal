@@ -398,3 +398,51 @@ numbers:
     value: 'December 2026'
     label: 'user-select without a prefix, Baseline newly available (2026-12-14, web-features 3.51.0). Appendix E'
     source: https://webstatus.dev/
+
+  # Chapter 2: sites reporting each project to drupal.org, summed over all
+  # release lines, rounded (api-d7 project_usage, 2027-01-01). Lower bounds.
+
+  olivero_contrib_sites:
+    value: '70'
+    label: 'Sites using the contributed Olivero (8.x-1.x line: 69), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  mercury_sites:
+    value: '7,000'
+    label: 'Sites using Mercury (6,937), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  radix_sites:
+    value: '10,000'
+    label: 'Sites using Radix, all lines (10,424; 5,419 on 6.0.x), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  barrio_sites:
+    value: '38,000'
+    label: 'Sites using Bootstrap Barrio, all lines (37,916; 32,746 on 5.5.x), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  bootstrap5_sites:
+    value: '24,000'
+    label: 'Sites using Bootstrap5, all lines (24,364), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  ui_suite_bootstrap_sites:
+    value: '850'
+    label: 'Sites using UI Suite Bootstrap (853), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  emulsify_sites:
+    value: '750'
+    label: 'Sites using Emulsify, all lines (764; 434 on 7.3.x), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  storybook_sites:
+    value: '40,000'
+    label: 'Sites using the Storybook module (40,188; about 7,950 on 2026-11-07), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage
+
+  sdc_styleguide_sites:
+    value: '190'
+    label: 'Sites using SDC Styleguide (185), drupal.org usage on 2027-01-01. Chapter 2'
+    source: https://www.drupal.org/project/usage

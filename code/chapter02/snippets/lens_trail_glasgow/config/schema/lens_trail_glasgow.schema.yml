@@ -1,0 +1,4 @@
+# The same settings as Lens & Trail's, so the same schema.
+lens_trail_glasgow.settings:
+  type: lens_trail.settings
+  label: 'Lens & Trail Glasgow settings'

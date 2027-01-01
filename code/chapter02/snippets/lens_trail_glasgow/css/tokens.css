@@ -1,0 +1,18 @@
+/*
+ * The Glasgow club's blue, in place of Edinburgh's green. Lens & Trail's
+ * colors are built from its palette, so changing three steps of the green
+ * scale changes the links, the buttons, the focus rings and the hero's
+ * button. The names stay "green": they're the club's main color, whatever
+ * it is.
+ *
+ * In the same cascade layer as Lens & Trail's tokens: this library loads
+ * after the base theme's, so within the layer these values come last and
+ * win.
+ */
+@layer tokens {
+  :root {
+    --color-green-400: #7fb0dc; /* Links and buttons in dark mode */
+    --color-green-700: #1d5b8c; /* Links and buttons in light mode */
+    --color-green-800: #15476e; /* The hero's button, hovered */
+  }
+}
