@@ -1,0 +1,4 @@
+/* Tailwind reads the HTML named in @source and writes out the CSS for the
+   classes it finds there, and nothing else. */
+@import "tailwindcss" source(none);
+@source "./hike-card.html";

@@ -1,0 +1,10 @@
+$ stylelint broken.css
+
+broken.css
+  2:3   ✖  Unknown property "colour"                                     property-no-unknown
+  3:3   ✖  Duplicate property "padding"                                  declaration-block-no-duplicate-properties
+  7:12  ✖  Expected class selector ".hike-card__title" to be kebab-case  selector-class-pattern
+
+✖ 3 problems (3 errors, 0 warnings)
+  1 error potentially fixable with the "--fix" option.
+

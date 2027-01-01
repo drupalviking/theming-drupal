@@ -231,3 +231,170 @@ numbers:
     value: '1.9.4'
     label: 'Leaflet, the JavaScript library the Leaflet module bundles in js/leaflet (checked 2027-01-01). Chapter 28'
     source: https://leafletjs.com/download.html
+
+  # Appendix E: the build tools, newest versions (checked 2027-01-01). The
+  # examples pin their own exact versions in code/appendix-e/package.json.
+
+  sass_version:
+    value: '2.3.0'
+    label: 'Dart Sass, newest version. Appendix E'
+    source: https://www.npmjs.com/package/sass
+    fetch:
+      npm: sass
+
+  postcss_version:
+    value: '8.5.35'
+    label: 'PostCSS, newest version. Appendix E'
+    source: https://www.npmjs.com/package/postcss
+    fetch:
+      npm: postcss
+
+  autoprefixer_version:
+    value: '10.7.1'
+    label: 'Autoprefixer, newest version. Appendix E'
+    source: https://www.npmjs.com/package/autoprefixer
+    fetch:
+      npm: autoprefixer
+
+  postcss_preset_env_version:
+    value: '11.6.4'
+    label: 'postcss-preset-env, newest version. Appendix E'
+    source: https://www.npmjs.com/package/postcss-preset-env
+    fetch:
+      npm: postcss-preset-env
+
+  lightningcss_version:
+    value: '1.33.0'
+    label: 'Lightning CSS, newest version. Appendix E'
+    source: https://www.npmjs.com/package/lightningcss
+    fetch:
+      npm: lightningcss
+
+  esbuild_version:
+    value: '0.28.2'
+    label: 'esbuild, newest version. Appendix E'
+    source: https://www.npmjs.com/package/esbuild
+    fetch:
+      npm: esbuild
+
+  vite_version:
+    value: '8.4.6'
+    label: 'Vite, newest version. Appendix E'
+    source: https://www.npmjs.com/package/vite
+    fetch:
+      npm: vite
+
+  rolldown_version:
+    value: '1.6.0'
+    label: 'Rolldown, the bundler inside Vite 8, newest version. Appendix E'
+    source: https://www.npmjs.com/package/rolldown
+    fetch:
+      npm: rolldown
+
+  rollup_version:
+    value: '5.2.1'
+    label: 'Rollup, newest version. Appendix E'
+    source: https://www.npmjs.com/package/rollup
+    fetch:
+      npm: rollup
+
+  webpack_version:
+    value: '5.114.5'
+    label: 'webpack, newest version. Appendix E'
+    source: https://www.npmjs.com/package/webpack
+    fetch:
+      npm: webpack
+
+  parcel_version:
+    value: '2.16.4'
+    label: 'Parcel, newest version. Appendix E'
+    source: https://www.npmjs.com/package/parcel
+    fetch:
+      npm: parcel
+
+  stylelint_version:
+    value: '18.3.0'
+    label: 'Stylelint, newest version. Appendix E'
+    source: https://www.npmjs.com/package/stylelint
+    fetch:
+      npm: stylelint
+
+  eslint_version:
+    value: '10.17.0'
+    label: 'ESLint, newest version. Appendix E'
+    source: https://www.npmjs.com/package/eslint
+    fetch:
+      npm: eslint
+
+  prettier_version:
+    value: '3.10.3'
+    label: 'Prettier, newest version. Appendix E'
+    source: https://www.npmjs.com/package/prettier
+    fetch:
+      npm: prettier
+
+  typescript_version:
+    value: '7.1.2'
+    label: 'TypeScript, newest version. Appendix E'
+    source: https://www.npmjs.com/package/typescript
+    fetch:
+      npm: typescript
+
+  gulp_version:
+    value: '5.0.1'
+    label: 'gulp, newest version. Appendix E'
+    source: https://www.npmjs.com/package/gulp
+    fetch:
+      npm: gulp
+
+  grunt_version:
+    value: '1.6.3'
+    label: 'Grunt, newest version. Appendix E'
+    source: https://www.npmjs.com/package/grunt
+    fetch:
+      npm: grunt
+
+  laravel_mix_version:
+    value: '6.0.49'
+    label: 'Laravel Mix, newest version, released 2022-06-09 (no release since; checked 2027-01-01). Appendix E'
+    source: https://www.npmjs.com/package/laravel-mix
+
+  custom_properties_widely:
+    value: 'October 2019'
+    label: 'Custom properties, Baseline widely available (2019-10-05, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  js_modules_widely:
+    value: 'November 2020'
+    label: 'JavaScript modules, Baseline widely available (2020-11-09, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  cascade_layers_widely:
+    value: 'September 2024'
+    label: 'Cascade layers, Baseline widely available (2024-09-14, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  import_maps_widely:
+    value: 'September 2025'
+    label: 'Import maps, Baseline widely available (2025-09-27, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  color_mix_widely:
+    value: 'November 2025'
+    label: 'color-mix(), Baseline widely available (2025-11-09, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  nesting_widely:
+    value: 'June 2026'
+    label: 'CSS nesting, Baseline widely available (2026-06-11, web-features 3.51.0 baseline_high_date). Appendix E'
+    source: https://webstatus.dev/
+
+  relative_color_newly:
+    value: 'September 2024'
+    label: 'Relative colors (oklch(from ...)), Baseline newly available (2024-09-16, web-features 3.51.0); widely available around March 2027. Appendix E'
+    source: https://webstatus.dev/
+
+  user_select_newly:
+    value: 'December 2026'
+    label: 'user-select without a prefix, Baseline newly available (2026-12-14, web-features 3.51.0). Appendix E'
+    source: https://webstatus.dev/

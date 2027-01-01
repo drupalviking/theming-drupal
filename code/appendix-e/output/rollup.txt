@@ -1,0 +1,4 @@
+$ rollup --config rollup.config.js
+
+src/main.js → build/rollup/main.js...
+created build/rollup/main.js in 59ms

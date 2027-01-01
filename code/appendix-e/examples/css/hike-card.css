@@ -1,0 +1,19 @@
+/* A piece of the hike card, in plain modern CSS: custom properties,
+   nesting, light-dark() and a relative color. Browsers read this file
+   as it is. */
+.hike-card {
+  --card-accent: light-dark(#1f6f5c, #7fd1b9);
+
+  border: 1px solid oklch(from var(--card-accent) l c h / 40%);
+  border-radius: 0.5rem;
+  padding: 1rem;
+
+  & .hike-card__title {
+    color: var(--card-accent);
+    user-select: none;
+  }
+
+  &:hover {
+    border-color: var(--card-accent);
+  }
+}

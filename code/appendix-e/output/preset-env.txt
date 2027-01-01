@@ -1,0 +1,31 @@
+$ postcss examples/css/hike-card.css --config examples/css/preset-env --no-map
+/* A piece of the hike card, in plain modern CSS: custom properties,
+   nesting, light-dark() and a relative color. Browsers read this file
+   as it is. */
+.hike-card {
+  --csstools-light-dark-toggle--0: var(--csstools-color-scheme--light) #7fd1b9;
+  --card-accent: var(--csstools-light-dark-toggle--0, #1f6f5c);
+
+  border: 1px solid oklch(from var(--card-accent) l c h / 40%);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+@supports (color: light-dark(red, red)) {
+.hike-card {
+  --card-accent: light-dark(#1f6f5c, #7fd1b9);
+}
+}
+@supports not (color: light-dark(tan, tan)) {
+.hike-card * {
+  --csstools-light-dark-toggle--0: var(--csstools-color-scheme--light) #7fd1b9;
+  --card-accent: var(--csstools-light-dark-toggle--0, #1f6f5c);
+  }
+}
+.hike-card .hike-card__title {
+    color: var(--card-accent);
+    -webkit-user-select: none;
+            user-select: none;
+  }
+.hike-card:hover {
+    border-color: var(--card-accent);
+  }

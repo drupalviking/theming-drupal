@@ -1,0 +1,12 @@
+$ sass --no-source-map examples/sass/hike-card.scss
+.hike-card {
+  border: 1px solid rgba(31, 111, 92, 0.4);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+.hike-card .hike-card__title {
+  color: #1f6f5c;
+}
+.hike-card:hover {
+  border-color: #1f6f5c;
+}

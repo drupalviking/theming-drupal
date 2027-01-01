@@ -1,0 +1,14 @@
+$ sass --no-source-map examples/sass/old-import.scss
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ╷
+2 │ @import "tokens";
+  │         ^^^^^^^^
+  ╵
+    examples/sass/old-import.scss 2:9  root stylesheet
+
+.hike-card {
+  padding: 1rem;
+}

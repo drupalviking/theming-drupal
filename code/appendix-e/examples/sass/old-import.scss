@@ -1,0 +1,6 @@
+// The way Sass files used to load each other, still found in older themes.
+@import "tokens";
+
+.hike-card {
+  padding: $space;
+}
