@@ -217,6 +217,16 @@ numbers:
       path: packages.drupal/leaflet.*.version
       stable: true
 
+  twig_version:
+    value: '3.32.1'
+    label: 'Twig, the version Composer installed on both test sites with Drupal 12.0.1 and 11.5.1 (checked 2027-01-01). Appendix A'
+    source: https://github.com/twigphp/Twig/releases
+
+  twig_html_extra_version:
+    value: '3.32.0'
+    label: 'Twig HTML Extra (html_cva, html_classes), which core registers since Drupal 11.4, on both test sites (checked 2027-01-01). Appendix A'
+    source: https://packagist.org/packages/twig/html-extra
+
   leaflet_library_version:
     value: '1.9.4'
     label: 'Leaflet, the JavaScript library the Leaflet module bundles in js/leaflet (checked 2027-01-01). Chapter 28'

@@ -1,0 +1,78 @@
+73 templates
+
+tags (20)
+    95  if
+    95  endif
+    47  set
+    24  for
+    24  endfor
+    20  block
+    20  endblock
+    10  else
+     7  extends
+     6  embed
+     6  endembed
+     4  include
+     3  elseif
+     2  trans
+     2  endtrans
+     2  import
+     1  plural
+     1  endset
+     1  macro
+     1  endmacro
+
+filters (16)
+    63  t                      drupal
+    15  without                drupal
+    12  render                 drupal
+    10  default                twig
+     8  clean_class            drupal
+     4  date                   twig
+     3  length                 twig
+     3  format_date            drupal
+     3  add_class              drupal
+     2  json_encode            twig
+     2  first                  twig
+     1  striptags              twig
+     1  trim                   twig
+     1  raw                    twig
+     1  reverse                twig
+     1  upper                  twig
+
+functions (9)
+    24  attach_library         drupal
+    14  include                twig
+     3  path                   drupal
+     3  url                    drupal
+     3  constant               twig
+     2  create_attribute       drupal
+     1  cycle                  twig
+     1  menu_links             other
+     1  link                   drupal
+
+Drupal additions no template uses (24)
+  filter    add_suggestion
+  filter    clean_id
+  filter    clean_unique_id
+  filter    data_uri
+  filter    drupal_escape
+  filter    e
+  filter    escape
+  filter    html_attr_merge
+  filter    html_attr_type
+  filter    placeholder
+  filter    safe_join
+  filter    set_attribute
+  filter    trans
+  function  active_theme
+  function  active_theme_path
+  function  add_component_context
+  function  dump
+  function  file_url
+  function  html_attr
+  function  html_classes
+  function  html_cva
+  function  icon
+  function  render_var
+  function  validate_component_props

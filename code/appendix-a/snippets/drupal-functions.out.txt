@@ -1,0 +1,9 @@
+lens_trail
+themes/custom/lens_trail
+/
+/about
+https://lens-and-trail-theme.ddev.site:8443/about
+<a href="/hikes/map" class="button">All our routes</a>
+/sites/default/files/routes/glencorse-reservoir.gpx
+/themes/custom/lens_trail/logo.svg
+<span class="hike-facts__value" lang="es">Cómo llegar</span>

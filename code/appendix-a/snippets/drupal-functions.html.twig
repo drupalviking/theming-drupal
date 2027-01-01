@@ -1,0 +1,9 @@
+{{ active_theme() }}
+{{ active_theme_path() }}
+{{ path('<front>') }}
+{{ path('entity.node.canonical', {node: 1}) }}
+{{ url('entity.node.canonical', {node: 1}) }}
+{{ link('All our routes', 'internal:/hikes/map', {class: ['button']}) }}
+{{ file_url('public://routes/glencorse-reservoir.gpx') }}
+{{ file_url(active_theme_path() ~ '/logo.svg') }}
+<span{{ create_attribute({class: ['hike-facts__value'], lang: 'es'}) }}>Cómo llegar</span>

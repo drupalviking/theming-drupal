@@ -1,0 +1,10 @@
+{{ ['Pentlands', '<Lothian>', 'Fife']|safe_join(' · ') }}
+{{ 'Very hard!'|clean_class }}
+{{ 'Hike details'|clean_id }}
+{{ 'hike-map'|clean_unique_id }} {{ 'hike-map'|clean_unique_id }}
+{{ 'Hikes'|t }}
+{{ '@count photos by @name'|t({'@count': 12, '@name': 'Jordi'}) }}
+{% trans %}Led by {{ leader|placeholder }}{% endtrans %}
+
+{{ 1800057600|format_date('medium') }}
+{{ 1800057600|format_date('custom', 'l j F') }}
