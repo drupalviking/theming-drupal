@@ -8,22 +8,23 @@
   }
 }
 
-/* Menu visibility toggle (controlled by JS) */
+/* Menu visibility toggle (controlled by JS). Lens & Trail: xl, not md, as
+   in navbar.twig. */
 .navbar--menu:not(.navbar--menu--open) {
-  @apply hidden md:flex;
+  @apply hidden xl:flex;
 }
 
 /* Child component styling that can't be moved to Twig */
 .navbar--links .button.button {
-  @apply mx-8 w-[calc(100%-var(--spacing)*16)] md:m-auto md:w-auto;
+  @apply mx-8 w-[calc(100%-var(--spacing)*16)] xl:m-auto xl:w-auto;
 }
 
 .navbar--dropdown-menu .dropdown-menu {
-  @apply w-full md:w-auto;
+  @apply w-full xl:w-auto;
 }
 
 .navbar--dropdown-menu-wrapper > :last-child {
-  @apply pb-24 md:pb-0;
+  @apply pb-24 xl:pb-0;
 }
 
 /* External region styling */
@@ -37,7 +38,7 @@
 .navbar--logo,
 .navbar--modal-logo {
   .branding {
-    @apply h-8 md:h-10;
+    @apply h-8 xl:h-10;
     svg,
     img[src$=".svg"] {
       @apply h-auto! max-h-full;

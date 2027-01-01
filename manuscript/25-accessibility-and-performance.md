@@ -54,7 +54,7 @@ We tried it on the core site by making the header sticky for a moment: two links
 
 Two checks cover readers who make the page bigger or roomier.
 
-**Reflow** (WCAG 1.4.10) asks that a page still works at 400% zoom without scrolling sideways. At 400%, a 1280-pixel window is 320 CSS pixels wide, so the check is the same as a 320-pixel window: zoom in with Ctrl or Cmd and +, or set the window's width in DevTools' device toolbar. Both sites pass, because they were built for phones from the start: the header folds into the Menu button, and everything else goes into one column.
+**Reflow** (WCAG 1.4.10) asks that a page still works at 400% zoom without scrolling sideways. At 400%, a 1280-pixel window is 320 CSS pixels wide, so the check is the same as a 320-pixel window: zoom in with Ctrl or Cmd and +, or set the window's width in DevTools' device toolbar. Both sites pass, because they were built for phones from the start: the header folds into the Menu button, and everything else goes into one column. But don't stop at the two ends. Drag the window slowly from a phone's width to a full screen's, or zoom in step by step: 125% of a 1280-pixel window is 1024 pixels, 150% is 853. Zooming passes through every width in between, and that's where the Drupal CMS site's header broke, as we'll see at the end of this half.
 
 ![The hike page on the core site, 320 pixels wide: the logo with the site's name on three lines, the search button and the Menu button, then the back link, the photo with its credit, the date and the title, all in one column](images/25-reflow-320.png)
 *Figure 25.1: The hike page at 320 pixels, as at 400% zoom: one column, nothing cut off.*
@@ -125,7 +125,7 @@ If something sounds wrong, open the accessibility tree for that element. The tre
 
 ## On the Drupal CMS site
 
-Four of the Drupal CMS site's problems were ours to fix, one was Drupal CMS's, and one we found by looking at the front page in Spanish.
+Four of the Drupal CMS site's problems were ours to fix and one was Drupal CMS's. Two more we found by looking: one on the front page in Spanish, and one in the header, at the widths between a phone and a wide screen.
 
 ### Two headings that were settings
 
@@ -194,6 +194,50 @@ It adds the same two things the filter would, and the filter, when it does run, 
 ![The same header after the fix: Español in dark semibold text, English in the green link color](images/25-cms-switcher.png)
 *Figure 25.8: After: Español is the current language, for the eye and for screen readers.*
 
+### The header between a phone and a wide screen
+
+Every check so far looked at the pages at two widths: a phone's and a 1280-pixel window's. Both were fine. Then, taking a screenshot of the Canvas editor, whose preview is narrower than the window, we saw the Drupal CMS site's header in pieces. Dragging the window narrower a little at a time showed it everywhere from 768 to 1,279 pixels: the menu's links wrapped, then broke in the middle of words, and at 820 pixels the search button covered **Español** and the color scheme toggle was pushed off the edge of the screen.
+
+![The Drupal CMS site's header at 820 pixels: the site's name on three lines, Find a hike and Join us each on two or three, the search button on top of the word Español, and the color scheme toggle cut off at the right edge](images/25-cms-header-tablet-before.png)
+*Figure 25.9: The header at 820 pixels, before: the row is full long before the window is.*
+
+This is a real accessibility problem, not only an ugly one. Someone who zooms a desktop browser to 150% gets exactly this width, so the menu they need most is the one that breaks. WCAG's **Resize text** (1.4.4) asks that text can grow to 200% without content or functions getting lost, and a hidden toggle is a function lost. axe found nothing, because nothing was missing from the HTML: every link had its name and its size. Whether one thing covers another is for a person to see.
+
+The cause goes back to the chapter on the header and the footer. Mercury's Navbar switches from the Menu button to the full row of links at Tailwind's `md` breakpoint, 48rem or 768 pixels. That's plenty for Mercury's demo, which has a few short links. It's not enough for ours: seven links, one with a dropdown, the language switcher, the color scheme toggle and the search. The whole row needs most of a 1280-pixel window, in English and more so in Spanish.
+
+There were three ways out. Fewer links, or shorter ones, would be a decision about the club's content, not the theme's. Smaller text would make the menu harder to read for the same people who zoom. So the theme should switch to the row where the row fits: at Tailwind's `xl`, 80rem or 1280 pixels. Below that, the Menu button and its panel work at any width, as they already did on a phone.
+
+In Mercury's Navbar, that means every `md:` class becomes `xl:`. Tailwind builds only the classes it finds in the theme's files, so the `xl:` versions appear in `build/main.min.css` after the next `npm run build`, and the `md:` versions that nothing uses any more go away:
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/components/navbar/navbar.twig code/chapter25/steps/02-cms-accessibility/cms/mercury/components/navbar/navbar.twig as=components/navbar/navbar.twig -->
+
+Mercury's script has the breakpoint too. It uses it to decide when the open panel follows the page as you scroll, so it has to agree with the classes:
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/components/navbar/navbar.js code/chapter25/steps/02-cms-accessibility/cms/mercury/components/navbar/navbar.js as=components/navbar/navbar.js -->
+
+Four more files knew where the desktop menu started, and they all had to move with it: the Navbar's own CSS, our main menu's template from the chapter on the header, the dropdown and the Hikes panel from the chapter on menus (the small dropdown used to open from `md` and the panel from `lg`; now both open from `xl`, since below that the menu is in the panel), and the toggle's choices, which open upwards when the toggle is at the bottom of the phone menu. Mercury's `theme.css` also sets the Navbar's height for its billboard hero, and the taller height now starts at the same width.
+
+<details><summary>The other five files</summary>
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/components/navbar/navbar.tailwind.css code/chapter25/steps/02-cms-accessibility/cms/mercury/components/navbar/navbar.tailwind.css as=components/navbar/navbar.tailwind.css -->
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/templates/navigation/menu--extras--main.html.twig code/chapter25/steps/02-cms-accessibility/cms/mercury/templates/navigation/menu--extras--main.html.twig as=templates/navigation/menu--extras--main.html.twig -->
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/css/main-menu.css code/chapter25/steps/02-cms-accessibility/cms/mercury/css/main-menu.css as=css/main-menu.css -->
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/components/color-scheme-toggle/color-scheme-toggle.css code/chapter25/steps/02-cms-accessibility/cms/mercury/components/color-scheme-toggle/color-scheme-toggle.css as=components/color-scheme-toggle/color-scheme-toggle.css -->
+
+<!-- diff: code/chapter24/steps/04-cms/cms/mercury/src/theme.css code/chapter25/steps/02-cms-accessibility/cms/mercury/src/theme.css as=src/theme.css -->
+
+</details>
+
+![The same header at 820 pixels after the fix: the logo and the site's name on one line, then the search button and the Menu button, with the breadcrumb and the page's title below](images/25-cms-header-tablet.png)
+*Figure 25.10: After: at 820 pixels the header is the phone's, with the menu behind the Menu button.*
+
+To be sure, we checked every width from 360 to 1,440 pixels, 20 at a time, on the front page, the hikes list and a hike page, in English and Spanish: no link wraps, nothing sticks out of the window, and the row appears at 1,280. The core site's header passed the same check without a change: its row starts at 64rem, 1,024 pixels, the breakpoint our design gave the full menu, and its links fit there.
+
+> **Our own mistake, again.** This one was in the Drupal CMS theme from the chapter on the header until this one. We didn't see it because we always looked at the same two widths. A breakpoint belongs to the content, not to a device: when the menu grows, check where the row still fits, and move the breakpoint there. And when you inherit a theme's breakpoint, as we did Mercury's, it was chosen for somebody else's content.
+
 # Performance
 
 ## Measuring honestly
@@ -221,7 +265,7 @@ Then run Lighthouse in that private window: DevTools, the **Lighthouse** tab, **
 Here's the core site's hike page as Chapter 24 left it:
 
 ![Lighthouse's report for the core site's hike page: Performance 90, Accessibility 100, Best Practices 100, SEO 92, and the metrics First Contentful Paint 0.9 s, Largest Contentful Paint 1.4 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0.211 in orange, Speed Index 0.9 s](images/25-lighthouse-before.png)
-*Figure 25.9: Lighthouse on the core site's hike page, before. Everything is green but the layout shift.*
+*Figure 25.11: Lighthouse on the core site's hike page, before. Everything is green but the layout shift.*
 
 The page is fast: on an empty DDEV site, with nothing between the browser and the server, it would be strange if it weren't. The number that stands out is the layout shift, 0.211, twice the limit for "good". It was the same on every page of the core site, and zero on every page of the Drupal CMS site. (The report's last category, **Agentic Browsing**, is a newer one; we leave it for another day.)
 
@@ -236,10 +280,10 @@ Lighthouse names the element that moved, here the page's `main`, but not why. To
 It logs one large shift of `main` and the header's parts, as soon as the page has loaded. What changed was the header. On a phone, the core site's header folds the menu, the languages and the color scheme toggle into the **Menu** button's panel, a feature from the chapter on menus. Without JavaScript there's no button, so the header shows them all, as a row that wraps. That's on purpose, so the menu works without JavaScript. But the browser draws the page as soon as it has the HTML and the CSS, before the script runs, so every visitor first saw the tall header, and then the script added the button and the header folded up, and everything under it moved up 156 pixels.
 
 ![The core site's header on a phone without JavaScript: the logo and name, then Hikes, Albums, News, About and Join us on two rows, then English, Español and the search button, and the hero photo only starting below](images/25-header-phone-nojs.png)
-*Figure 25.10: The header before its script runs: 245 pixels tall.*
+*Figure 25.12: The header before its script runs: 245 pixels tall.*
 
 ![The same header with JavaScript: the logo and name, the search button and the Menu button on one row, and the hero photo right under it](images/25-header-phone.png)
-*Figure 25.11: The header after its script has run: 89 pixels tall.*
+*Figure 25.13: The header after its script has run: 89 pixels tall.*
 
 The CSS only folded the header once the script had marked it with `data-nav-panel`. What it needs to know is earlier than that: whether scripts will run at all. CSS can ask that directly, with the **`scripting`** media feature. `@media (scripting: enabled)` is true from the very first paint whenever JavaScript is on, before any script has run. It's Baseline widely available since {{ number:scripting_media_widely }}. So the header folds from the start, and the script only adds the button:
 
@@ -248,7 +292,7 @@ The CSS only folded the header once the script had marked it with `data-nav-pane
 We kept the old rule too. A browser that doesn't know the `scripting` feature ignores the new block, and then the old rule does what it always did, with the jump. There's one trade-off to know about: if JavaScript is on but the script fails to load, the menu is now folded away and there's no button to open it. On the club's site the script is part of the theme's own aggregated file, so that's as unlikely as the CSS failing to load, but it's the kind of choice you should make on purpose, not by accident.
 
 ![Lighthouse's report for the hike page after the fix: Performance 100, Accessibility 100, and Cumulative Layout Shift 0.003 in green](images/25-lighthouse-after.png)
-*Figure 25.12: After: the layout shift is 0.003, and the score 100.*
+*Figure 25.14: After: the layout shift is 0.003, and the score 100.*
 
 > **Fixing one thing moves the next.** With the header short from the start, the album page's first photo now fits in the first screen of a phone, so Lighthouse named it the album's largest paint, where before it was the page's title. The photo is lazy-loaded, as Drupal loads all images below the first screen, and Lighthouse suggests loading it eagerly. We didn't. Making only the first photos of an album eager would mean telling each photo's media template where it is in the album, and adding that to its cache keys, so the same photo isn't cached eager and shown that way in every album. And the album's LCP is 1.3 seconds, well inside "good". A suggestion from Lighthouse is a suggestion: weigh what it costs against what it saves.
 
@@ -354,6 +398,7 @@ You can now:
 - fix a heading or a pager heading in settings, before reaching for the theme;
 - meet WCAG 2.2's target size with a minimum height, and recognize a problem that belongs in another project's issue queue;
 - mark the current language in the switcher from a preprocess function, and know why a module that rewrites the HTML can break core's active links;
+- check a header at every width between a phone and a wide screen, and move a breakpoint the content has outgrown;
 - measure performance honestly: production settings, a private window, three runs, lab data and field data;
 - find what makes a page jump, and stop it with `@media (scripting: enabled)`;
 - preload fonts from a hook, and read what a page downloads, and why;

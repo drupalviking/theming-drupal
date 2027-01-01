@@ -366,6 +366,7 @@ SHOTS = {
     "25": [
         ("before", "25-lightbox-forced-before", "core", "/galleries/pentlands-21-november", 1280, 560, False, None, ".album__link"),
         ("before", "25-cms-switcher-before", "cms", "/es", 1280, 80, False),
+        ("before", "25-cms-header-tablet-before", "cms", "/hikes", 820, 220, False),
         ("shift", "25-header-phone-nojs", "core", "/", 412, 420, False),
         ("shift", "25-header-phone", "core", "/", 412, 420, False),
         ("a11y", "25-reflow-320", "core", "/hikes/glencorse-reservoir-winter-loop", 320, 640, False),
@@ -373,6 +374,7 @@ SHOTS = {
         ("forced", "25-lightbox-forced", "core", "/galleries/pentlands-21-november", 1280, 560, False, None, ".album__link"),
         ("forced", "25-hikes-forced", "core", "/hikes", 1280, 800, False),
         ("cms", "25-cms-switcher", "cms", "/es", 1280, 80, False),
+        ("cms", "25-cms-header-tablet", "cms", "/hikes", 820, 220, False),
         ("cms", "25-cms-footer-phone", "cms", "/", 412, 700, False, "footer"),
     ],
     # The states, in

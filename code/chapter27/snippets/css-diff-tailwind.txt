@@ -26,9 +26,6 @@ $ python3 tools/audit/css-diff.py main-tailwind-4.1.css build/main.min.css
 - .m-0{margin:calc(var(--spacing)*0)}
 - .mb-0{margin-bottom:calc(var(--spacing)*0)}
 - .md\:mx-0{margin-inline:calc(var(--spacing)*0)}
-- .md\:p-0{padding:calc(var(--spacing)*0)}
-- .md\:pb-0{padding-bottom:calc(var(--spacing)*0)}
-- .md\:px-0{padding-inline:calc(var(--spacing)*0)}
 - .min-h-0{min-height:calc(var(--spacing)*0)}
 - .min-w-0{min-width:calc(var(--spacing)*0)}
 - .motion-safe\:group-hover\:scale-105:is(:where(.group):hover*){--tw-scale-x:105%;--tw-scale-y:105%;--tw-scale-z:105%;scale:var(--tw-scale-x)var(--tw-scale-y)}
@@ -48,6 +45,9 @@ $ python3 tools/audit/css-diff.py main-tailwind-4.1.css build/main.min.css
 - .py-1{padding-block:calc(var(--spacing)*1)}
 - .rounded-full{border-radius:3.40282e38px}
 - .views-exposed-form>*{margin-bottom:calc(var(--spacing)*0)}
+- .xl\:p-0{padding:calc(var(--spacing)*0)}
+- .xl\:pb-0{padding-bottom:calc(var(--spacing)*0)}
+- .xl\:px-0{padding-inline:calc(var(--spacing)*0)}
 - :-moz-focusring{outline:auto}
 - :is(.form-type-checkbox,.form-type-radio,.webform-type-checkbox.form-item,.webform-type-radio.form-item).description{margin-top:calc(var(--spacing)*0);flex-basis:100%;padding-inline-start:calc(var(--spacing)*7)}
 - :is(.form-type-checkbox,.form-type-radio,.webform-type-checkbox.form-item,.webform-type-radio.form-item)label{margin:calc(var(--spacing)*0);--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}
@@ -81,9 +81,6 @@ $ python3 tools/audit/css-diff.py main-tailwind-4.1.css build/main.min.css
 + .m-0{margin:0}
 + .mb-0{margin-bottom:0}
 + .md\:mx-0{margin-inline:0}
-+ .md\:p-0{padding:0}
-+ .md\:pb-0{padding-bottom:0}
-+ .md\:px-0{padding-inline:0}
 + .min-h-0{min-height:0}
 + .min-w-0{min-width:0}
 + .mt-0{margin-top:0}
@@ -101,6 +98,9 @@ $ python3 tools/audit/css-diff.py main-tailwind-4.1.css build/main.min.css
 + .py-1{padding-block:var(--spacing)}
 + .rounded-full{border-radius:2147483647px}
 + .views-exposed-form>*{margin-bottom:0}
++ .xl\:p-0{padding:0}
++ .xl\:pb-0{padding-bottom:0}
++ .xl\:px-0{padding-inline:0}
 + :-moz-focusring:where(:not(iframe)){outline:auto}
 + :is(.form-type-checkbox,.form-type-radio,.webform-type-checkbox.form-item,.webform-type-radio.form-item).description{flex-basis:100%;margin-top:0;padding-inline-start:calc(var(--spacing)*7)}
 + :is(.form-type-checkbox,.form-type-radio,.webform-type-checkbox.form-item,.webform-type-radio.form-item)label{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal);margin:0}
@@ -110,4 +110,4 @@ $ python3 tools/audit/css-diff.py main-tailwind-4.1.css build/main.min.css
 + html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system,BlinkMacSystemFont,"SegoeUI",Roboto,"HelveticaNeue","NotoSans",Arial,sans-serif,"AppleColorEmoji","SegoeUIEmoji","SegoeUISymbol","NotoColorEmoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}
 + label,.fieldset-legend{margin-bottom:var(--spacing);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);display:block}
 
-55 rules only in the old file, 55 only in the new one, 922 in both.
+55 rules only in the old file, 55 only in the new one, 926 in both.

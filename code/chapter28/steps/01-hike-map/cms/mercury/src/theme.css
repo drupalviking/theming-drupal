@@ -50,10 +50,11 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  /* Set navbar height for hero billboard overlay */
+  /* Set navbar height for hero billboard overlay. Lens & Trail: the taller
+     Navbar from 80rem, where its desktop menu starts (navbar.twig). */
   --navbar-height: calc(var(--spacing) * 15);
 
-  @media (min-width: 768px) {
+  @media (min-width: 80rem) {
     --navbar-height: calc(var(--spacing) * 18);
   }
 }
