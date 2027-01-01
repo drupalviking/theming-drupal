@@ -81,8 +81,9 @@
 }
 
 /* In the Navbar's phone menu the toggle is at the bottom of the screen, so
-   the choices open upwards. 48rem is Mercury's md breakpoint. */
-@media (width < 48rem) {
+   the choices open upwards. 80rem (xl) is where the Navbar's desktop menu
+   starts. */
+@media (width < 80rem) {
   .navbar--links .color-scheme-toggle__choices {
     inset-block-start: auto;
     inset-block-end: calc(100% + 0.5rem);

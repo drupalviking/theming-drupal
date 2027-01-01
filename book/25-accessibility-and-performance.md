@@ -68,7 +68,7 @@ We tried it on the core site by making the header sticky for a moment: two links
 
 Two checks cover readers who make the page bigger or roomier.
 
-**Reflow** (WCAG 1.4.10) asks that a page still works at 400% zoom without scrolling sideways. At 400%, a 1280-pixel window is 320 CSS pixels wide, so the check is the same as a 320-pixel window: zoom in with Ctrl or Cmd and +, or set the window's width in DevTools' device toolbar. Both sites pass, because they were built for phones from the start: the header folds into the Menu button, and everything else goes into one column.
+**Reflow** (WCAG 1.4.10) asks that a page still works at 400% zoom without scrolling sideways. At 400%, a 1280-pixel window is 320 CSS pixels wide, so the check is the same as a 320-pixel window: zoom in with Ctrl or Cmd and +, or set the window's width in DevTools' device toolbar. Both sites pass, because they were built for phones from the start: the header folds into the Menu button, and everything else goes into one column. But don't stop at the two ends. Drag the window slowly from a phone's width to a full screen's, or zoom in step by step: 125% of a 1280-pixel window is 1024 pixels, 150% is 853. Zooming passes through every width in between, and that's where the Drupal CMS site's header broke, as we'll see at the end of this half.
 
 ![The hike page on the core site, 320 pixels wide: the logo with the site's name on three lines, the search button and the Menu button, then the back link, the photo with its credit, the date and the title, all in one column](images/25-reflow-320.png)
 *Figure 25.1: The hike page at 320 pixels, as at 400% zoom: one column, nothing cut off.*
@@ -166,7 +166,7 @@ If something sounds wrong, open the accessibility tree for that element. The tre
 
 ## On the Drupal CMS site
 
-Four of the Drupal CMS site's problems were ours to fix, one was Drupal CMS's, and one we found by looking at the front page in Spanish.
+Four of the Drupal CMS site's problems were ours to fix and one was Drupal CMS's. Two more we found by looking: one on the front page in Spanish, and one in the header, at the widths between a phone and a wide screen.
 
 ### Two headings that were settings
 
@@ -375,6 +375,276 @@ It adds the same two things the filter would, and the filter, when it does run, 
 ![The same header after the fix: Español in dark semibold text, English in the green link color](images/25-cms-switcher.png)
 *Figure 25.8: After: Español is the current language, for the eye and for screen readers.*
 
+### The header between a phone and a wide screen
+
+Every check so far looked at the pages at two widths: a phone's and a 1280-pixel window's. Both were fine. Then, taking a screenshot of the Canvas editor, whose preview is narrower than the window, we saw the Drupal CMS site's header in pieces. Dragging the window narrower a little at a time showed it everywhere from 768 to 1,279 pixels: the menu's links wrapped, then broke in the middle of words, and at 820 pixels the search button covered **Español** and the color scheme toggle was pushed off the edge of the screen.
+
+![The Drupal CMS site's header at 820 pixels: the site's name on three lines, Find a hike and Join us each on two or three, the search button on top of the word Español, and the color scheme toggle cut off at the right edge](images/25-cms-header-tablet-before.png)
+*Figure 25.9: The header at 820 pixels, before: the row is full long before the window is.*
+
+This is a real accessibility problem, not only an ugly one. Someone who zooms a desktop browser to 150% gets exactly this width, so the menu they need most is the one that breaks. WCAG's **Resize text** (1.4.4) asks that text can grow to 200% without content or functions getting lost, and a hidden toggle is a function lost. axe found nothing, because nothing was missing from the HTML: every link had its name and its size. Whether one thing covers another is for a person to see.
+
+The cause goes back to the chapter on the header and the footer. Mercury's Navbar switches from the Menu button to the full row of links at Tailwind's `md` breakpoint, 48rem or 768 pixels. That's plenty for Mercury's demo, which has a few short links. It's not enough for ours: seven links, one with a dropdown, the language switcher, the color scheme toggle and the search. The whole row needs most of a 1280-pixel window, in English and more so in Spanish.
+
+There were three ways out. Fewer links, or shorter ones, would be a decision about the club's content, not the theme's. Smaller text would make the menu harder to read for the same people who zoom. So the theme should switch to the row where the row fits: at Tailwind's `xl`, 80rem or 1280 pixels. Below that, the Menu button and its panel work at any width, as they already did on a phone.
+
+In Mercury's Navbar, that means every `md:` class becomes `xl:`. Tailwind builds only the classes it finds in the theme's files, so the `xl:` versions appear in `build/main.min.css` after the next `npm run build`, and the `md:` versions that nothing uses any more go away:
+
+```diff
+--- components/navbar/navbar.twig (before)
++++ components/navbar/navbar.twig (after)
+@@ -1,11 +1,11 @@
+ {% set dropdown_menu =
+   html_cva(
+-    base: ['navbar--dropdown-menu', 'flex flex-col items-stretch justify-start gap-2 md:flex-row', 'max-h-full', 'overflow-auto md:overflow-visible'],
++    base: ['navbar--dropdown-menu', 'flex flex-col items-stretch justify-start gap-2 xl:flex-row', 'max-h-full', 'overflow-auto xl:overflow-visible'],
+     variants: {
+       menuAlign: {
+-        left: 'md:justify-start',
+-        center: 'md:justify-center',
+-        right: 'md:justify-end'
++        left: 'xl:justify-start',
++        center: 'xl:justify-center',
++        right: 'xl:justify-end'
+       }
+     }
+   )
+@@ -17,7 +17,10 @@
+   })
+ %}
+
+-<div class="navbar relative z-[500] container mx-auto flex justify-between p-2 px-4 md:py-4">
++{# Lens & Trail: the desktop menu from xl (80rem), not md (48rem). Our
++   menu, the languages, the toggle and the search don't fit in one row
++   until then: every md: in Mercury's Navbar is xl: here. #}
++<div class="navbar relative z-[500] container mx-auto flex justify-between p-2 px-4 xl:py-4">
+   <div class="navbar--logo self-center [&>div]:flex [&>div]:flex-col [&>div]:justify-center">
+     {% block logo %}
+       {{ include('@mercury/templates/block/block--system-branding-block.html.twig') }}
+@@ -25,19 +28,19 @@
+   </div>
+
+   <div
+-    class="navbar--menu fixed inset-0 top-[calc(var(--drupal-displace-offset-top,0px)+var(--gin-toolbar-height,0px)-var(--navbar-scroll-top,0px))] grid shrink-1 grow-1 grid-cols-[1fr] grid-rows-[auto_1fr_auto] flex-col items-stretch justify-start bg-background pb-8 md:static md:flex md:h-auto md:flex-row md:items-center md:bg-transparent md:pb-0"
++    class="navbar--menu fixed inset-0 top-[calc(var(--drupal-displace-offset-top,0px)+var(--gin-toolbar-height,0px)-var(--navbar-scroll-top,0px))] grid shrink-1 grow-1 grid-cols-[1fr] grid-rows-[auto_1fr_auto] flex-col items-stretch justify-start bg-background pb-8 xl:static xl:flex xl:h-auto xl:flex-row xl:items-center xl:bg-transparent xl:pb-0"
+   >
+     <div
+-      class="navbar--modal-top relative z-[500] col-span-1 col-start-1 row-span-1 row-start-1 container mx-auto flex w-full justify-between p-2 md:hidden"
++      class="navbar--modal-top relative z-[500] col-span-1 col-start-1 row-span-1 row-start-1 container mx-auto flex w-full justify-between p-2 xl:hidden"
+     >
+       <div
+-        class="navbar--modal-logo flex min-h-[44px] flex-1 flex-col items-start justify-center md:hidden [&>div]:flex [&>div]:flex-col [&>div]:justify-center"
++        class="navbar--modal-logo flex min-h-[44px] flex-1 flex-col items-start justify-center xl:hidden [&>div]:flex [&>div]:flex-col [&>div]:justify-center"
+       >
+         {{ block('logo') }}
+       </div>
+
+       <button
+-        class="navbar--hide-menu flex h-[44px] w-[44px] flex-0 cursor-pointer items-center justify-center p-2 md:hidden"
++        class="navbar--hide-menu flex h-[44px] w-[44px] flex-0 cursor-pointer items-center justify-center p-2 xl:hidden"
+         aria-label="{{ 'Hide menu'|t }}"
+       >
+         {{
+@@ -53,7 +56,7 @@
+     </div>
+
+     <div
+-      class="navbar--dropdown-menu-wrapper relative col-span-1 col-start-1 row-span-1 row-start-2 container mx-auto min-h-0 w-full flex-1 p-2 px-4 after:pointer-events-none after:absolute after:bottom-0 after:z-3 after:h-24 after:w-full after:bg-linear-to-b after:from-transparent after:to-background after:content-[''] md:p-0 md:after:content-none"
++      class="navbar--dropdown-menu-wrapper relative col-span-1 col-start-1 row-span-1 row-start-2 container mx-auto min-h-0 w-full flex-1 p-2 px-4 after:pointer-events-none after:absolute after:bottom-0 after:z-3 after:h-24 after:w-full after:bg-linear-to-b after:from-transparent after:to-background after:content-[''] xl:p-0 xl:after:content-none"
+     >
+       <div class="{{ dropdown_menu_classes }}">
+         {% block navigation %}
+@@ -63,7 +66,7 @@
+     </div>
+
+     <div
+-      class="navbar--links col-span-1 col-start-1 row-span-1 row-start-3 ml-auto flex w-full flex-initial shrink-0 grow-0 flex-row flex-wrap items-center justify-end gap-4 px-4 md:w-auto md:px-0"
++      class="navbar--links col-span-1 col-start-1 row-span-1 row-start-3 ml-auto flex w-full flex-initial shrink-0 grow-0 flex-row flex-wrap items-center justify-end gap-4 px-4 xl:w-auto xl:px-0"
+     >
+       {% block links %}
+         {{
+@@ -101,7 +104,7 @@
+     {% block tools %}{% endblock %}
+   </div>
+
+-  <div class="navbar--hamburger-container flex min-h-[44px] min-w-[44px] shrink-0 grow-0 items-center justify-center md:hidden">
++  <div class="navbar--hamburger-container flex min-h-[44px] min-w-[44px] shrink-0 grow-0 items-center justify-center xl:hidden">
+     <button class="navbar--hamburger flex items-center justify-center" aria-label="{{ 'Show menu'|t }}">
+       {{
+         include(
+```
+
+Mercury's script has the breakpoint too. It uses it to decide when the open panel follows the page as you scroll, so it has to agree with the classes:
+
+```diff
+--- components/navbar/navbar.js (before)
++++ components/navbar/navbar.js (after)
+@@ -43,7 +43,8 @@
+
+     // Keep up with scroll amount for mobile menu positioning.
+     const scrollHandler = this.measureScrollTop.bind(this);
+-    const desktopMQ = window.matchMedia("(min-width: 48rem)");
++    // Lens & Trail: the desktop menu from xl (80rem), as in navbar.twig.
++    const desktopMQ = window.matchMedia("(min-width: 80rem)");
+
+     // Attach on page load only if less than desktop width AND navbar is visible.
+     if (!desktopMQ.matches && this.el.getBoundingClientRect().bottom > 0) {
+```
+
+Four more files knew where the desktop menu started, and they all had to move with it: the Navbar's own CSS, our main menu's template from the chapter on the header, the dropdown and the Hikes panel from the chapter on menus (the small dropdown used to open from `md` and the panel from `lg`; now both open from `xl`, since below that the menu is in the panel), and the toggle's choices, which open upwards when the toggle is at the bottom of the phone menu. Mercury's `theme.css` also sets the Navbar's height for its billboard hero, and the taller height now starts at the same width.
+
+<details><summary>The other five files</summary>
+
+```diff
+--- components/navbar/navbar.tailwind.css (before)
++++ components/navbar/navbar.tailwind.css (after)
+@@ -8,22 +8,23 @@
+   }
+ }
+
+-/* Menu visibility toggle (controlled by JS) */
++/* Menu visibility toggle (controlled by JS). Lens & Trail: xl, not md, as
++   in navbar.twig. */
+ .navbar--menu:not(.navbar--menu--open) {
+-  @apply hidden md:flex;
++  @apply hidden xl:flex;
+ }
+
+ /* Child component styling that can't be moved to Twig */
+ .navbar--links .button.button {
+-  @apply mx-8 w-[calc(100%-var(--spacing)*16)] md:m-auto md:w-auto;
++  @apply mx-8 w-[calc(100%-var(--spacing)*16)] xl:m-auto xl:w-auto;
+ }
+
+ .navbar--dropdown-menu .dropdown-menu {
+-  @apply w-full md:w-auto;
++  @apply w-full xl:w-auto;
+ }
+
+ .navbar--dropdown-menu-wrapper > :last-child {
+-  @apply pb-24 md:pb-0;
++  @apply pb-24 xl:pb-0;
+ }
+
+ /* External region styling */
+@@ -37,7 +38,7 @@
+ .navbar--logo,
+ .navbar--modal-logo {
+   .branding {
+-    @apply h-8 md:h-10;
++    @apply h-8 xl:h-10;
+     svg,
+     img[src$=".svg"] {
+       @apply h-auto! max-h-full;
+```
+
+```diff
+--- templates/navigation/menu--extras--main.html.twig (before)
++++ templates/navigation/menu--extras--main.html.twig (after)
+@@ -34,7 +34,7 @@
+   {% import _self as menus %}
+   {% if items %}
+     {% if menu_level == 0 %}
+-      <ul class="main-menu flex flex-col gap-1 p-0 font-body md:w-auto md:flex-row" data-level="1">
++      <ul class="main-menu flex flex-col gap-1 p-0 font-body xl:w-auto xl:flex-row" data-level="1">
+     {% else %}
+       <ul class="main-menu__submenu">
+     {% endif %}
+@@ -52,7 +52,7 @@
+           item.in_active_trail ? 'main-menu__item--active-trail',
+           item.below or has_panel ? 'main-menu__item--has-dropdown',
+           has_panel ? 'main-menu__item--has-panel',
+-          menu_level == 0 ? 'flex flex-wrap items-center md:flex-nowrap md:relative text-base rounded-md',
++          menu_level == 0 ? 'flex flex-wrap items-center xl:flex-nowrap xl:relative text-base rounded-md',
+         ]
+       %}
+       <li{{ item.attributes.addClass(item_classes) }}>
+```
+
+```diff
+--- css/main-menu.css (before)
++++ css/main-menu.css (after)
+@@ -3,10 +3,10 @@
+  * The main menu's dropdown and the Hikes panel: the core theme's CSS, with
+  * Mercury's variable names and breakpoints. Plain CSS, like the search's.
+  *
+- * Mercury's md (48rem): the menu is a row in the Navbar, and Hikes opens a
+- * small dropdown with the links under it. Mercury's lg (64rem): the whole
+- * panel, as wide as the Navbar, under it. On a phone, in Mercury's menu
+- * panel, the dropdown opens in place, under Hikes.
++ * From xl (80rem), where our Navbar shows the desktop menu: the menu is a
++ * row, a dropdown opens under its item, and Hikes opens the whole panel, as
++ * wide as the Navbar, under it. Below that, in Mercury's menu panel, the
++ * dropdown opens in place, under Hikes.
+  */
+
+ .main-menu__toggle {
+@@ -76,7 +76,8 @@
+   display: none;
+ }
+
+-@media (min-width: 48rem) {
++@media (min-width: 80rem) {
++  /* A dropdown under its item. */
+   .main-menu__item:has(> .main-menu__toggle) > .main-menu__dropdown:not([hidden]) {
+     position: absolute;
+     z-index: 10;
+@@ -93,7 +94,7 @@
+
+ /* The Hikes panel, under the whole Navbar: the Navbar is Mercury's
+    positioned element, so the item and the menu's wrapper mustn't be one. */
+-@media (min-width: 64rem) {
++@media (min-width: 80rem) {
+   .navbar--dropdown-menu-wrapper:has(.main-menu__item--has-panel) {
+     position: static;
+   }
+```
+
+```diff
+--- components/color-scheme-toggle/color-scheme-toggle.css (before)
++++ components/color-scheme-toggle/color-scheme-toggle.css (after)
+@@ -81,8 +81,9 @@
+ }
+
+ /* In the Navbar's phone menu the toggle is at the bottom of the screen, so
+-   the choices open upwards. 48rem is Mercury's md breakpoint. */
+-@media (width < 48rem) {
++   the choices open upwards. 80rem (xl) is where the Navbar's desktop menu
++   starts. */
++@media (width < 80rem) {
+   .navbar--links .color-scheme-toggle__choices {
+     inset-block-start: auto;
+     inset-block-end: calc(100% + 0.5rem);
+```
+
+```diff
+--- src/theme.css (before)
++++ src/theme.css (after)
+@@ -50,10 +50,11 @@
+   --tracking-normal: 0em;
+   --spacing: 0.25rem;
+
+-  /* Set navbar height for hero billboard overlay */
++  /* Set navbar height for hero billboard overlay. Lens & Trail: the taller
++     Navbar from 80rem, where its desktop menu starts (navbar.twig). */
+   --navbar-height: calc(var(--spacing) * 15);
+
+-  @media (min-width: 768px) {
++  @media (min-width: 80rem) {
+     --navbar-height: calc(var(--spacing) * 18);
+   }
+ }
+```
+
+</details>
+
+![The same header at 820 pixels after the fix: the logo and the site's name on one line, then the search button and the Menu button, with the breadcrumb and the page's title below](images/25-cms-header-tablet.png)
+*Figure 25.10: After: at 820 pixels the header is the phone's, with the menu behind the Menu button.*
+
+To be sure, we checked every width from 360 to 1,440 pixels, 20 at a time, on the front page, the hikes list and a hike page, in English and Spanish: no link wraps, nothing sticks out of the window, and the row appears at 1,280. The core site's header passed the same check without a change: its row starts at 64rem, 1,024 pixels, the breakpoint our design gave the full menu, and its links fit there.
+
+> **Our own mistake, again.** This one was in the Drupal CMS theme from the chapter on the header until this one. We didn't see it because we always looked at the same two widths. A breakpoint belongs to the content, not to a device: when the menu grows, check where the row still fits, and move the breakpoint there. And when you inherit a theme's breakpoint, as we did Mercury's, it was chosen for somebody else's content.
+
 # Performance
 
 ## Measuring honestly
@@ -402,7 +672,7 @@ Then run Lighthouse in that private window: DevTools, the **Lighthouse** tab, **
 Here's the core site's hike page as Chapter 24 left it:
 
 ![Lighthouse's report for the core site's hike page: Performance 90, Accessibility 100, Best Practices 100, SEO 92, and the metrics First Contentful Paint 0.9 s, Largest Contentful Paint 1.4 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0.211 in orange, Speed Index 0.9 s](images/25-lighthouse-before.png)
-*Figure 25.9: Lighthouse on the core site's hike page, before. Everything is green but the layout shift.*
+*Figure 25.11: Lighthouse on the core site's hike page, before. Everything is green but the layout shift.*
 
 The page is fast: on an empty DDEV site, with nothing between the browser and the server, it would be strange if it weren't. The number that stands out is the layout shift, 0.211, twice the limit for "good". It was the same on every page of the core site, and zero on every page of the Drupal CMS site. (The report's last category, **Agentic Browsing**, is a newer one; we leave it for another day.)
 
@@ -433,10 +703,10 @@ new PerformanceObserver((list) => {
 It logs one large shift of `main` and the header's parts, as soon as the page has loaded. What changed was the header. On a phone, the core site's header folds the menu, the languages and the color scheme toggle into the **Menu** button's panel, a feature from the chapter on menus. Without JavaScript there's no button, so the header shows them all, as a row that wraps. That's on purpose, so the menu works without JavaScript. But the browser draws the page as soon as it has the HTML and the CSS, before the script runs, so every visitor first saw the tall header, and then the script added the button and the header folded up, and everything under it moved up 156 pixels.
 
 ![The core site's header on a phone without JavaScript: the logo and name, then Hikes, Albums, News, About and Join us on two rows, then English, Español and the search button, and the hero photo only starting below](images/25-header-phone-nojs.png)
-*Figure 25.10: The header before its script runs: 245 pixels tall.*
+*Figure 25.12: The header before its script runs: 245 pixels tall.*
 
 ![The same header with JavaScript: the logo and name, the search button and the Menu button on one row, and the hero photo right under it](images/25-header-phone.png)
-*Figure 25.11: The header after its script has run: 89 pixels tall.*
+*Figure 25.13: The header after its script has run: 89 pixels tall.*
 
 The CSS only folded the header once the script had marked it with `data-nav-panel`. What it needs to know is earlier than that: whether scripts will run at all. CSS can ask that directly, with the **`scripting`** media feature. `@media (scripting: enabled)` is true from the very first paint whenever JavaScript is on, before any script has run. It's Baseline widely available since June 2026. So the header folds from the start, and the script only adds the button:
 
@@ -480,7 +750,7 @@ The CSS only folded the header once the script had marked it with `data-nav-pane
 We kept the old rule too. A browser that doesn't know the `scripting` feature ignores the new block, and then the old rule does what it always did, with the jump. There's one trade-off to know about: if JavaScript is on but the script fails to load, the menu is now folded away and there's no button to open it. On the club's site the script is part of the theme's own aggregated file, so that's as unlikely as the CSS failing to load, but it's the kind of choice you should make on purpose, not by accident.
 
 ![Lighthouse's report for the hike page after the fix: Performance 100, Accessibility 100, and Cumulative Layout Shift 0.003 in green](images/25-lighthouse-after.png)
-*Figure 25.12: After: the layout shift is 0.003, and the score 100.*
+*Figure 25.14: After: the layout shift is 0.003, and the score 100.*
 
 > **Fixing one thing moves the next.** With the header short from the start, the album page's first photo now fits in the first screen of a phone, so Lighthouse named it the album's largest paint, where before it was the page's title. The photo is lazy-loaded, as Drupal loads all images below the first screen, and Lighthouse suggests loading it eagerly. We didn't. Making only the first photos of an album eager would mean telling each photo's media template where it is in the album, and adding that to its cache keys, so the same photo isn't cached eager and shown that way in every album. And the album's LCP is 1.3 seconds, well inside "good". A suggestion from Lighthouse is a suggestion: weigh what it costs against what it saves.
 
@@ -663,6 +933,7 @@ You can now:
 - fix a heading or a pager heading in settings, before reaching for the theme;
 - meet WCAG 2.2's target size with a minimum height, and recognize a problem that belongs in another project's issue queue;
 - mark the current language in the switcher from a preprocess function, and know why a module that rewrites the HTML can break core's active links;
+- check a header at every width between a phone and a wide screen, and move a breakpoint the content has outgrown;
 - measure performance honestly: production settings, a private window, three runs, lab data and field data;
 - find what makes a page jump, and stop it with `@media (scripting: enabled)`;
 - preload fonts from a hook, and read what a page downloads, and why;

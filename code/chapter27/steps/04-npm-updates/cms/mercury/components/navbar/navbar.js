@@ -43,7 +43,8 @@ class Navbar extends ComponentInstance {
 
     // Keep up with scroll amount for mobile menu positioning.
     const scrollHandler = this.measureScrollTop.bind(this);
-    const desktopMQ = window.matchMedia("(min-width: 48rem)");
+    // Lens & Trail: the desktop menu from xl (80rem), as in navbar.twig.
+    const desktopMQ = window.matchMedia("(min-width: 80rem)");
 
     // Attach on page load only if less than desktop width AND navbar is visible.
     if (!desktopMQ.matches && this.el.getBoundingClientRect().bottom > 0) {

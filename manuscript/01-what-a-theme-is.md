@@ -100,8 +100,6 @@ And on the Drupal CMS site, the club's editors build pages themselves, in **Canv
 
 *Figure 1.12: A page in Canvas, built from the theme's components (Chapters 22 and 28).*
 
-%% Author: Figure 1.12's preview shows the header bug found on 2027-01-01 (the Drupal CMS menu squeezed between 780 and 1,260 pixels). Retake after it's fixed: tools/screenshots.py 01 tour. %%
-
 That's a lot of theme, and it won't all make sense yet. The rest of this chapter, and the next three, are about how to get there without making a mess on the way.
 
 ## The principles we keep

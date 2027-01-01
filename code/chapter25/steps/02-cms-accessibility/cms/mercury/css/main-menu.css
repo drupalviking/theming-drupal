@@ -3,10 +3,10 @@
  * The main menu's dropdown and the Hikes panel: the core theme's CSS, with
  * Mercury's variable names and breakpoints. Plain CSS, like the search's.
  *
- * Mercury's md (48rem): the menu is a row in the Navbar, and Hikes opens a
- * small dropdown with the links under it. Mercury's lg (64rem): the whole
- * panel, as wide as the Navbar, under it. On a phone, in Mercury's menu
- * panel, the dropdown opens in place, under Hikes.
+ * From xl (80rem), where our Navbar shows the desktop menu: the menu is a
+ * row, a dropdown opens under its item, and Hikes opens the whole panel, as
+ * wide as the Navbar, under it. Below that, in Mercury's menu panel, the
+ * dropdown opens in place, under Hikes.
  */
 
 .main-menu__toggle {
@@ -76,7 +76,8 @@
   display: none;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 80rem) {
+  /* A dropdown under its item. */
   .main-menu__item:has(> .main-menu__toggle) > .main-menu__dropdown:not([hidden]) {
     position: absolute;
     z-index: 10;
@@ -93,7 +94,7 @@
 
 /* The Hikes panel, under the whole Navbar: the Navbar is Mercury's
    positioned element, so the item and the menu's wrapper mustn't be one. */
-@media (min-width: 64rem) {
+@media (min-width: 80rem) {
   .navbar--dropdown-menu-wrapper:has(.main-menu__item--has-panel) {
     position: static;
   }
