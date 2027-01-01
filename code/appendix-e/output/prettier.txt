@@ -1,0 +1,6 @@
+$ prettier --check broken.css broken.js ../js/src/main.js
+Checking formatting...
+[warn] broken.css
+[warn] broken.js
+[warn] ../js/src/main.js
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.

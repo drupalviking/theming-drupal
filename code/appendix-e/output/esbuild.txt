@@ -1,0 +1,5 @@
+$ esbuild src/main.js --bundle --minify --format=iife --outfile=build/esbuild/main.js
+
+  build/esbuild/main.js  247b 
+
+⚡ Done in 4ms

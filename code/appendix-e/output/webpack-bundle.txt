@@ -1,0 +1,2 @@
+examples/js/build/webpack/main.js (260 bytes):
+!function(){"use strict";document.querySelectorAll("[data-km]").forEach(t=>{t.textContent=function(t,e){return new Intl.NumberFormat(e,{style:"unit",unit:"kilometer",maximumFractionDigits:1}).format(t)}(Number(t.dataset.km),document.documentElement.lang)})}();

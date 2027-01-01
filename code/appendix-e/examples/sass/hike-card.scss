@@ -1,0 +1,21 @@
+@use "sass:color";
+@use "tokens";
+
+// A mixin: a piece of CSS with a name, written out wherever it's included.
+@mixin card-border($color) {
+  border: 1px solid color.scale($color, $alpha: -60%);
+  border-radius: tokens.$radius;
+}
+
+.hike-card {
+  @include card-border(tokens.$accent);
+  padding: tokens.$space;
+
+  .hike-card__title {
+    color: tokens.$accent;
+  }
+
+  &:hover {
+    border-color: tokens.$accent;
+  }
+}

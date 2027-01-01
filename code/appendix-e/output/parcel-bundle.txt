@@ -1,0 +1,2 @@
+examples/js/build/parcel/main.js (221 bytes):
+document.querySelectorAll("[data-km]").forEach(t=>{var e,m;e=Number(t.dataset.km),m=document.documentElement.lang,t.textContent=new Intl.NumberFormat(m,{style:"unit",unit:"kilometer",maximumFractionDigits:1}).format(e)});

@@ -1,0 +1,11 @@
+$ npm install
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: vite@8.4.6
+npm error Found: sass@2.3.0
+npm error node_modules/sass
+npm error   dev sass@"2.3.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peerOptional sass@"^1.70.0" from vite@8.4.6

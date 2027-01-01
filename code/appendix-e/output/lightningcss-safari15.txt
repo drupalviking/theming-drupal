@@ -1,0 +1,18 @@
+$ lightningcss --targets safari 15 examples/css/hike-card.css
+.hike-card {
+  --card-accent: var(--lightningcss-light, #1f6f5c) var(--lightningcss-dark, #7fd1b9);
+  border: 1px solid oklch(from var(--card-accent) l c h / 40%);
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+.hike-card .hike-card__title {
+  color: var(--card-accent);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hike-card:hover {
+  border-color: var(--card-accent);
+}
+

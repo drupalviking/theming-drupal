@@ -1,0 +1,5 @@
+$ webpack --config webpack.config.js
+asset main.js 260 bytes [emitted] [minimized] (name: main)
+orphan modules 376 bytes [orphan] 1 module
+./src/main.js + 1 modules 603 bytes [built] [code generated]
+webpack 5.114.5 compiled successfully in 155 ms

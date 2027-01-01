@@ -1,0 +1,9 @@
+$ parcel build src/main.js --dist-dir build/parcel --no-source-maps --no-cache
+🚨 Build failed.
+
+Error: Undefined dialect json specified
+
+  Error: Undefined dialect json specified
+      at LRParser.parseDialect 
+  (node_modules/@lezer/lr/dist/index.cjs:1888:27)
+  ...
