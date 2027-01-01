@@ -1552,7 +1552,7 @@ Then **Review changes**, and publish.
 ![The page template in Canvas, with the Layers panel open: Mercury theme page template, with Content holding Page content and Albums from this hike, Header holding the Navbar with Site branding, Main navigation, the Language switcher, the search form and the Color scheme toggle, and Footer holding the Footer with Site branding and Text in Branding & Social, and Heading, Text and Button in Call to action. The preview shows the new header and footer, with Join the club and its How to join button, around a striped Page content placeholder](images/15-cms-page-template.png)
 *Figure 15.12: The page template, with the header and the footer filled in*
 
-One thing works differently from **Block layout**: a block in Canvas has no **Translate** tab. The page template's texts are translated with Canvas Translate, as the first book did for the footer in its Chapter 18, and the new license line needs the same. (On a site built with this book's `tools/setup.sh`, the whole footer is English on the Spanish pages: the first book's export can't bring Canvas Translate's translations along yet.)
+One thing works differently from **Block layout**: a block in Canvas has no **Translate** tab. The page template's texts are translated with Canvas Translate, as the first book did for the footer in its Chapter 18, and the new license line needs the same.
 
 ### Mercury's templates
 

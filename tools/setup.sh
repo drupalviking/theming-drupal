@@ -22,15 +22,15 @@
 #   2. `drush site:install --existing-config`: Drupal installed with Book 1's
 #      configuration (the same site UUID, modules, content types, views...);
 #   3. `drush recipe`: Book 1's content (hikes, albums, photos, menus...),
-#      then Book 1's after-import.php for what an import can't bring;
+#      then Book 1's after-import.php for what an import can't bring
+#      (Focal Point's crops, the Canvas templates' Spanish translations);
 #   4. a DDEV snapshot called `start`: the site as Book 1 leaves it.
 #
 # Book 1 builds the club on both sites, so both have the hikes, albums, lists
 # and About page. What Book 1's export leaves out: the API keys of its AI
-# chapters (its AI Search server and index come disabled), and the Spanish
-# translation of the Drupal CMS site's page template (Canvas Translate's
-# translations can't be imported yet), so that site's header and footer are in
-# English on its Spanish pages.
+# chapters (its AI Search server and index come disabled). The Spanish
+# translations of the Drupal CMS site's Canvas templates can't be imported with
+# the configuration, so after-import.php puts them back.
 #
 # Which version of Book 1: data/book1.yml pins a commit of Book 1's repository,
 # so a change in Book 1 never changes this book's sites by surprise. To move to
@@ -44,6 +44,11 @@
 #   BOOK1_REF=WORKTREE  use Book 1's working copy, not the pinned commit
 #                       (to test an export before it's committed)
 #   BASE=/some/folder   make the sites somewhere else
+#   SUFFIX=-test        add this to the DDEV project names (the folders keep
+#                       their names), to build a second pair of sites next to
+#                       the first: BASE=/some/folder SUFFIX=-test tools/setup.sh,
+#                       then BASE=/some/folder for tools/use-step.sh and
+#                       tools/replay.sh too
 #
 # An existing site is left alone: delete it first to rebuild it
 # (ddev delete -O <name>, then remove the folder). Log in with admin / 12345.
@@ -128,8 +133,14 @@ build_site() {
   rm -rf "$export"
 
   cd "$dir"
-  # Book 1's DDEV settings (PHP version, database...), under this project's name.
-  replace_in .ddev/config.yaml "s/^name: .*/name: $project/"
+  # Book 1's DDEV settings (PHP version, database...), under this project's
+  # name. Without a name: line, DDEV names a project after its folder.
+  if grep -q "^name:" .ddev/config.yaml; then
+    replace_in .ddev/config.yaml "s/^name: .*/name: $project${SUFFIX:-}/"
+  else
+    printf 'name: %s\n' "$project${SUFFIX:-}" | cat - .ddev/config.yaml > .ddev/config.yaml.tmp
+    mv .ddev/config.yaml.tmp .ddev/config.yaml
+  fi
   ddev start
   ddev composer install --no-interaction
 
@@ -171,7 +182,7 @@ SETTINGS
   ddev drush cache:rebuild
   ddev snapshot --name=start
   cd "$REPO"
-  echo "Ready: $(ddev describe "$project" -j | sed -n 's/.*"primary_url": *"\([^"]*\)".*/\1/p' | head -1) (admin / 12345; DDEV snapshot 'start' is Book 1's final state)"
+  echo "Ready: $(ddev describe "$project${SUFFIX:-}" -j | sed -n 's/.*"primary_url": *"\([^"]*\)".*/\1/p' | head -1) (admin / 12345; DDEV snapshot 'start' is Book 1's final state)"
 }
 
 case "${1:-both}" in
