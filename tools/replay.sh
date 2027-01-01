@@ -118,6 +118,13 @@ echo "== image:flush --all (core, cms)"
 (cd "$CMS" && ddev drush image:flush --all -q)
 
 if chapter 05; then
+  # Chapter 1's "before" figures: the sites as the first book leaves them, in
+  # Olivero and Drupal CMS's own Mercury. A copy of ours left on disk by an
+  # earlier replay would take Mercury's place (Chapter 6 removes it too).
+  if [[ -n "${SHOTS:-}" ]]; then
+    rm -rf "$CMS/web/themes/custom/mercury"; (cd "$CMS" && ddev drush cr -q)
+  fi
+  shot 01 before
   shot 05 olivero appearance
   step 05 01; shot 05 installed
   php core 05 blocks.php; shot 05 bare blocks   # the moves come after Figure 5.3
@@ -314,6 +321,8 @@ if chapter 28; then
   done
   # All the chapter's figures are taken on step 02.
   shot 28 fields hike dark routes cms
+  # Chapter 1's tour of the finished themes.
+  shot 01 tour dark
   # Chapter 2's figure: the sister club's subtheme beside the club's theme,
   # on the finished theme (it installs the subtheme and restores the site).
   if [[ -n "${SHOTS:-}" ]]; then "$PYTHON" tools/oneoff_chapter02_figure.py; fi

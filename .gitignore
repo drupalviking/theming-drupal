@@ -16,3 +16,6 @@ slides/build/
 
 # Core and theme releases downloaded by tools/audit/overrides.py.
 tools/audit/.cache/
+
+# The PDF and the pages it is made from (tools/pdf.py, tools/cover.py --all).
+build/

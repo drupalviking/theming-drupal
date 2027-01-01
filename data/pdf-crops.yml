@@ -1,0 +1,12 @@
+# How tools/pdf.py cuts the screenshots that are too tall for a PDF page. Only
+# the PDF uses this: the images in manuscript/images/ and book/ stay whole.
+#
+# Each piece is [left, top, right, bottom], in the screenshot's own pixels.
+#   rows:     the pieces go below each other, with a dashed line where something
+#             was left out
+#   columns:  the pieces go next to each other, read from left to right
+#
+# When a screenshot is retaken and its size changes, tools/pdf.py stops and asks
+# for its crop to be checked: correct the pieces and the size.
+
+{}
