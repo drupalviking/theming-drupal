@@ -631,7 +631,7 @@ You can now:
 
 - Penpot's help: [Design Tokens](https://help.penpot.app/user-guide/design-tokens/), [Exporting layers](https://help.penpot.app/user-guide/export-import/exporting-layers/) and [Export/Import Penpot files](https://help.penpot.app/user-guide/export-import/export-import-files/).
 - Penpot's [Self-hosting Guide](https://help.penpot.app/technical-guide/getting-started/), for running Penpot on your own server with Docker.
-- [Penpot's MCP server](https://help.penpot.app/mcp/), which lets an AI assistant read and draw in a Penpot file. We drew most of the club's other wireframes with it, with the same tokens and components as the ones in this chapter.
+- [Penpot's MCP server](https://help.penpot.app/mcp/), which lets an AI assistant read and draw in a Penpot file. We drew most of the club's other wireframes through it with Claude, Anthropic's AI assistant, using the same tokens and components as the ones in this chapter.
 - The W3C Design Tokens Community Group's [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/), the format `tokens.json` follows, and [designtokens.org](https://www.designtokens.org) for the tools that read it.
 - [Style Tiles](https://styletil.es/), on style tiles and why they help.
 - Figma's help: [Guide to variables in Figma](https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma) and [Modes for variables](https://help.figma.com/hc/en-us/articles/15343816063383), which covers importing and exporting them.
