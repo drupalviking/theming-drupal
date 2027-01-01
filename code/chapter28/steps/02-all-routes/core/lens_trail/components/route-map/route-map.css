@@ -1,0 +1,224 @@
+/**
+ * @file
+ * The route map: the notice before it's shown, then the map, with the
+ * club's colors on Leaflet's controls, markers and lines.
+ *
+ * Leaflet's own stylesheet goes in the vendor layer, the first one (see
+ * route-map.js and css/layers.css), so everything here wins over it without
+ * a fight over specificity.
+ */
+@layer components {
+  /* The component is its own container: the map is 4:3 where it's
+     narrow, 16:9 where it's wide, wherever it's placed. */
+  .route-map {
+    container-type: inline-size;
+  }
+
+  /* The frame around the notice and the map. It has no display rule of its
+     own, so its hidden attribute works (a display rule would win over it). */
+  .route-map__frame {
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .route-map__notice,
+  .route-map__map {
+    aspect-ratio: 4 / 3;
+
+    @container (inline-size > 40rem) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* Before the map: the same box, with the notice in the middle. */
+  .route-map__notice {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    text-align: center;
+    background: var(--color-tint);
+    color: var(--color-on-tint);
+
+    p {
+      margin: 0;
+      max-inline-size: 40ch;
+    }
+  }
+
+  /* OpenStreetMap's tiles are light in both color schemes, so everything
+     drawn on them (the routes, the markers, the buttons, the popups) takes
+     the light scheme's colors: light-dark() in the tokens picks by the
+     element's color-scheme. The frame around the map follows the page. */
+  .route-map__map {
+    color-scheme: light;
+    font: inherit;
+
+    /* The theme's focus ring, drawn inside: outside, the box's
+       overflow: hidden would cut it off. */
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--border-focus));
+    }
+
+    /* The reset keeps images and SVG inside their box: the map's tiles and
+       its drawing layer have to be exactly their own size. */
+    :is(img, svg) {
+      max-inline-size: none;
+    }
+  }
+
+  /* Leaflet's zoom buttons and credit, in the club's colors. */
+  .route-map .leaflet-bar {
+    border: var(--border-thin) solid var(--color-border);
+    box-shadow: none;
+
+    a {
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    a:hover {
+      background: var(--color-tint);
+    }
+
+    /* Above its neighbour, so the whole ring shows. */
+    a:focus-visible {
+      outline-offset: calc(-1 * var(--border-focus));
+      position: relative;
+    }
+  }
+
+  .route-map .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    color: var(--color-text);
+    font-size: var(--font-size-step--1);
+
+    a {
+      color: var(--color-action);
+    }
+  }
+
+  .route-map .leaflet-popup-content-wrapper,
+  .route-map .leaflet-popup-tip {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .route-map .leaflet-popup-content {
+    font: inherit;
+
+    a {
+      color: var(--color-action);
+    }
+
+    /* Several hikes from the same starting point. */
+    ul {
+      display: grid;
+      gap: var(--space-2xs);
+      margin: 0;
+      padding-inline-start: 1.25em;
+    }
+  }
+
+  /* The marker: the club's pin, with a ring in the page's color so it stands
+     out on any tile. */
+  .route-map__marker {
+    background: none;
+    border: 0;
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+
+    path {
+      fill: var(--color-action);
+      stroke: var(--color-surface);
+      stroke-width: 2;
+    }
+
+    circle {
+      fill: var(--color-on-action);
+    }
+  }
+
+  /* The routes, on the map and in the list's keys. Each has its own color
+     and its own dashes, so two routes are told apart by more than color. On
+     a hike's page there's one, in the first style. */
+  .route-map__line {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-opacity: 0.9;
+  }
+
+  .route-map__line--1 { stroke: var(--color-action); }
+  .route-map__line--2 { stroke: var(--color-accent-text); stroke-dasharray: 12 8; }
+  .route-map__line--3 { stroke: var(--color-error); stroke-dasharray: 2 9; }
+  .route-map__line--4 { stroke: var(--color-text); stroke-dasharray: 16 6 2 6; }
+  .route-map__line--5 { stroke: var(--color-on-tint); stroke-dasharray: 6 6; }
+  .route-map__line--6 { stroke: var(--color-muted); stroke-dasharray: 20 10; }
+
+  /* Picking one route out: the others fade, the picked one is drawn wider
+     (and on top, route-map.js). */
+  .route-map--picking .route-map__map .route-map__line:not(.is-picked) {
+    stroke-opacity: 0.45;
+  }
+
+  .route-map__map .route-map__line.is-picked {
+    stroke-width: 8;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .route-map__map .route-map__line {
+      transition: stroke-opacity 0.2s, stroke-width 0.2s;
+    }
+  }
+
+  /* The list under the map: a key, the hike, and its date and distance. */
+  .route-map__list {
+    display: grid;
+    gap: var(--space-xs);
+    margin: var(--space-m) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route-map__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-s);
+    align-items: baseline;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-medium);
+
+    &:hover,
+    &:focus-within {
+      background: var(--color-tint);
+    }
+  }
+
+  /* The key is a small piece of the map: light, as the tiles are, so its
+     line has exactly the colors of the line on the map. */
+  .route-map__key {
+    grid-row: span 2;
+    align-self: center;
+    inline-size: 3rem;
+    block-size: auto;
+    color-scheme: light;
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+
+  .route-map__meta {
+    grid-column: 2;
+    color: var(--color-muted);
+    font-size: var(--font-size-step--1);
+  }
+}

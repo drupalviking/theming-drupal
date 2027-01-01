@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * The page Drupal shows while the site is in maintenance mode.
+ *
+ * Starterkit's copy had two h1 elements (the site name and the title) and a
+ * logo whose alt text said "Home". Here the site name is a link, as in the
+ * header, and the page is a Photo story, as the 404 page is: "Back soon" as
+ * the kicker, the title as the only h1, and the message from Maintenance
+ * mode's settings (page.content) as the text.
+ *
+ * The photo is a file in the theme, not a media item: this page has no
+ * fields, and while the site is being updated, the less it asks of Drupal,
+ * the better. The static error page uses the same files.
+ *
+ * No regions but content: Drupal doesn't place blocks on this page.
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessMaintenancePage()
+ */
+#}
+{{ attach_library('lens_trail/maintenance') }}
+{% set photos = base_path ~ directory ~ '/images/maintenance/' %}
+<div class="layout-container">
+  <header class="site-header">
+    <div class="site-width site-header__inner">
+      {% if site_name %}
+        <div class="site-branding">
+          <a href="{{ front_page }}" rel="home" class="site-branding__link">
+            {% if logo %}
+              <img src="{{ logo }}" alt="" width="48" height="48" class="site-branding__logo">
+            {% endif %}
+            <span class="site-branding__name">{{ site_name }}</span>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="site-width maintenance">
+    <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+    {% embed 'lens_trail:photo-story' with {
+      heading: title,
+      heading_level: 1,
+      kicker: 'Back soon'|t,
+      text: page.content,
+      photos: photos,
+    } only %}
+      {% block photo %}
+        {% embed 'lens_trail:photo' with {
+          photographer: 'Bops92',
+          license: 'CC BY-SA 4.0',
+          source: 'https://commons.wikimedia.org/wiki/File:Pentland_hills_winter.jpg',
+          credit: 'below',
+          photos: photos,
+        } only %}
+          {% block image %}
+            {# The same sizes as the 404 page's photo, from the Story
+               responsive image style. #}
+            <img src="{{ photos }}pentland-hills-winter-960.avif"
+              srcset="{{ photos }}pentland-hills-winter-480.avif 480w, {{ photos }}pentland-hills-winter-960.avif 960w"
+              sizes="(min-width: 80rem) 37rem, (min-width: 43rem) calc(50vw - 3rem), calc(100vw - 3rem)"
+              width="960" height="640"
+              alt="{{ 'A stream running through a snowy valley in the Pentland Hills'|t }}">
+          {% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  </main>
+</div>
