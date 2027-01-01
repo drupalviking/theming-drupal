@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * An elevation profile: the height along the route as a filled line, the
+ * highest and lowest heights at the side, and a caption that says it in
+ * words. The SVG is a picture of the caption, so screen readers get the
+ * caption once, as the figure's name, and the SVG is hidden from them.
+ */
+#}
+{% set caption = 'From @low m to @high m above the sea, about @climb m of climbing over @distance km.'|t({
+  '@low': low|round,
+  '@high': high|round,
+  '@climb': climb|round(-1),
+  '@distance': distance|number_format(1),
+}) %}
+<figure{{ attributes.addClass('elevation-profile') }}>
+  <div class="elevation-profile__chart">
+    <span class="elevation-profile__high" aria-hidden="true">{{ high|round }} m</span>
+    <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <polygon class="elevation-profile__area" points="0,150 {{ points }} 600,150"/>
+      <polyline class="elevation-profile__line" points="{{ points }}" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="elevation-profile__low" aria-hidden="true">{{ low|round }} m</span>
+  </div>
+  <figcaption class="elevation-profile__caption">
+    <strong>{{ 'Elevation'|t }}:</strong> {{ caption }}
+  </figcaption>
+</figure>

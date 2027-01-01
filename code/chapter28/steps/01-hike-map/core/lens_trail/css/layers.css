@@ -1,0 +1,9 @@
+/*
+ * The order of the theme's cascade layers. The first time a layer's name
+ * appears decides its place, so this file has to be the first of ours to load.
+ * A later layer wins over an earlier one.
+ *
+ * vendor is for other people's CSS that the theme loads itself, such as
+ * Leaflet's (Chapter 28): first, so every rule of ours wins over it.
+ */
+@layer vendor, reset, tokens, base, layout, components, utilities, print;

@@ -1058,3 +1058,281 @@ Your site's repository may live on GitLab, or on a server of your own. The job i
 Why not run the screenshot comparison in the same job? `visual-diff.py` needs a running site with the club's content, and building one in a job means a database, the files and a web server on every run. It's possible, and big projects do it, but for a club's site it's more to maintain than it saves. The visual diff stays in the routine, run by hand on the test site when the weekly job has told you there's something to update.
 
 We tested both commands on the core site's theme and on our Mercury: with the versions above, both found nothing and exited with 0. With `CORE_CHECKED` set to 11.3.0, the core command listed the changed templates with their diffs, and exited with 1. GitHub emails a failed scheduled run to the person who last changed its schedule, so make that change yourself.
+
+## Chapter 28, exercise 5: an elevation profile
+
+A hike's length says how far; its heights say how hard. The GPX files already have a height for every point (the `<ele>` in each track point), so a profile needs no new data, only a way to draw it.
+
+The first decision is where to draw it. The route map draws in the browser, after a click, because its tiles come from another site. A profile has none of that: everything it needs is in the club's own GPX file. So we draw it on the server, as an SVG in the page. That gives us the exercise's two conditions for free: it works without JavaScript, and it's on paper, where a hike leader will be glad of it. It also sends nothing anywhere, so it needs no notice.
+
+The second decision is what a profile is for someone who can't see it. A chart is a complex image, in the W3C's words: a short alternative isn't enough, and the page should say what the chart shows. Ours has a caption in words, "From 182 m to 571 m above the sea, about 590 m of climbing over 11.4 km", and the SVG is hidden from screen readers, so they hear the caption once, as the figure's text.
+
+The answer is in `code/chapter28/snippets/elevation-profile/`, as files to add to step 02's core theme. The component's definition takes what the template draws:
+
+`components/elevation-profile/elevation-profile.component.yml` ([source](../code/chapter28/snippets/elevation-profile/components/elevation-profile/elevation-profile.component.yml))
+
+```yaml
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Elevation profile
+description: How high a route goes along its length, drawn as an SVG on the server, with a caption that says the same in words. Works without JavaScript and on paper.
+group: Lens & Trail
+status: experimental
+props:
+  type: object
+  required:
+    - points
+    - distance
+    - low
+    - high
+    - climb
+  properties:
+    points:
+      type: string
+      title: Points
+      description: The profile as "x,y" pairs in a 600 by 150 box, x along the route and y down from the highest point.
+    distance:
+      type: number
+      title: Distance
+      description: The route's length in kilometers.
+    low:
+      type: number
+      title: Lowest point
+      description: In meters above the sea.
+    high:
+      type: number
+      title: Highest point
+      description: In meters above the sea.
+    climb:
+      type: number
+      title: Climbing
+      description: The meters of climbing along the whole route.
+libraryOverrides:
+  dependencies:
+    - lens_trail/base
+```
+
+The template:
+
+`components/elevation-profile/elevation-profile.twig` ([source](../code/chapter28/snippets/elevation-profile/components/elevation-profile/elevation-profile.twig))
+
+```twig
+{#
+/**
+ * @file
+ * An elevation profile: the height along the route as a filled line, the
+ * highest and lowest heights at the side, and a caption that says it in
+ * words. The SVG is a picture of the caption, so screen readers get the
+ * caption once, as the figure's name, and the SVG is hidden from them.
+ */
+#}
+{% set caption = 'From @low m to @high m above the sea, about @climb m of climbing over @distance km.'|t({
+  '@low': low|round,
+  '@high': high|round,
+  '@climb': climb|round(-1),
+  '@distance': distance|number_format(1),
+}) %}
+<figure{{ attributes.addClass('elevation-profile') }}>
+  <div class="elevation-profile__chart">
+    <span class="elevation-profile__high" aria-hidden="true">{{ high|round }} m</span>
+    <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <polygon class="elevation-profile__area" points="0,150 {{ points }} 600,150"/>
+      <polyline class="elevation-profile__line" points="{{ points }}" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="elevation-profile__low" aria-hidden="true">{{ low|round }} m</span>
+  </div>
+  <figcaption class="elevation-profile__caption">
+    <strong>{{ 'Elevation'|t }}:</strong> {{ caption }}
+  </figcaption>
+</figure>
+```
+
+The SVG's `viewBox` is 600 by 150 and `preserveAspectRatio="none"` stretches it to whatever width it gets, so the profile always fills the column. Stretching would make the line thicker and thinner with it, and `vector-effect="non-scaling-stroke"` keeps it two pixels wide. The filled area under the line is a polygon with the same points, closed along the bottom. The highest and lowest heights are written at the side, in text, so they stay sharp and the right size.
+
+`components/elevation-profile/elevation-profile.css` ([source](../code/chapter28/snippets/elevation-profile/components/elevation-profile/elevation-profile.css))
+
+```css
+/**
+ * @file
+ * The elevation profile: the page's colors, not the map's, since it's drawn
+ * on the page. The chart stretches to the width it gets; the line keeps its
+ * thickness (vector-effect in the template).
+ */
+@layer components {
+  .elevation-profile {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+
+  .elevation-profile__chart {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-xs);
+
+    svg {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      inline-size: 100%;
+      block-size: 8rem;
+    }
+  }
+
+  .elevation-profile__high,
+  .elevation-profile__low {
+    grid-column: 1;
+    color: var(--color-muted);
+    font-size: var(--font-size-step--1);
+    text-align: end;
+  }
+
+  .elevation-profile__low {
+    align-self: end;
+  }
+
+  .elevation-profile__area {
+    fill: var(--color-tint);
+  }
+
+  .elevation-profile__line {
+    fill: none;
+    stroke: var(--color-action);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .elevation-profile__caption {
+    font-size: var(--font-size-step--1);
+  }
+}
+```
+
+The profile is on the page, not on the map, so it takes the page's colors, in both color schemes, with no `color-scheme` trick.
+
+The numbers come from the GPX file, in `hikeMap()`, which already has the file:
+
+```diff
+--- src/Hook/LensTrailHooks.php (before)
++++ src/Hook/LensTrailHooks.php (after)
+@@ -314,8 +314,78 @@
+         'url' => $map['route']['gpx'],
+         'size' => ByteSizeMarkup::create($file->getSize()),
+       ];
++      $map['profile'] = $this->elevationProfile($file->getFileUri());
+     }
+     return $map;
++  }
++
++  /**
++   * An elevation profile from a GPX file's heights (<ele>), for the
++   * elevation-profile component (Chapter 28, exercise 5): the points in a
++   * 600 by 150 box, the length, the lowest and highest points and the
++   * climbing. NULL if the file has no heights.
++   *
++   * Climbing counts a rise once it's more than 5 meters above the last low
++   * point: GPS and elevation data wobble by a meter or two, and adding up
++   * every wobble would double the figure.
++   */
++  protected function elevationProfile(string $uri): ?array {
++    $gpx = @simplexml_load_file($uri);
++    if (!$gpx) {
++      return NULL;
++    }
++    $gpx->registerXPathNamespace('g', 'http://www.topografix.com/GPX/1/1');
++    $samples = [];
++    $distance = 0.0;
++    $previous = NULL;
++    foreach ($gpx->xpath('//g:trkpt[g:ele]') as $point) {
++      $here = [(float) $point['lat'], (float) $point['lon']];
++      if ($previous) {
++        $distance += $this->kilometers($previous, $here);
++      }
++      $samples[] = [$distance, (float) $point->ele];
++      $previous = $here;
++    }
++    if (count($samples) < 2 || $distance <= 0) {
++      return NULL;
++    }
++    $heights = array_column($samples, 1);
++    $low = min($heights);
++    $high = max($heights);
++    $climb = 0.0;
++    $base = $heights[0];
++    foreach ($heights as $height) {
++      if ($height < $base) {
++        $base = $height;
++      }
++      elseif ($height - $base > 5) {
++        $climb += $height - $base;
++        $base = $height;
++      }
++    }
++    // A flat route would divide by zero: give it a 10 meter range.
++    $range = max($high - $low, 10);
++    $points = array_map(fn (array $sample) => sprintf('%.1f,%.1f',
++      $sample[0] / $distance * 600,
++      150 - ($sample[1] - $low) / $range * 140,
++    ), $samples);
++    return [
++      'points' => implode(' ', $points),
++      'distance' => round($distance, 1),
++      'low' => $low,
++      'high' => $high,
++      'climb' => $climb,
++    ];
++  }
++
++  /**
++   * The distance between two points on the Earth, in kilometers (the
++   * haversine formula; the Earth as a ball, which is close enough for a walk).
++   */
++  protected function kilometers(array $from, array $to): float {
++    [$lat1, $lon1, $lat2, $lon2] = array_map('deg2rad', [...$from, ...$to]);
++    $a = sin(($lat2 - $lat1) / 2) ** 2 + cos($lat1) * cos($lat2) * sin(($lon2 - $lon1) / 2) ** 2;
++    return 6371 * 2 * asin(sqrt($a));
+   }
+
+   /**
+```
+
+`elevationProfile()` reads the file with PHP's SimpleXML, which understands Drupal's `public://` addresses, as every PHP file function does. GPX has a namespace, so the XPath query registers it first. For each point it adds up the distance from the previous one, with the haversine formula in `kilometers()`: the distance between two points on a ball the size of the Earth, close enough for a walk. Then the points are scaled into the 600 by 150 box, x along the distance and y down from the highest point, with 10 pixels to spare at the top.
+
+The climbing is the one figure that needs care. Adding up every rise from one point to the next gives a number far too big, because heights from GPS and from elevation data wobble by a meter or two between neighbouring points. So a rise only counts once it's more than 5 meters above the last low point. For Turnhouse Hill that gives about 590 meters. (This is also why the chapter left the Elevation gain field empty: a number from a noisy file is an estimate, and the caption says "about".)
+
+The template prints the profile under the map:
+
+```diff
+--- templates/content/node--hike--full.html.twig (before)
++++ templates/content/node--hike--full.html.twig (after)
+@@ -55,6 +55,12 @@
+         label: 'Map of the route'|t,
+         routes: [route],
+       }, with_context = false) }}
++      {# The height along the route (Chapter 28, exercise 5): drawn on the
++         server, so it needs no JavaScript, tells no one about the visitor,
++         and is on paper too. #}
++      {% if profile %}
++        {{ include('lens_trail:elevation-profile', profile, with_context = false) }}
++      {% endif %}
+     </section>
+   {% endif %}
+
+```
+
+and the Spanish strings go at the end of `translations/es.po`:
+
+`translations/es.po` ([source](../code/chapter28/snippets/elevation-profile/es.po))
+
+```
+
+# Chapter 28, exercise 5: the elevation profile (elevation-profile.twig).
+msgid "Elevation"
+msgstr "Altitud"
+
+msgid "From @low m to @high m above the sea, about @climb m of climbing over @distance km."
+msgstr "De @low m a @high m sobre el nivel del mar, unos @climb m de subida en @distance km."
+```
+
+We tested it on the core site with step 02 and these files: the captions for the six hikes, the profile in light and dark mode, at 360 pixels wide (the chart narrows, the caption wraps), in print, and in Spanish ("De 182 m a 571 m sobre el nivel del mar, unos 590 m de subida en 11.4 km"). The distance in the caption is measured from the file, so it can differ a little from the Distance field, which is what the club says: 11.4 against 11.5 for Turnhouse Hill.
+
+For the Drupal CMS site, the component goes into Mercury's `components/` with Mercury's names for the tokens, as the route map did in the chapter, and `elevationProfile()` and `kilometers()` into `ThemeHooks`.

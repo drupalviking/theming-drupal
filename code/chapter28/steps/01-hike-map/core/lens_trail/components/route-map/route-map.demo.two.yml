@@ -1,0 +1,15 @@
+name: Two routes
+description: Two routes from the same car park, each in its own color and dash pattern, as on the All our routes page.
+props:
+  label: Map of two routes
+  routes:
+    - title: Turnhouse Hill and Carnethy Hill
+      url: /hikes/turnhouse-hill
+      gpx: /sites/default/files/routes/turnhouse-carnethy.gpx
+      lat: 55.85494
+      lon: -3.22666
+    - title: Pentland Hills ridge
+      url: ''
+      gpx: /sites/default/files/routes/pentland-ridge.gpx
+      lat: 55.85494
+      lon: -3.22666

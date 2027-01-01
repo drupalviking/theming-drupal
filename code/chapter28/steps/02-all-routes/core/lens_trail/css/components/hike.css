@@ -1,0 +1,69 @@
+/**
+ * @file
+ * A hike's own page: the date and the title under the photo, the key facts
+ * as boxes, two to a row, and the description.
+ */
+@layer components {
+  .hike {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .hike__header {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .hike__date {
+    color: var(--color-muted);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .hike__title {
+    margin: 0;
+  }
+
+  .hike__leader {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  /* Two columns, even on a phone: the four facts are short, and all of them
+     fit on the first screen. */
+  .hike__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    margin: 0;
+  }
+
+  .hike__facts .fact {
+    padding: var(--space-xs) var(--space-s);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+
+  .hike__description > * {
+    max-inline-size: var(--size-content);
+  }
+
+  /* Getting there and the route (Chapter 28): the heading, the Directions
+     button and the GPX link side by side while they fit, and the map under
+     them. */
+  .hike__route {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .hike__route-heading {
+    margin: 0;
+  }
+
+  .hike__route-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+}

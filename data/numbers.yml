@@ -198,3 +198,26 @@ numbers:
     value: '1.25.6'
     label: 'DDEV, the version Appendix C built and replayed the test sites with (2026-12-31). No fetch: it says what we used, not the newest; check the newest at publication'
     source: https://github.com/ddev/ddev/releases
+
+  geofield_version:
+    value: '10.3.7'
+    label: 'Geofield, the version Chapter 28 uses (allows ^10.3 || ^11 || ^12, no patch needed; checked 2027-01-01)'
+    source: https://www.drupal.org/project/geofield
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/geofield.json
+      path: packages.drupal/geofield.*.version
+      stable: true
+
+  leaflet_module_version:
+    value: '10.4.15'
+    label: 'Leaflet (the Drupal module), the version Chapter 28 uses (allows Drupal 12, no patch needed; checked 2027-01-01)'
+    source: https://www.drupal.org/project/leaflet
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/leaflet.json
+      path: packages.drupal/leaflet.*.version
+      stable: true
+
+  leaflet_library_version:
+    value: '1.9.4'
+    label: 'Leaflet, the JavaScript library the Leaflet module bundles in js/leaflet (checked 2027-01-01). Chapter 28'
+    source: https://leafletjs.com/download.html

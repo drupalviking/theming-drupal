@@ -1,0 +1,51 @@
+/**
+ * @file
+ * The Quote component. Drupal attaches it wherever the quote is used.
+ */
+@layer components {
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    max-inline-size: 48rem;
+    /* The bar: as wide as the focus outline, in the accent color. It's
+       decoration, so it needs no contrast; the text carries the meaning. */
+    border-inline-start: var(--border-focus) solid var(--color-accent);
+    padding-inline-start: var(--space-m);
+  }
+
+  .quote__text {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-step-2);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.3;
+
+    & p {
+      margin: 0;
+
+      /* Quotation marks from CSS, in the quote's language: “…” in English,
+         „…“ in German, «…» in Spanish (base.css). Which marks is the quotes
+         property's job, and it's left alone here: its default, auto, lets
+         the browser choose by language. The marks are part of the quote's
+         look, not its text: a screen reader reads the blockquote as a quote
+         already. */
+      &::before {
+        content: open-quote;
+      }
+
+      &::after {
+        content: close-quote;
+      }
+    }
+  }
+
+  .quote__by {
+    color: var(--color-muted);
+  }
+
+  .quote__name {
+    font-weight: var(--font-weight-semibold);
+  }
+}

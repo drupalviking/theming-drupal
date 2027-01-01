@@ -1,0 +1,51 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Route map
+description: A map of one or more hikes, each with its starting point and its route, from OpenStreetMap. Nothing is loaded until the visitor asks for the map, because the map's tiles come from OpenStreetMap's servers. The core theme's component, with Mercury's button.
+group: Lens & Trail
+status: stable
+props:
+  type: object
+  required:
+    - label
+    - routes
+  properties:
+    label:
+      type: string
+      title: Label
+      description: What the map shows, for screen readers, such as "Map of the route".
+      examples:
+        - Map of the route
+    routes:
+      type: array
+      title: Routes
+      description: The hikes to draw. Each has a title, its starting point (lat and lon), and optionally its page (url), its GPX file (gpx) and a line about it for the list under the map (meta), such as its date and distance. The list shows when there's more than one route.
+      items:
+        type: object
+        required:
+          - title
+          - lat
+          - lon
+        properties:
+          title:
+            type: string
+          url:
+            type: string
+            format: uri-reference
+          gpx:
+            type: string
+            format: uri-reference
+          meta:
+            type: string
+          lat:
+            type: number
+          lon:
+            type: number
+      examples:
+        - - title: Turnhouse Hill and Carnethy Hill
+            lat: 55.85494
+            lon: -3.22666
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

@@ -1,0 +1,223 @@
+# Spanish translation of the Lens & Trail theme on Drupal CMS (Mercury).
+#
+# Every text the theme itself puts on a page or in a form: Mercury's own and
+# the ones this book added. Drupal imports it because mercury.info.yml names
+# this file ('interface translation server pattern'). Texts that belong to the
+# site (block titles, Canvas pages, view labels, content) aren't here.
+msgid ""
+msgstr ""
+"Project-Id-Version: mercury\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# The page and the header.
+msgid "Skip to main content"
+msgstr "Pasar al contenido principal"
+
+msgid "Printed from @url"
+msgstr "Impreso desde @url"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Show menu"
+msgstr "Mostrar el menú"
+
+msgid "Hide menu"
+msgstr "Ocultar el menú"
+
+msgid "More in @title"
+msgstr "Más en @title"
+
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+msgid "Close message"
+msgstr "Cerrar el mensaje"
+
+# Mercury's navbar examples (its Canvas defaults).
+msgid "Button"
+msgstr "Botón"
+
+msgid "Another"
+msgstr "Otro"
+
+# The color scheme toggle and the theme's settings.
+msgid "Color scheme"
+msgstr "Esquema de colores"
+
+msgctxt "Color scheme"
+msgid "Light"
+msgstr "Claro"
+
+msgctxt "Color scheme"
+msgid "Dark"
+msgstr "Oscuro"
+
+msgctxt "Color scheme"
+msgid "Site default"
+msgstr "Predeterminado del sitio"
+
+msgid "See <code>@path</code> to learn how to customize Mercury's fonts, colors, and components."
+msgstr "Consulta <code>@path</code> para saber cómo personalizar las fuentes, los colores y los componentes de Mercury."
+
+# The hero and the slider.
+msgid "Next hike"
+msgstr "Próxima excursión"
+
+msgid "See the hike"
+msgstr "Ver la excursión"
+
+msgid "Newest album"
+msgstr "Álbum más reciente"
+
+msgid "See the photos"
+msgstr "Ver las fotos"
+
+msgid "carousel"
+msgstr "carrusel"
+
+msgid "slide"
+msgstr "diapositiva"
+
+msgid "@number of @total"
+msgstr "@number de @total"
+
+msgid "Slide @number of @total"
+msgstr "Diapositiva @number de @total"
+
+msgid "Pause the slides"
+msgstr "Pausar las diapositivas"
+
+msgid "Play the slides"
+msgstr "Reanudar las diapositivas"
+
+msgid "Previous slide"
+msgstr "Diapositiva anterior"
+
+msgid "Next slide"
+msgstr "Diapositiva siguiente"
+
+# Photos, albums and the lightbox.
+msgid "Photo:"
+msgstr "Foto:"
+
+msgid "1 photo"
+msgid_plural "@count photos"
+msgstr[0] "1 foto"
+msgstr[1] "@count fotos"
+
+msgid "Photo viewer"
+msgstr "Visor de fotos"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Previous photo"
+msgstr "Foto anterior"
+
+msgid "Next photo"
+msgstr "Foto siguiente"
+
+msgid "@current of @total"
+msgstr "@current de @total"
+
+# Hikes.
+msgid "Led by @name"
+msgstr "Guía: @name"
+
+msgid "About @time on foot"
+msgstr "Alrededor de @time a pie"
+
+msgid "Hikes by month"
+msgstr "Excursiones por mes"
+
+msgid "Easy"
+msgstr "Fácil"
+
+msgid "Moderate"
+msgstr "Moderada"
+
+msgid "Hard"
+msgstr "Difícil"
+
+# The pager.
+msgid "Pagination"
+msgstr "Paginación"
+
+msgid "Page"
+msgstr "Página"
+
+msgid "First page"
+msgstr "Primera página"
+
+msgid "Go to first page"
+msgstr "Ir a la primera página"
+
+msgid "Previous page"
+msgstr "Página anterior"
+
+msgid "Go to previous page"
+msgstr "Ir a la página anterior"
+
+msgid "Next page"
+msgstr "Página siguiente"
+
+msgid "Go to next page"
+msgstr "Ir a la página siguiente"
+
+msgid "Last page"
+msgstr "Última página"
+
+msgid "Go to last page"
+msgstr "Ir a la última página"
+
+# The error and maintenance pages.
+msgid "Error @code"
+msgstr "Error @code"
+
+msgid "Back soon"
+msgstr "Volvemos pronto"
+
+msgid "A stream running through a snowy valley in the Pentland Hills"
+msgstr "Un arroyo que atraviesa un valle nevado en las Pentland Hills"
+# Chapter 28: the route on a hike's page (node--hike--full.html.twig) and the
+# Route map component (route-map.twig).
+msgid "Getting there and the route"
+msgstr "Cómo llegar y la ruta"
+
+msgid "Directions"
+msgstr "Cómo llegar"
+
+msgid "Download the route (GPX, @size)"
+msgstr "Descargar la ruta (GPX, @size)"
+
+msgid "Map of the route"
+msgstr "Mapa de la ruta"
+
+msgid "The map comes from OpenStreetMap. Showing it sends your address on the internet (your IP address) to their servers."
+msgstr "El mapa viene de OpenStreetMap. Al mostrarlo, tu dirección en internet (tu dirección IP) llega a sus servidores."
+
+msgid "Show the map"
+msgstr "Mostrar el mapa"
+
+msgid "Zoom in"
+msgstr "Acercar"
+
+msgid "Zoom out"
+msgstr "Alejar"
+
+msgid "Start: @title"
+msgstr "Salida: @title"
+
+msgid "OpenStreetMap contributors"
+msgstr "colaboradores de OpenStreetMap"

@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * The route map. Without JavaScript the frame stays hidden: a button that
+ * does nothing is worse than no button, and the page's links (Directions, the
+ * GPX file) work without it. route-map.js shows the frame, and the map once
+ * the visitor asks for it.
+ */
+#}
+<div{{ attributes.addClass('route-map') }}
+  data-routes="{{ routes|json_encode }}"
+  data-zoom-in="{{ 'Zoom in'|t }}"
+  data-zoom-out="{{ 'Zoom out'|t }}"
+  data-start="{{ 'Start: @title'|t({'@title': '@title'}) }}"
+  data-credit="{{ 'OpenStreetMap contributors'|t }}">
+  <div class="route-map__frame" hidden>
+    <div class="route-map__notice">
+      <p>{{ 'The map comes from OpenStreetMap. Showing it sends your address on the internet (your IP address) to their servers.'|t }}</p>
+      <button type="button" class="button route-map__show">{{ 'Show the map'|t }}</button>
+    </div>
+    <div class="route-map__map" role="region" aria-label="{{ label }}" hidden></div>
+  </div>
+</div>

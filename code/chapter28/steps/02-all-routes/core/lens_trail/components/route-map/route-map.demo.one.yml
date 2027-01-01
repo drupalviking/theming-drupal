@@ -1,0 +1,10 @@
+name: One route
+description: As on a hike's page. Click Show the map; the route files come from the site's public files, so the demo works only on a site where Chapter 28's script has run.
+props:
+  label: Map of the route
+  routes:
+    - title: Glencorse Reservoir winter loop
+      url: /hikes/glencorse-reservoir-winter-loop
+      gpx: /sites/default/files/routes/glencorse-reservoir.gpx
+      lat: 55.85494
+      lon: -3.22666

@@ -28,7 +28,8 @@ What the build does:
         One top-level YAML entry, with the comment lines directly above it.
         key=name,regions gives several entries in one listing.
     <!-- include: <path> function=preprocessNode -->
-        One PHP method or function, with its docblock and attributes.
+        One PHP method or function (or a JavaScript function, async too),
+        with its docblock and attributes.
     <!-- include: <path> lines=12-20 -->
         Only these lines of the file. Line numbers move when the file
         changes, so prefer key= and function= where they fit.
@@ -168,7 +169,7 @@ def extract_python_function(lines: list[str], name: str, path: Path) -> list[str
 def extract_function(lines: list[str], name: str, path: Path) -> list[str]:
     if path.suffix == ".py":
         return extract_python_function(lines, name, path)
-    signature = re.compile(rf"^(\s*)(?:(?:public|protected|private|static|final|abstract)\s+)*function\s+{re.escape(name)}\s*\(")
+    signature = re.compile(rf"^(\s*)(?:(?:public|protected|private|static|final|abstract|async)\s+)*function\s+{re.escape(name)}\s*\(")
     for index, line in enumerate(lines):
         match = signature.match(line)
         if not match:

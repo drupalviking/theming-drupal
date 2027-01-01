@@ -379,6 +379,28 @@ SHOTS = {
     ],
     # upgrade: Upgrade Status installed and the themes analyzed, as Chapter
     # 26 left the sites; mercury: after step 03 and CVA uninstalled.
+    # 28: all on step 02 (tools/use-step.sh 28 02), which has step 01 in it.
+    # "clicks" opens the map; "hover:" points at a hike in the list.
+    "28": [
+        ("fields", "28-hike-edit-fields", "core", "/node/14/edit", 1280, 800, True, "#edit-field-starting-point-wrapper"),
+        ("hike", "28-hike-route-notice", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts"),
+        ("hike", "28-hike-route-map", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show"]),
+        ("dark", "28-hike-route-map-dark", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show"]),
+        ("hike", "28-hike-route-phone", "core", "/hikes/glencorse-reservoir-winter-loop", 360, 740, False, ".hike__facts", [".route-map__show"]),
+        ("hike", "28-hike-route-popup", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show", ".route-map__marker"]),
+        ("hike", "28-hike-route-print", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 900, False, ".hike__facts"),
+        ("hike", "28-hike-route-nojs", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 600, False, ".hike__facts"),
+        ("hike", "28-hike-route-forced", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show"]),
+        ("routes", "28-hikes-link", "core", "/hikes", 1280, 600, False),
+        ("routes", "28-all-routes", "core", "/hikes/map", 1280, 1400, False, None, [".route-map__show"]),
+        ("routes", "28-all-routes-picked", "core", "/hikes/map", 1280, 1400, False, None, [".route-map__show", "hover::nth-match(.route-map__item, 4)"]),
+        ("routes", "28-all-routes-popup", "core", "/es/excursiones/mapa", 1280, 1000, False, None, [".route-map__show", ":nth-match(.route-map__marker, 2)"]),
+        ("dark", "28-all-routes-dark", "core", "/hikes/map", 1280, 1400, False, None, [".route-map__show"]),
+        ("routes", "28-all-routes-phone", "core", "/hikes/map", 360, 740, False, ".route-map__list"),
+        ("cms", "28-cms-hike-route-map", "cms", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show"]),
+        ("cms", "28-cms-all-routes", "cms", "/hikes/map", 1280, 1400, False, None, [".route-map__show", "hover::nth-match(.route-map__item, 4)"]),
+        ("cms", "28-cms-canvas-editor", "cms", "/canvas/editor/canvas_page/4", 1440, 900, True),
+    ],
     "27": [
         ("upgrade", "27-upgrade-status-cms", "cms", "/admin/reports/upgrade-status", 1280, 720, True),
         ("upgrade", "27-upgrade-status-mercury-before", "cms", "/admin/reports/upgrade-status/project/mercury", 1280, 900, True),
@@ -438,6 +460,10 @@ def main(chapter, tag=None):
             if clicks:
                 page.evaluate("document.querySelectorAll('form').forEach(f => f.noValidate = true)")
             for selector in clicks:
+                if selector.startswith("hover:"):
+                    page.locator(selector[6:]).first.hover()
+                    page.wait_for_timeout(600)
+                    continue
                 if selector.startswith("type:"):
                     field, value = selector[5:].split("=", 1)
                     page.locator(field).first.press_sequentially(value, delay=150)

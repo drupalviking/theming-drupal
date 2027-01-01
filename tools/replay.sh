@@ -2,7 +2,7 @@
 # Put every chapter's steps and site building on freshly built test sites, in
 # the book's order, with a DDEV snapshot at the end of each chapter.
 #
-# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 26 (the default)
+# Usage: tools/replay.sh [from] [to]    e.g. tools/replay.sh 05 28 (the default)
 #        SHOTS=1 tools/replay.sh        the same, retaking the screenshots on the way
 #        DEMOS=0 tools/replay.sh        without checking the styleguide's demos
 #
@@ -29,7 +29,7 @@ BASE=${BASE:-$(dirname "$REPO")}
 CORE=$BASE/lens-and-trail-theme
 CMS=$BASE/lens-and-trail-cms-theme
 FROM=$((10#${1:-05}))
-TO=$((10#${2:-27}))
+TO=$((10#${2:-28}))
 
 step() { echo "== use-step $1 $2"; tools/use-step.sh "$1" "$2"; }
 
@@ -296,5 +296,24 @@ if chapter 27; then
   # Appendix D: the finished theme, plus the error row on the Colors page.
   # Its figures only; the snapshots stay Chapter 27's.
   if [[ -n "${SHOTS:-}" ]]; then step d 01; demos; shot d explorer clicks sections dark cms; fi
+fi
+if chapter 28; then
+  # Geofield and Leaflet (Composer needs the network), and the Starting point
+  # and Route fields, filled in for the six hikes.
+  sh_script both 28 01-map-fields.sh
+  step 28 01
+  for dir in "$CORE" "$CMS"; do
+    (cd "$dir" && ddev drush locale:check -q && ddev drush locale:update -q)
+  done
+  # All our routes: a Page display on core, a block on a Canvas page on
+  # Drupal CMS (the cms script runs 02-all-routes.php, then the page).
+  php core 28 02-all-routes.php; sh_script cms 28 02-cms-all-routes.sh
+  step 28 02
+  for dir in "$CORE" "$CMS"; do
+    (cd "$dir" && ddev drush locale:check -q && ddev drush locale:update -q)
+  done
+  # All the chapter's figures are taken on step 02.
+  shot 28 fields hike dark routes cms
+  snap ch28
 fi
 echo "Done: chapters $FROM to $TO."

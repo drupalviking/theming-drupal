@@ -1,0 +1,37 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Elevation profile
+description: How high a route goes along its length, drawn as an SVG on the server, with a caption that says the same in words. Works without JavaScript and on paper.
+group: Lens & Trail
+status: experimental
+props:
+  type: object
+  required:
+    - points
+    - distance
+    - low
+    - high
+    - climb
+  properties:
+    points:
+      type: string
+      title: Points
+      description: The profile as "x,y" pairs in a 600 by 150 box, x along the route and y down from the highest point.
+    distance:
+      type: number
+      title: Distance
+      description: The route's length in kilometers.
+    low:
+      type: number
+      title: Lowest point
+      description: In meters above the sea.
+    high:
+      type: number
+      title: Highest point
+      description: In meters above the sea.
+    climb:
+      type: number
+      title: Climbing
+      description: The meters of climbing along the whole route.
+libraryOverrides:
+  dependencies:
+    - lens_trail/base

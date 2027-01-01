@@ -2,7 +2,7 @@
 
 A theme is never finished. The club's sites will run for years, and in those years Drupal gets a new minor version every six months, Mercury gets new releases, Tailwind and the other npm packages move on, and Node.js gets a new long-term version every year. None of that asks the theme first. Some of it fixes things for us, some of it changes things under us, and a little of it would break the sites if nobody looked.
 
-This last chapter is about looking, regularly, without it taking a week each time. It's the counterpart of a rule we've followed since we generated the first theme: override as little as possible, because every file a theme copies is a file that no longer gets the fixes of the original. Here we find out what that rule saved us, and what it still costs.
+This chapter is about looking, regularly, without it taking a week each time. It's the counterpart of a rule we've followed since we generated the first theme: override as little as possible, because every file a theme copies is a file that no longer gets the fixes of the original. Here we find out what that rule saved us, and what it still costs.
 
 We start with how Drupal changes and where it tells you. Then we take stock of everything the core site's theme copied: we compare the originals as they were then with what core has now, go through the copies that could go, and check with screenshots that removing them changed nothing. Then we look for deprecated code, with the Upgrade Status module and with a small script of our own, because Upgrade Status doesn't see everything. On the Drupal CMS site the work is bigger: our theme is a copy of Mercury, and Mercury has had a release since we copied it. We merge it, update the npm packages one at a time, and check what stands between the site and Drupal 12. Last, a short section on the other way a theme breaks: when the site changes under it.
 
@@ -349,6 +349,8 @@ Put together, keeping the club's themes up to date is a short list:
 - **Every October**: a look at Node's new long-term version.
 
 Most months, the answer will be the one this chapter got for core: nothing to do. Knowing that is worth the half hour.
+
+The next chapter, the last, goes back to building: the map on the hike page that the design promised, and a page with all the club's routes.
 
 ## Summary
 
