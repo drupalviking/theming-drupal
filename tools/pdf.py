@@ -55,7 +55,7 @@ CROPS_FILE = ROOT / "data" / "pdf-crops.yml"
 FONTS = [str(ROOT / "cover" / "fonts")]
 
 TITLE = "Theming Drupal"
-SUBTITLE = "Themes for Drupal core and Drupal CMS, from Starterkit to Mercury"
+SUBTITLE = "Building Themes with Single Directory Components"
 AUTHOR = "Hilmar Kári Hallbjörnsson"
 REPOSITORY = "https://github.com/drupalviking/theming-drupal"
 # Where readers get the PDF and the book's files.

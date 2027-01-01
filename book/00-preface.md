@@ -90,7 +90,7 @@ Every chapter ends with a **summary** of what you can now do, a set of **exercis
 
 The themes you build are in this book's files, one complete, working copy of each theme after every step of every chapter. The text shows you what changes, usually as a diff, and you can type it in yourself or put a step on your sites with one command. Chapter 1 explains how that works, and Appendix C explains the scripts that build and reset the sites.
 
-You'll find the files at <https://github.com/drupalviking/drupal-open-university-books>, together with the newest version of this book and the rest of the series. On that page, select **Code** › **Download ZIP** to get everything at once.
+You'll find the files in this book's repository, <https://github.com/drupalviking/theming-drupal>: on that page, select **Code** › **Download ZIP** to get everything at once, or clone it with Git, as Appendix C does. The newest version of this book, with the rest of the series, is at <https://github.com/drupalviking/drupal-open-university-books>.
 
 ## Conventions used
 
