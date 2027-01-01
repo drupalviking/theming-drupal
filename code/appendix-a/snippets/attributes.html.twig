@@ -1,0 +1,10 @@
+{% set attributes = create_attribute({class: ['hike', 'hike--upcoming'], id: 'hike-7'}) %}
+<article{{ attributes }}>
+<article{{ attributes.addClass('hike--easy', ['has-route', 'has-photo']) }}>
+<article{{ attributes.removeClass('hike--upcoming').setAttribute('data-distance', 9) }}>
+<article{{ attributes.removeAttribute('id') }}>
+{{ attributes.hasClass('has-route') ? 'It has the class has-route.' }}
+{{ attributes.hasAttribute('data-distance') ? 'It has data-distance.' }}
+<article{{ attributes|without('class') }}>
+<article{{ attributes.addClass('extra').setAttribute('hidden', true) }}>
+{{ attributes.class|join(' ') }}

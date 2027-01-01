@@ -1,0 +1,16 @@
+3 hikes, 30 km in all
+Arthur&#039;s Seat by night and Glencorse Reservoir winter loop
+Arthur&#039;s Seat by night
+GLENCORSE RESERVOIR WINTER LOOP
+0 1 2
+Pentland Hills ridge / Arthur&#039;s Seat by night
+[16, 5] [9]
+Pentland Hills Ridge
+Arthur&#039;s Seat (251 m)
+The ridge is 16 km long
+11.5 1,234.5 -3 3
+Bring a torch
+Arthur&#039;s Seat…
+16 January 2027
+{&quot;title&quot;:&quot;Arthur&#039;s Seat&quot;,&quot;distance&quot;:5}
+pentlands%20reservoir

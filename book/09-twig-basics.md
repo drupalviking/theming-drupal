@@ -345,7 +345,7 @@ So treat `|raw` as a warning sign. If the value could have come from a person, e
 
 ## What Drupal adds to Twig
 
-Twig itself comes with its own filters and functions: `length`, `date`, `join`, `first`, and many more, listed in [Twig's documentation](https://twig.symfony.com/doc/3.x/). On top of those, Drupal adds 25. This is the whole list from Drupal 12, so you can recognize them when you meet them. We've used several already.
+Twig itself comes with its own filters and functions: `length`, `date`, `join`, `first`, and many more, listed in [Twig's documentation](https://twig.symfony.com/doc/3.x/). On top of those, Drupal's own Twig extension adds 25. This is its whole list from Drupal 12, so you can recognize them when you meet them. We've used several already. A few more come from elsewhere in core: `icon()`, two functions the component system uses, and, since Drupal 11.4, Twig's HTML extension with `html_cva()`. Appendix A has them all, with examples.
 
 | Filter | What it does |
 |---|---|

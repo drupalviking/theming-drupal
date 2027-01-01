@@ -1,0 +1,79 @@
+78 templates
+
+tags (20)
+   224  set
+   134  if
+   134  endif
+    44  block
+    44  endblock
+    22  elseif
+    21  else
+    19  include
+    16  for
+    16  endfor
+     7  endset
+     7  embed
+     7  endembed
+     4  import
+     2  extends
+     2  macro
+     2  endmacro
+     1  trans
+     1  plural
+     1  endtrans
+
+filters (20)
+    82  default                twig
+    62  t                      drupal
+    16  join                   twig
+    12  without                drupal
+    10  render                 drupal
+     6  date                   twig
+     6  format_date            drupal
+     4  merge                  twig
+     4  length                 twig
+     4  trim                   twig
+     4  clean_class            drupal
+     3  filter                 twig
+     2  clean_unique_id        drupal
+     2  json_encode            twig
+     2  striptags              twig
+     1  add_class              drupal
+     1  raw                    twig
+     1  safe_join              drupal
+     1  first                  twig
+     1  clean_id               drupal
+
+functions (12)
+    46  html_cva               html-extra
+    41  include                twig
+    18  attach_library         drupal
+     7  block                  twig
+     3  path                   drupal
+     3  url                    drupal
+     3  constant               twig
+     2  create_attribute       drupal
+     2  menu_links             other
+     1  icon                   drupal
+     1  file_url               drupal
+     1  link                   drupal
+
+Drupal additions no template uses (18)
+  filter    add_suggestion
+  filter    data_uri
+  filter    drupal_escape
+  filter    e
+  filter    escape
+  filter    html_attr_merge
+  filter    html_attr_type
+  filter    placeholder
+  filter    set_attribute
+  filter    trans
+  function  active_theme
+  function  active_theme_path
+  function  add_component_context
+  function  dump
+  function  html_attr
+  function  html_classes
+  function  render_var
+  function  validate_component_props

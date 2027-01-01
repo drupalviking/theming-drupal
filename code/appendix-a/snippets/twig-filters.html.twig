@@ -1,0 +1,22 @@
+{% set hikes = [
+  {title: 'Pentland Hills ridge', distance: 16, difficulty: 'hard'},
+  {title: 'Arthur\'s Seat by night', distance: 5, difficulty: 'easy'},
+  {title: 'Glencorse Reservoir winter loop', distance: 9, difficulty: 'easy'},
+] %}
+{{ hikes|length }} hikes, {{ hikes|column('distance')|reduce((sum, km) => sum + km) }} km in all
+{{ hikes|filter(h => h.difficulty == 'easy')|map(h => h.title)|join(', ', ' and ') }}
+{{ hikes|sort((a, b) => a.distance <=> b.distance)|first.title }}
+{{ hikes|last.title|upper }}
+{{ hikes|keys|join(' ') }}
+{{ hikes|slice(0, 2)|column('title')|join(' / ') }}
+{% for row in hikes|batch(2) %}[{{ row|column('distance')|join(', ') }}] {% endfor %}
+
+{{ 'pentland-hills-ridge'|split('-')|map(w => w|capitalize)|join(' ') }}
+{{ 'Arthur\'s Seat'|replace({'Seat': 'Seat (251 m)'}) }}
+{{ '%s is %d km long'|format('The ridge', 16) }}
+{{ 11.456|round(1) }} {{ 1234.5|number_format(1, '.', ',') }} {{ -3|abs }} {{ (-3)|abs }}
+{{ '  <b>Bring a torch</b>  '|striptags|trim }}
+{{ 'Arthur\'s Seat at sunrise'|slice(0, 13) }}…
+{{ '2027-01-16'|date('j F Y') }}
+{{ {title: 'Arthur\'s Seat'}|merge({distance: 5})|json_encode }}
+{{ 'Pentlands Reservoir'|lower|url_encode }}

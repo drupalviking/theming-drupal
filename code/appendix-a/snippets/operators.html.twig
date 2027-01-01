@@ -1,0 +1,11 @@
+{% set hike = {title: 'Glencorse Reservoir winter loop', distance: 9, leader: null, areas: ['Pentlands', 'Midlothian']} %}
+{{ 'Distance: ' ~ hike.distance ~ ' km' }}
+{{ hike.leader ?: 'No leader yet' }}
+{{ hike.elevation ?? 'Not measured' }}
+{{ 'Pentlands' in hike.areas ? 'In the Pentlands' : 'Elsewhere' }}
+{{ hike.title starts with 'Glencorse' ? 'Starts with Glencorse' }}
+{{ hike.leader is empty ? 'The leader is empty' }}
+{{ hike.elevation is defined ? 'Defined' : 'Not defined' }}
+{{ hike.distance is divisible by(3) ? 'Divisible by three' }}
+{{ hike.distance > 8 and hike.distance <= 12 ? 'A day walk' }}
+{{ 7 // 2 }} {{ 7 % 2 }} {{ 2 ** 3 }}

@@ -1,0 +1,9 @@
+<article class="hike hike--upcoming" id="hike-7">
+<article class="hike hike--upcoming hike--easy has-route has-photo" id="hike-7">
+<article class="hike hike--easy has-route has-photo" id="hike-7" data-distance="9">
+<article class="hike hike--easy has-route has-photo" data-distance="9">
+It has the class has-route.
+It has data-distance.
+<article data-distance="9">
+<article class="hike hike--easy has-route has-photo extra" data-distance="9" hidden>
+hike hike--easy has-route has-photo extra

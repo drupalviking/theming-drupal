@@ -1,0 +1,11 @@
+<a class="{{ html_classes('button', {'button--primary': true, 'button--small': false}) }}">Directions</a>
+{% set button = html_cva(
+  base: 'button',
+  variants: {
+    variant: {primary: 'button--primary', secondary: 'button--secondary'},
+    size: {small: 'button--small', large: 'button--large'},
+  },
+  defaultVariant: {size: 'large'},
+) %}
+<a class="{{ button.apply({variant: 'primary'}) }}">Directions</a>
+<a class="{{ button.apply({variant: 'secondary', size: 'small'}, 'route-map__show') }}">Show the map</a>

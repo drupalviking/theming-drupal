@@ -1,0 +1,13 @@
+{% for area in ['Pentlands', 'Lothian', 'Fife'] %}
+  {{ loop.index }} of {{ loop.length }}: {{ area }}{{ loop.first ? ' (first)' }}{{ loop.last ? ' (last)' }}
+{% endfor %}
+{% for photo in [] %}
+  {{ photo }}
+{% else %}
+  No photos yet.
+{% endfor %}
+{% for km in 1..3 %}{{ km }} km{{ not loop.last ? ', ' }}{% endfor %}
+
+{% for name, distance in {'Turnhouse': 11.5, 'Glencorse': 9} %}
+  {{ name }}: {{ distance }} km
+{% endfor %}
