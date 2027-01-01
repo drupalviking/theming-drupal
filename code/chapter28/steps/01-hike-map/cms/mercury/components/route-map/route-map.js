@@ -47,12 +47,38 @@
     ]);
   }
 
+  // Leaflet lays its tiles out in whole pixels from the map's corner. If the
+  // map itself starts a fraction of a device pixel into the page (the fluid
+  // text above it makes that likely), a high-density screen draws a hairline
+  // between the rows of tiles. This moves the map onto whole device pixels,
+  // by less than one, and again whenever the page's layout changes.
+  // Leaflet's container is position: relative, so top and left move it in
+  // the layout; a transform would move the finished drawing, hairlines and
+  // all.
+  function snapToPixels(element) {
+    const snap = () => {
+      element.style.top = '';
+      element.style.left = '';
+      const ratio = window.devicePixelRatio;
+      const { top, left } = element.getBoundingClientRect();
+      const shift = (value) => (Math.round(value * ratio) - value * ratio) / ratio;
+      element.style.top = `${shift(top)}px`;
+      element.style.left = `${shift(left)}px`;
+    };
+    snap();
+    new ResizeObserver(snap).observe(document.body);
+  }
+
   async function showMap(box) {
     const L = await loadLeaflet();
     const routes = JSON.parse(box.dataset.routes);
     const element = box.querySelector('.route-map__map');
     const animate = !reducedMotion.matches;
+    // The notice gives its place to the map before the map is drawn, so
+    // nothing moves the map afterwards.
+    box.querySelector('.route-map__notice').remove();
     element.hidden = false;
+    snapToPixels(element);
 
     const map = L.map(element, {
       scrollWheelZoom: false,
@@ -92,7 +118,6 @@
       }
     }));
     map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15, animate });
-    box.querySelector('.route-map__notice').remove();
     element.focus();
     return map;
   }
