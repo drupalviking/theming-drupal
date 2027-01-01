@@ -119,6 +119,7 @@ Made on 2026-11-07, at the start.
 
 ## History
 
+- **2027-01-01**: **Appendix A reviewed** (no changes).
 - **2027-01-01**: **Appendix A drafted**, *Twig Reference* (on `feature/appendix-a-twig-reference`), with `tools/audit/twig-usage.py` and snippets rendered on the core site.
 - **2027-01-01**: **Chapter 28 reviewed** (no changes).
 - **2027-01-01**: **Chapter 28 drafted**, *A Map for Every Hike* (on `feature/hike-map`): Geofield and Leaflet fields, six GPX routes from BRouter, the `route-map` component behind **Show the map**, Directions, All our routes on both sites (a Canvas page on Drupal CMS), the elevation profile in Appendix B.
