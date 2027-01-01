@@ -2,7 +2,7 @@
 
 Every chapter in this book themes the same two sites: the Lens & Trail photo club on Drupal core, and the same club on Drupal CMS. The first book, *Developing Open Sourced Web Software with Drupal*, builds them, one chapter at a time. You don't have to have read it. One script, `tools/setup.sh`, builds both sites from what the first book exports, with the hikes, the albums, the news and the photos, in English and Spanish, exactly as the first book leaves them.
 
-This appendix is for three kinds of reader. If you start with this book, it's how you get the sites. If you teach from it, it's how you give a class the sites at the chapter you're starting from. And if you built the sites yourself in the first book, it's why we'd still build the book's own pair next to yours.
+This appendix is for three kinds of readers. If you start with this book, it's how you get the sites. If you teach from it, it's how you give a class the sites at the chapter you're starting from. And if you built the sites yourself in the first book, it's why we'd still build the book's own pair next to yours.
 
 ## What you need
 
