@@ -315,5 +315,15 @@ if chapter 28; then
   # All the chapter's figures are taken on step 02.
   shot 28 fields hike dark routes cms
   snap ch28
+  # Appendix A: its snippets rendered again with the core site's Twig, on the
+  # finished theme. A changed output means the appendix needs a look.
+  echo "== appendix-a: render-snippets.sh (core)"
+  (cd "$CORE" && bash "$REPO/code/appendix-a/render-snippets.sh" >/dev/null)
+  if git -C "$REPO" diff --quiet -- code/appendix-a/snippets; then
+    echo "appendix-a: the snippets' output is unchanged"
+  else
+    echo "appendix-a: the snippets' output CHANGED, check Appendix A:"
+    git -C "$REPO" diff --stat -- code/appendix-a/snippets
+  fi
 fi
 echo "Done: chapters $FROM to $TO."
