@@ -144,6 +144,10 @@ Both themes are copies. Neither site has a base theme that can change underneath
 
 "Inherits everything" is close, but not quite, and the exceptions are where a new subtheme goes wrong. To see them for ourselves, we made the subtheme the box describes, for an imaginary sister club, on top of the theme the core site gets in the chapters ahead, and installed it on a snapshot of the finished site, on Drupal {{ number:drupal_12_version }}. Its info file names `lens_trail` as its base theme, and it has one stylesheet of its own, with different colors.
 
+![The club's front page four times: on the left with the club's theme, with a green button in the hero and a green link to the Spanish pages; on the right with the sister club's subtheme, where the same button and link are blue; the light color scheme above, the dark one below](images/02-glasgow-subtheme.png)
+
+*Figure 2.1: The club's theme (left) and the sister club's subtheme (right), in the light and the dark color scheme. Everything but three colors comes from the base theme, the logo included.*
+
 What came with it, without a line of code:
 
 - **Templates**, and their suggestions: a page drawn with the subtheme looked like the club's, down to the hike cards.

@@ -314,6 +314,9 @@ if chapter 28; then
   done
   # All the chapter's figures are taken on step 02.
   shot 28 fields hike dark routes cms
+  # Chapter 2's figure: the sister club's subtheme beside the club's theme,
+  # on the finished theme (it installs the subtheme and restores the site).
+  if [[ -n "${SHOTS:-}" ]]; then "$PYTHON" tools/oneoff_chapter02_figure.py; fi
   snap ch28
   # Appendix A: its snippets rendered again with the core site's Twig, on the
   # finished theme. A changed output means the appendix needs a look.
