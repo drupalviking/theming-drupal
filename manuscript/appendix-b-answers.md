@@ -1,5 +1,39 @@
 # Appendix B: Answers to the Advanced Exercises
 
+## Chapter 2, exercise 5: a subtheme for the sister club
+
+The subtheme is five small files in `web/themes/custom/lens_trail_glasgow`, and only one of them is about color. The info file names the base theme and takes care of two of the exceptions, the regions and the logo:
+
+<!-- include: code/chapter02/snippets/lens_trail_glasgow/lens_trail_glasgow.info.yml -->
+
+The regions are the same eleven as the base theme's, copied by hand: without them, the subtheme would get Drupal's defaults, and the blocks in Hero, Sidebar and Footer bottom would be left without a region. The `logo` key points at the base theme's logo, because Drupal would otherwise look for one in the subtheme's own folder.
+
+The colors are one library with one stylesheet:
+
+<!-- include: code/chapter02/snippets/lens_trail_glasgow/lens_trail_glasgow.libraries.yml -->
+
+<!-- include: code/chapter02/snippets/lens_trail_glasgow/css/tokens.css -->
+
+Which colors to change is the interesting part. The obvious answer is the theme's purpose tokens, such as the link color, but the hero's button in `lens_trail` uses the palette's green steps directly, so the subtheme changes the palette instead: steps 400, 700 and 800, the ones the theme uses. Every purpose token built on them turns blue with them, in both color schemes. The new blue passes the same contrast checks as the green did: 6.68:1 on the light background, 7.17:1 for white text on it, and 8.06:1 for the lighter blue on the dark background.
+
+The rules are in the same `tokens` layer as the base theme's. The subtheme's library loads after the base theme's, so in the same layer, with the same specificity, its values come last and win. A rule outside any layer would win too, but it would start a second system beside the layers, as Chapter 8's exercise showed.
+
+The theme settings are the last exception. The subtheme starts with settings of its own, and with none in them, so the settings file in `config/install` sets the color scheme and the favicon the base theme has:
+
+<!-- include: code/chapter02/snippets/lens_trail_glasgow/config/install/lens_trail_glasgow.settings.yml -->
+
+Drupal checks a theme's settings against a schema, and the subtheme's settings are the base theme's settings under another name, so the schema reuses the base theme's type:
+
+<!-- include: code/chapter02/snippets/lens_trail_glasgow/config/schema/lens_trail_glasgow.schema.yml -->
+
+With the schema in place, the color scheme field from Chapter 10 appears on the subtheme's settings form, and the settings check without errors.
+
+To try it, we took a snapshot first, so the core site can go back to the club's own theme afterwards:
+
+<!-- include: code/chapter02/snippets/glasgow-install.sh -->
+
+The blocks came across when the subtheme was installed, all 27 of them, in the same regions, because Drupal copies the default theme's blocks to a newly installed theme. That's once only: from then on, a block placed in one theme isn't in the other, which is a thing to remember on a real family of sites. The pages looked like the club's, with blue links, a blue button in the hero and a blue focus ring, in the light and the dark color scheme. Restore the snapshot and remove the subtheme's folder, as the script's last comment says, and the site is back to `lens_trail`.
+
 ## Chapter 7, exercise 5: a template for the front page
 
 Copy `page.html.twig` to `page--front.html.twig` in the same folder, and rebuild the cache. Twig's debug comments on the front page then list `page--front.html.twig` at the top of the suggestions, with the check mark beside it.
