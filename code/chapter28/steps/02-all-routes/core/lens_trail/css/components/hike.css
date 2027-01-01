@@ -48,8 +48,9 @@
     max-inline-size: var(--size-content);
   }
 
-  /* Getting there and the route (Chapter 28): the heading, the two links
-     side by side while they fit, and the map under them. */
+  /* Getting there and the route (Chapter 28): the heading, the Directions
+     button and the GPX link side by side while they fit, and the map under
+     them. */
   .hike__route {
     display: grid;
     gap: var(--space-s);
@@ -62,9 +63,7 @@
   .hike__route-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-m);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
   }
 }

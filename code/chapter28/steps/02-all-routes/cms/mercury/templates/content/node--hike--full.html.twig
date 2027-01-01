@@ -45,12 +45,19 @@
   {% if route %}
     <section class="hike__route" aria-labelledby="hike-route-heading">
       <h2 id="hike-route-heading" class="hike__route-heading">{{ 'Getting there and the route'|t }}</h2>
-      <ul class="hike__route-links">
-        <li><a href="{{ directions_url }}">{{ 'Directions to the starting point'|t }}</a></li>
+      {# Directions is the page's one button, as in the design (Chapter 3):
+         Mercury's Button, as a link. #}
+      <div class="hike__route-links">
+        {{ include('mercury:button', {
+          label: 'Directions'|t,
+          href: directions_url,
+          variant: 'primary',
+          size: 'medium',
+        }, with_context = false) }}
         {% if gpx %}
-          <li><a href="{{ gpx.url }}" download>{{ 'Download the route (GPX, @size)'|t({'@size': gpx.size}) }}</a></li>
+          <a href="{{ gpx.url }}" download>{{ 'Download the route (GPX, @size)'|t({'@size': gpx.size}) }}</a>
         {% endif %}
-      </ul>
+      </div>
       {{ include('mercury:route-map', {
         label: 'Map of the route'|t,
         routes: [route],

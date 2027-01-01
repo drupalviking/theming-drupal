@@ -59,6 +59,20 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* The Directions button is a link on paper, with its address after it
+   (Chapter 28). A file to download is no use on paper. */
+.hike__route-links a {
+  display: inline;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.hike__route-links a[download] {
+  display: none;
+}
+
 /* A hike's facts: a list of labels and values, no boxes. */
 .hike__facts {
   display: block;

@@ -44,12 +44,13 @@
   {% if route %}
     <section class="hike__route" aria-labelledby="hike-route-heading">
       <h2 id="hike-route-heading" class="hike__route-heading">{{ 'Getting there and the route'|t }}</h2>
-      <ul class="hike__route-links">
-        <li><a href="{{ directions_url }}">{{ 'Directions to the starting point'|t }}</a></li>
+      {# Directions is the page's one button, as in the design (Chapter 3). #}
+      <div class="hike__route-links">
+        <a href="{{ directions_url }}" class="button button--primary">{{ 'Directions'|t }}</a>
         {% if gpx %}
-          <li><a href="{{ gpx.url }}" download>{{ 'Download the route (GPX, @size)'|t({'@size': gpx.size}) }}</a></li>
+          <a href="{{ gpx.url }}" download>{{ 'Download the route (GPX, @size)'|t({'@size': gpx.size}) }}</a>
         {% endif %}
-      </ul>
+      </div>
       {{ include('lens_trail:route-map', {
         label: 'Map of the route'|t,
         routes: [route],

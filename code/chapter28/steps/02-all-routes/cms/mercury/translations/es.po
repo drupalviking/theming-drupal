@@ -195,8 +195,8 @@ msgstr "Un arroyo que atraviesa un valle nevado en las Pentland Hills"
 msgid "Getting there and the route"
 msgstr "Cómo llegar y la ruta"
 
-msgid "Directions to the starting point"
-msgstr "Cómo llegar al punto de partida"
+msgid "Directions"
+msgstr "Cómo llegar"
 
 msgid "Download the route (GPX, @size)"
 msgstr "Descargar la ruta (GPX, @size)"

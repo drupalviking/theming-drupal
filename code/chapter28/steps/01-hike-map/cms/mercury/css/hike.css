@@ -59,8 +59,9 @@
   max-inline-size: 70ch;
 }
 
-/* Getting there and the route (Chapter 28): the heading, the two links side
-   by side while they fit, and the map under them. Mercury's h2 is sized for
+/* Getting there and the route (Chapter 28): the heading, the Directions
+   button and the GPX link side by side while they fit, and the map under
+   them. Mercury's h2 is sized for
    a page's sections; this one is a part of the hike, the size the core
    site's h2 has (the club's sizes grow with the window by themselves). */
 .hike__route {
@@ -76,14 +77,12 @@
 .hike__route-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-club-2xs) var(--spacing-club-m);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: var(--spacing-club-s) var(--spacing-club-m);
 
   /* Mercury leaves links looking like text outside its Text component: the
      same underlined links as on the Error page (Chapter 24). */
-  a {
+  a[download] {
     color: var(--color-club-action);
     font-weight: var(--font-weight-semibold);
     text-decoration: underline;
