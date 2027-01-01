@@ -46,6 +46,21 @@ SITES = {
 # tag, file name, site, path, width, height, logged in[, a CSS selector to
 # scroll to (or None)[, a CSS selector to click first, or a list of them]]
 SHOTS = {
+    # Chapter 1: "before" on the start snapshots (the sites as Book 1 leaves
+    # them), the tour on the finished sites (ch28).
+    "01": [
+        ("before", "01-core-before", "core", "/", 1280, 900, False),
+        ("before", "01-cms-before", "cms", "/", 1280, 900, False),
+        ("tour", "01-core-front", "core", "/", 1280, 900, False),
+        ("tour", "01-cms-front", "cms", "/", 1280, 900, False),
+        ("dark", "01-core-front-dark", "core", "/", 1280, 900, False),
+        ("tour", "01-hike-map", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 800, False, ".hike__facts", [".route-map__show"]),
+        ("tour", "01-lightbox", "core", "/galleries/pentlands-21-november", 1280, 800, False, None, ".album__link"),
+        ("tour", "01-cms-menu-phone", "cms", "/hikes/archive", 360, 740, False, None, [".navbar--hamburger", ".main-menu__toggle"]),
+        ("tour", "01-404", "core", "/no-such-page", 1280, 760, False),
+        ("tour", "01-hike-print", "core", "/hikes/turnhouse-hill", 794, 1123, False),
+        ("tour", "01-cms-canvas-editor", "cms", "/canvas/editor/canvas_page/4", 1440, 900, True),
+    ],
     "05": [
         ("olivero", "05-hike-olivero", "core", "/hikes/glencorse-reservoir-winter-loop", 1280, 1000, False),
         ("bare", "05-front-bare", "core", "/", 1280, 1000, False),
