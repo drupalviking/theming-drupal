@@ -1,0 +1,158 @@
+/**
+ * @file
+ * The route map: the core theme's route-map.css with Mercury's names for the
+ * club's tokens, and outside the cascade layers, like the theme's other plain
+ * CSS.
+ *
+ * route-map.js loads Leaflet's stylesheet into a layer called vendor. Here
+ * Tailwind has declared its layers first, so vendor comes after them, not
+ * first as on the core site. It makes no difference to this file: outside
+ * all layers, it wins over every one of them.
+ */
+/* The component is its own container: the map is 4:3 where it's
+   narrow, 16:9 where it's wide, wherever it's placed. */
+.route-map {
+  container-type: inline-size;
+}
+
+/* The frame around the notice and the map. It has no display rule of its
+   own, so its hidden attribute works (a display rule would win over it). */
+.route-map__frame {
+  border: var(--border-thin) solid var(--color-club-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  background: var(--color-club-surface);
+}
+
+.route-map__notice,
+.route-map__map {
+  aspect-ratio: 4 / 3;
+
+  @container (inline-size > 40rem) {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Before the map: the same box, with the notice in the middle. */
+.route-map__notice {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--spacing-club-s);
+  padding: var(--spacing-club-m);
+  text-align: center;
+  background: var(--color-club-tint);
+  color: var(--color-club-on-tint);
+
+  p {
+    margin: 0;
+    max-inline-size: 40ch;
+  }
+}
+
+/* OpenStreetMap's tiles are light in both color schemes, so everything
+   drawn on them (the routes, the markers, the buttons, the popups) takes
+   the light scheme's colors: light-dark() in the tokens picks by the
+   element's color-scheme. The frame around the map follows the page. */
+.route-map__map {
+  color-scheme: light;
+  font: inherit;
+
+  /* The theme's focus ring, drawn inside: outside, the box's
+     overflow: hidden would cut it off. */
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--border-focus));
+  }
+
+  /* Resets keep images and SVG inside their box: the map's tiles and its
+     drawing layer have to be exactly their own size. */
+  :is(img, svg) {
+    max-inline-size: none;
+  }
+}
+
+/* Leaflet's zoom buttons and credit, in the club's colors. */
+.route-map .leaflet-bar {
+  border: var(--border-thin) solid var(--color-club-border);
+  box-shadow: none;
+
+  a {
+    background: var(--color-club-surface);
+    color: var(--color-club-text);
+  }
+
+  a:hover {
+    background: var(--color-club-tint);
+  }
+
+  /* Above its neighbour, so the whole ring shows. */
+  a:focus-visible {
+    outline-offset: calc(-1 * var(--border-focus));
+    position: relative;
+  }
+}
+
+.route-map .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-club-surface) 85%, transparent);
+  color: var(--color-club-text);
+  font-size: var(--text-step--1);
+
+  a {
+    color: var(--color-club-action);
+  }
+}
+
+.route-map .leaflet-popup-content-wrapper,
+.route-map .leaflet-popup-tip {
+  background: var(--color-club-surface);
+  color: var(--color-club-text);
+}
+
+.route-map .leaflet-popup-content {
+  font: inherit;
+
+  a {
+    color: var(--color-club-action);
+  }
+}
+
+/* The marker: the club's pin, with a ring in the page's color so it stands
+   out on any tile. */
+.route-map__marker {
+  background: none;
+  border: 0;
+
+  svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: var(--color-club-action);
+    stroke: var(--color-club-surface);
+    stroke-width: 2;
+  }
+
+  circle {
+    fill: var(--color-club-on-action);
+  }
+}
+
+/* The routes. Each has its own color and its own dashes, so two routes
+   are told apart by more than color. On a hike's page there's one, in
+   the first style. */
+.route-map__line {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.9;
+}
+
+.route-map__line--1 { stroke: var(--color-club-action); }
+.route-map__line--2 { stroke: var(--color-club-accent-text); stroke-dasharray: 12 8; }
+.route-map__line--3 { stroke: var(--color-club-error); stroke-dasharray: 2 9; }
+.route-map__line--4 { stroke: var(--color-club-text); stroke-dasharray: 16 6 2 6; }
+.route-map__line--5 { stroke: var(--color-club-on-tint); stroke-dasharray: 6 6; }
+.route-map__line--6 { stroke: var(--color-club-muted); stroke-dasharray: 20 10; }

@@ -1,0 +1,38 @@
+/* Right-to-left languages, as on the core site (its css/base.css). */
+@layer base {
+  /* Arrows that point onwards and back swap in a right-to-left language.
+     Custom properties on everything with a dir attribute, so English inside
+     an Arabic page keeps its own. */
+  :root,
+  [dir="ltr"] {
+    --arrow-forward: "→";
+    --arrow-back: "←";
+  }
+
+  [dir="rtl"] {
+    --arrow-forward: "←";
+    --arrow-back: "→";
+  }
+
+  /* A link onwards with an arrow after it (photo-story.twig). */
+  .arrow-forward::after {
+    content: " " var(--arrow-forward) / "";
+    white-space: pre;
+  }
+
+  /* Icons that point a way (arrow-right, caret-left) turn round in a
+     right-to-left language; icon.twig marks them. :dir() follows the
+     nearest dir attribute, so an icon in English inside an Arabic page
+     stays as it is. */
+  .icon-directional:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* Our fonts have Latin letters only: good fonts for the Arabic ones, so the
+     browser doesn't take whatever the system has. Mercury's own names for
+     the two families (theme.css), since it works them out on :root. */
+  :lang(ar) {
+    --font-sans: "Bricolage Grotesque", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+    --font-body: "Atkinson Hyperlegible Next", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+  }
+}

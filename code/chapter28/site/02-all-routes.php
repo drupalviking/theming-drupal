@@ -2,17 +2,20 @@
 
 /**
  * @file
- * Chapter 28, step 02, on the core site: All our routes, a page with every
+ * Chapter 28, step 02, on both test sites: All our routes, a page with every
  * hike that has a route, on one map, as the chapter builds it in Views.
  *
  * - The view (hike_routes): hikes with a Route file, published, in their
  *   original language (the theme shows the page's translation), newest date
- *   first, all of them on one page, at /hikes/map.
+ *   first, all of them at once. On the core site, a Page display at
+ *   /hikes/map. On the Drupal CMS site, a Block display, for the Canvas page
+ *   at the same address (02-cms-routes-page.php).
  * - Its rows are hikes in the Teaser view mode, as Views needs a row style,
  *   but the theme prints the route map in their place (preprocess).
  * - A link to it at the top of the Hikes page.
- * - Spanish for both, and the Spanish address, /es/excursiones/mapa, as the
- *   Hikes page's is /es/excursiones (Chapter 26).
+ * - Spanish for both, and on the core site the Spanish address,
+ *   /es/excursiones/mapa, as the Hikes page's is /es/excursiones (Chapter 26).
+ *   The Canvas page has its addresses in its own Path field.
  *
  * Run from the site's folder:
  *   cp ../theming-drupal/code/chapter28/site/02-all-routes.php book2-site/
@@ -21,6 +24,32 @@
 
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\views\Entity\View;
+
+// Drupal CMS: Canvas lays out its pages, so the view is a block for one.
+$cms = \Drupal::moduleHandler()->moduleExists('canvas');
+$display = $cms
+  ? [
+    'id' => 'block_1',
+    'display_title' => 'Block',
+    'display_plugin' => 'block',
+    'position' => 1,
+    'display_options' => [
+      'block_description' => 'All our routes',
+      'rendering_language' => '***LANGUAGE_language_interface***',
+      'display_extenders' => [],
+    ],
+  ]
+  : [
+    'id' => 'page_1',
+    'display_title' => 'Page',
+    'display_plugin' => 'page',
+    'position' => 1,
+    'display_options' => [
+      'path' => 'hikes/map',
+      'rendering_language' => '***LANGUAGE_language_interface***',
+      'display_extenders' => [],
+    ],
+  ];
 
 $filter = fn (string $field, string $plugin, $value) => [
   'id' => $field,
@@ -98,17 +127,7 @@ View::create([
         'display_extenders' => [],
       ],
     ],
-    'page_1' => [
-      'id' => 'page_1',
-      'display_title' => 'Page',
-      'display_plugin' => 'page',
-      'position' => 1,
-      'display_options' => [
-        'path' => 'hikes/map',
-        'rendering_language' => '***LANGUAGE_language_interface***',
-        'display_extenders' => [],
-      ],
-    ],
+    $display['id'] => $display,
   ],
 ])->save();
 
@@ -117,9 +136,14 @@ View::create([
   ->set('display.default.display_options.title', 'Todas nuestras rutas')
   ->set('display.default.display_options.empty.area_text_custom.content', 'Aún no hay rutas.')
   ->save();
+if ($cms) {
+  \Drupal::languageManager()->getLanguageConfigOverride('es', 'views.view.hike_routes')
+    ->set('display.block_1.display_options.block_description', 'Todas nuestras rutas')
+    ->save();
+}
 
 $aliases = \Drupal::entityTypeManager()->getStorage('path_alias');
-if (!$aliases->loadByProperties(['path' => '/hikes/map', 'langcode' => 'es'])) {
+if (!$cms && !$aliases->loadByProperties(['path' => '/hikes/map', 'langcode' => 'es'])) {
   PathAlias::create(['path' => '/hikes/map', 'alias' => '/excursiones/mapa', 'langcode' => 'es'])->save();
 }
 
